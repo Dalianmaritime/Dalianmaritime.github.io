@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chenhao Zhi — operations research, scheduling and transport systems. Research, projects and notes.">
+<meta name="theme-color" content="#f7f6f1">
+<title>Chenhao Zhi · Operations Research</title>
+<style>
+:root{--ink:#172a2c;--muted:#465c5b;--paper:#f7f6f1;--line:#ccd5cd;--green:#135a46;--card:#fffefa}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}a{color:var(--green);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}header,main,footer{width:min(100% - 2.5rem,67rem);margin:auto}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}header a{text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.9rem}.mark{font-weight:750;color:var(--ink)}.hero{padding:clamp(3rem,8vw,6rem) 0 2.7rem}h1,h2,h3{line-height:1.18}h1{font:500 clamp(2.9rem,8vw,6.2rem)/1.04 Georgia,"Songti SC",serif;margin:.38em 0 .24em;letter-spacing:-.04em}h2{font:500 clamp(1.65rem,4vw,2.55rem)/1.13 Georgia,"Songti SC",serif;margin:.1rem 0 1.1rem}h3{font-size:1.13rem;margin:.4rem 0}p{margin:.55rem 0 1rem}.dek{font-size:clamp(1.03rem,2vw,1.3rem);max-width:43rem}.muted,.meta{color:var(--muted)}.eyebrow,.meta{font-size:.75rem;font-weight:720;letter-spacing:.09em;text-transform:uppercase}.eyebrow{color:var(--green)}.cta{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:.55rem .95rem;border-radius:.3rem;margin-right:.7rem}.section{padding:2rem 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.card{padding:1.15rem;background:var(--card);border:1px solid var(--line);border-radius:.55rem}.card p{margin-bottom:0}.compact{max-width:45rem}.switch{font-weight:750}footer{padding:1.25rem 0 2rem;border-top:1px solid var(--line);font-size:.88rem}.jump{position:absolute;left:1rem;top:-6rem;background:white;padding:.5rem}.jump:focus{top:.5rem}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:3rem}}@media print{header,footer,.actions,.jump{display:none!important}body,.card{background:white}main{width:100%}.hero{padding:0 0 1rem}.section{padding:1rem 0}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="jump" href="#content">Skip to content</a>
+<header><a class="mark" href="#content">CZ / CHENHAO ZHI</a><nav aria-label="Main navigation"><a href="#projects">Projects / 项目</a><a href="#publications">Publications / 论文</a><a href="#notes">Notes / 文章</a><a class="switch" id="language" href="?lang=zh" lang="zh-CN">中文</a></nav></header>
+<main id="content">
+<section class="hero">
+<div data-lang="en"><p class="eyebrow">Operations research · Scheduling · Logistics</p><h1>Chenhao Zhi</h1><p class="dek">I study how to make better scheduling decisions when vehicles, resources, and people have to coordinate.</p><p class="muted">Master’s student in Logistics Engineering and Management<br>Tsinghua Shenzhen International Graduate School</p></div>
+<div data-lang="zh" hidden><p class="eyebrow">运筹优化 · 调度算法 · 物流</p><h1>支晨浩</h1><p class="dek">我关注车辆、资源和作业需要协同的场景，研究如何用数学模型和算法做出更好的调度决策。</p><p class="muted">清华大学深圳国际研究生院<br>物流工程与管理硕士研究生</p></div>
+<div class="actions"><a class="cta" href="#projects" data-lang="en">Explore projects</a><a class="cta" href="#projects" data-lang="zh" hidden>查看项目</a><a href="https://github.com/Dalianmaritime">GitHub ↗</a></div>
+</section>
+<section id="projects" class="section">
+<h2 data-lang="en">Selected projects</h2><h2 data-lang="zh" hidden>代表项目</h2>
+<div class="grid" data-lang="en">
+<article class="card"><span class="meta">01 · Exact optimization</span><h3>Truck–drone coordination</h3><p>Modeling and exact solution methods for multi-team agricultural spraying, where truck movements and drone sorties must stay synchronized.</p></article>
+<article class="card"><span class="meta">02 · Maritime scheduling</span><h3>Tug and barge scheduling</h3><p>Planning loaded barge deliveries and empty barge recovery along a river–sea corridor, subject to towing capacity and release times.</p></article>
+<article class="card"><span class="meta">03 · Forecasting for decisions</span><h3>Vessel trajectory prediction</h3><p>Estimating vessel positions from AIS and weather data as inputs to a downstream routing model.</p></article>
+</div>
+<div class="grid" data-lang="zh" hidden>
+<article class="card"><span class="meta">01 · 精确优化</span><h3>卡车–无人机协同调度</h3><p>面向多团队农田喷洒，研究如何在卡车与无人机同步约束下建模并设计精确求解算法。</p></article>
+<article class="card"><span class="meta">02 · 航运调度</span><h3>拖轮–驳船调度</h3><p>在拖带运力和空驳可用时间约束下，协调江海联运走廊的重驳配送与空驳回收。</p></article>
+<article class="card"><span class="meta">03 · 预测与决策</span><h3>船舶轨迹预测</h3><p>利用 AIS 与气象数据预测船舶位置，并将其作为下游路径优化模型的输入。</p></article>
+</div>
+</section>
+<section id="publications" class="section">
+<h2 data-lang="en">Publication</h2><h2 data-lang="zh" hidden>已发表论文</h2>
+<article class="card compact"><p class="meta">Scientific Reports · 2026 · Co-author</p><h3><a href="https://doi.org/10.1038/s41598-026-49360-y">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty</a></h3></article>
+</section>
+<section id="notes" class="section compact">
+<div data-lang="en"><h2>Research note</h2><h3>Why available capacity is not enough</h3><p>If two servers each have two idle GPUs, the cluster has four idle GPUs in total. A job that needs four GPUs on one server still cannot start. A scheduler has to track where capacity is available, not just how much is free.</p></div>
+<div data-lang="zh" hidden><h2>研究随笔</h2><h3>为什么只看剩余容量不够？</h3><p>两台服务器各空着两张 GPU，集群一共有四张空闲卡。但如果任务要求四张卡必须在同一台机器上，它还是启动不了。调度不仅要看资源有多少，还要看它们分布在哪里。</p></div>
+</section>
+<section id="education" class="section">
+<div data-lang="en"><h2>Education</h2><p><strong>Tsinghua Shenzhen International Graduate School</strong><br>Master’s studies in Logistics Engineering and Management</p><p><strong>Dalian Maritime University</strong><br>Undergraduate studies in Transportation</p></div>
+<div data-lang="zh" hidden><h2>教育背景</h2><p><strong>清华大学深圳国际研究生院</strong><br>物流工程与管理 · 硕士</p><p><strong>大连海事大学</strong><br>交通运输 · 本科</p></div>
+</section>
+</main>
+<footer>Chenhao Zhi · 支晨浩</footer>
+<script>
+const zh=new URLSearchParams(location.search).get('lang')==='zh';
+document.documentElement.lang=zh?'zh-CN':'en';
+for(const el of document.querySelectorAll('[data-lang]'))el.hidden=el.dataset.lang!==(zh?'zh':'en');
+const link=document.querySelector('#language');link.textContent=zh?'English':'中文';link.lang=zh?'en':'zh-CN';link.href=zh?'?lang=en':'?lang=zh';
+</script>
+</body>
+</html>
