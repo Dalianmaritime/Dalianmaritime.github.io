@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS trajectory prediction · Research Notes</title>
+<meta name="description" content="Ship trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.">
+<link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="../../../projects/ais/index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="masthead-top">
+<p class="masthead-sub">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</p>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../index.html">Projects</a>
+<a href="../../writing/index.html">Writing</a>
+<a href="../../cv/index.html">CV</a>
+<a class="lang" href="../../../projects/ais/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+<a class="masthead-title" href="../../index.html" title="Back to the home page">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← All projects</a></nav>
+
+<h1>Trajectory prediction from AIS and weather and sea-state data</h1>
+<p class="lead">The part I am responsible for is predicting ship trajectories from AIS data together with weather and sea-state data, and handing the output to downstream scheduling.</p>
+
+<section class="section">
+<h2>Inputs and outputs</h2>
+<div class="flow">
+<div class="flow-col"><h3>Inputs</h3>
+<ul>
+<li>AIS: the historical track and the current track of a vessel.</li>
+<li>Weather and sea state: wind, wave and current data, aligned with the AIS track on one time axis.</li>
+</ul>
+</div>
+<div class="flow-col"><h3>Outputs</h3>
+<ul>
+<li>Predicted trajectories: a sequence of future positions given over a time window.</li>
+<li>That result goes to downstream scheduling; what downstream receives is the prediction, not a schedule computed on my side.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<aside class="note">
+<h3>Boundaries</h3>
+<ul>
+<li>I did not build the downstream scheduling solver.</li>
+<li>This page reports no real-time performance and no accuracy figures.</li>
+</ul>
+</aside>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">Research Notes · Chenhao Zhi</p>
+</footer>
+</body>
+</html>

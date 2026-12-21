@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why can a schedule fail when total capacity is enough? · Research Notes</title>
+<meta name="description" content="Having enough in total and fitting into a schedule are different things: two machines and an empty barge, ending with proposals for controlled comparisons.">
+<link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="../../../writing/why-capacity/index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="masthead-top">
+<p class="masthead-sub">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</p>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../../projects/index.html">Projects</a>
+<a href="../index.html">Writing</a>
+<a href="../../cv/index.html">CV</a>
+<a class="lang" href="../../../writing/why-capacity/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+<a class="masthead-title" href="../../index.html" title="Back to the home page">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← Writing and papers</a></nav>
+
+<article class="article">
+
+<p class="kind">Essay</p>
+
+<h1>Why can a schedule fail when total capacity is enough?</h1>
+
+<p class="para">Two machines have four and two idle GPUs, respectively. A job that needs two GPUs on a single machine arrives first. A second job arrives while the first is still running and needs four GPUs on one machine.</p>
+<p class="para">Put the first job on the four-GPU machine and both machines have two GPUs left. The second job waits. Put it on the two-GPU machine and the first machine still has four free GPUs; the second job can start. The total idle capacity after the first placement is four GPUs in both cases.</p>
+<p class="para">A tug departure exposes a different constraint. An empty barge released at 11:00 cannot help a tug leaving at 10:00, even if the day’s total supply is sufficient. The GPU example is about which machine has room; the barge example is about when the resource becomes usable.</p>
+<p class="para">To test the effect, replay the same chronological arrivals under two placement policies, with identical machine capacities and job durations and no access to future arrivals. Compare queueing delays for jobs that request four GPUs on one machine. For barges, hold the departure plan fixed and check which withdrawals become feasible as the release time changes. The two tests answer different questions.</p>
+<p class="para">A useful habit when reading a capacity table: ask what was added together. Sometimes the answer is precisely what the schedule does not let you combine.</p>
+
+</article>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">Research Notes · Chenhao Zhi</p>
+</footer>
+</body>
+</html>

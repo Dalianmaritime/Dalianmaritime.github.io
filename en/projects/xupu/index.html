@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xupu route planning · Application prototype · Research Notes</title>
+<meta name="description" content="A Xupu route-planning application prototype: two-day arrival, budget, opening hours and must-visit stops.">
+<link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="../../../projects/xupu/index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="masthead-top">
+<p class="masthead-sub">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</p>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../index.html">Projects</a>
+<a href="../../writing/index.html">Writing</a>
+<a href="../../cv/index.html">CV</a>
+<a class="lang" href="../../../projects/xupu/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+<a class="masthead-title" href="../../index.html" title="Back to the home page">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← All projects</a></nav>
+
+<h1>Xupu route planning · application prototype</h1>
+<p class="lead">A route-planning prototype for a concrete trip: arrival within two days, with budget, opening hours and must-visit stops all satisfied.</p>
+
+<section class="section">
+<h2><span class="sec-no">§1</span>Setup</h2>
+<dl class="constraints">
+<div class="cons"><dt>Two-day arrival</dt><dd>The trip is planned over two days.</dd></div>
+<div class="cons"><dt>Budget</dt><dd>Total spending has an upper bound.</dd></div>
+<div class="cons"><dt>Opening hours</dt><dd>Each stop can only be entered within a given time window.</dd></div>
+<div class="cons"><dt>Must-visit stops</dt><dd>The designated stops have to be visited.</dd></div>
+</dl>
+</section>
+
+<section class="section">
+<h2><span class="sec-no">§2</span>How far the prototype goes</h2>
+<p>The prototype handles the four kinds of constraints together and returns a route that satisfies all of them. If any one of them fails, the route does not stand.</p>
+</section>
+
+<aside class="note">
+<h3>Boundaries</h3>
+<p>This is an application prototype, not an officially launched system, and it does not represent any organisation&#x27;s formal service.</p>
+</aside>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">Research Notes · Chenhao Zhi</p>
+</footer>
+</body>
+</html>

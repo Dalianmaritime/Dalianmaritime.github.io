@@ -1,56 +1,123 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Chenhao Zhi — operations research, scheduling and transport systems. Research, projects and notes.">
-<meta name="theme-color" content="#f7f6f1">
-<title>Chenhao Zhi · Operations Research</title>
-<style>
-:root{--ink:#172a2c;--muted:#465c5b;--paper:#f7f6f1;--line:#ccd5cd;--green:#135a46;--card:#fffefa}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"PingFang SC",sans-serif}a{color:var(--green);text-underline-offset:.2em}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}header,main,footer{width:min(100% - 2.5rem,67rem);margin:auto}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding:1.2rem 0;border-bottom:1px solid var(--line)}header a{text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:.5rem 1.3rem;font-size:.9rem}.mark{font-weight:750;color:var(--ink)}.hero{padding:clamp(3rem,8vw,6rem) 0 2.7rem}h1,h2,h3{line-height:1.18}h1{font:500 clamp(2.9rem,8vw,6.2rem)/1.04 Georgia,"Songti SC",serif;margin:.38em 0 .24em;letter-spacing:-.04em}h2{font:500 clamp(1.65rem,4vw,2.55rem)/1.13 Georgia,"Songti SC",serif;margin:.1rem 0 1.1rem}h3{font-size:1.13rem;margin:.4rem 0}p{margin:.55rem 0 1rem}.dek{font-size:clamp(1.03rem,2vw,1.3rem);max-width:43rem}.muted,.meta{color:var(--muted)}.eyebrow,.meta{font-size:.75rem;font-weight:720;letter-spacing:.09em;text-transform:uppercase}.eyebrow{color:var(--green)}.cta{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:.55rem .95rem;border-radius:.3rem;margin-right:.7rem}.section{padding:2rem 0;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.card{padding:1.15rem;background:var(--card);border:1px solid var(--line);border-radius:.55rem}.card p{margin-bottom:0}.compact{max-width:45rem}.switch{font-weight:750}footer{padding:1.25rem 0 2rem;border-top:1px solid var(--line);font-size:.88rem}.jump{position:absolute;left:1rem;top:-6rem;background:white;padding:.5rem}.jump:focus{top:.5rem}[hidden]{display:none!important}@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding-top:3rem}}@media print{header,footer,.actions,.jump{display:none!important}body,.card{background:white}main{width:100%}.hero{padding:0 0 1rem}.section{padding:1rem 0}.card{break-inside:avoid}}
-</style>
-</head>
-<body>
-<a class="jump" href="#content">Skip to content</a>
-<header><a class="mark" href="#content">CZ / CHENHAO ZHI</a><nav aria-label="Main navigation"><a href="#projects">Projects / 项目</a><a href="#publications">Publications / 论文</a><a href="#notes">Notes / 文章</a><a class="switch" id="language" href="?lang=zh" lang="zh-CN">中文</a></nav></header>
-<main id="content">
-<section class="hero">
-<div data-lang="en"><p class="eyebrow">Operations research · Scheduling · Logistics</p><h1>Chenhao Zhi</h1><p class="dek">I study how to make better scheduling decisions when vehicles, resources, and people have to coordinate.</p><p class="muted">Master’s student in Logistics Engineering and Management<br>Tsinghua Shenzhen International Graduate School</p></div>
-<div data-lang="zh" hidden><p class="eyebrow">运筹优化 · 调度算法 · 物流</p><h1>支晨浩</h1><p class="dek">我关注车辆、资源和作业需要协同的场景，研究如何用数学模型和算法做出更好的调度决策。</p><p class="muted">清华大学深圳国际研究生院<br>物流工程与管理硕士研究生</p></div>
-<div class="actions"><a class="cta" href="#projects" data-lang="en">Explore projects</a><a class="cta" href="#projects" data-lang="zh" hidden>查看项目</a><a href="https://github.com/Dalianmaritime">GitHub ↗</a></div>
-</section>
-<section id="projects" class="section">
-<h2 data-lang="en">Selected projects</h2><h2 data-lang="zh" hidden>代表项目</h2>
-<div class="grid" data-lang="en">
-<article class="card"><span class="meta">01 · Exact optimization</span><h3>Truck–drone coordination</h3><p>Modeling and exact solution methods for multi-team agricultural spraying, where truck movements and drone sorties must stay synchronized.</p></article>
-<article class="card"><span class="meta">02 · Maritime scheduling</span><h3>Tug and barge scheduling</h3><p>Planning loaded barge deliveries and empty barge recovery along a river–sea corridor, subject to towing capacity and release times.</p></article>
-<article class="card"><span class="meta">03 · Forecasting for decisions</span><h3>Vessel trajectory prediction</h3><p>Estimating vessel positions from AIS and weather data as inputs to a downstream routing model.</p></article>
+<title>支晨浩 · 研究手记</title>
+<meta name="description" content="支晨浩的运筹与调度研究手记：农田卡车与无人机、拖轮与驳船、AIS 船位预测，以及溆浦路线规划应用原型。">
+<link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<style id="b-cover-css">
+.b-cover{--ink:#201e1c;--lime:#e9edb9;--paper:#f6edd8;--purple:#4f299c;--lav:#dfc7ec;--display:"Bodoni 72","Bodoni MT","Didot","Times New Roman",serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--g:clamp(1rem,4.2vw,4.4rem);color:var(--ink);width:100%}
+.b-cover *{box-sizing:border-box}.b-cover .shell{max-width:100rem;margin:auto;padding-inline:var(--g);width:100%}
+.b-cover h1,.b-cover p,.b-cover h2{margin:0}.b-cover a{color:inherit}.b-cover .topline .eyebrow{font:750 .83rem/1.45 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--purple)}
+.b-cover .eyebrow{font-weight:750;letter-spacing:.125em;color:var(--purple);text-transform:uppercase}
+.b-cover .topline nav{padding:0;margin:0;background:none;position:static;box-shadow:none;border:0;min-height:auto}
+.b-cover .b-intro{max-width:46rem;margin:.55rem 0 0;font-size:1.02rem;line-height:1.65}
+.b-cover .paperlink{overflow:visible}.b-cover .right{min-width:0}.b-cover .language{display:inline-block;font-size:.87rem;line-height:1.6}
+.b-cover{background:var(--lime);padding:1.25rem 0 clamp(2rem,5vw,5.5rem);overflow:hidden}.b-cover .topline{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--ink);padding-bottom:.65rem}.b-cover .topline nav{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(.55rem,2.3vw,1.6rem);font-weight:650}.b-cover .topline nav a{text-decoration:none}.b-cover .topline nav a:hover{text-decoration:underline}.b-cover .language{border:1px solid var(--ink);background:transparent;padding:0 .45rem;color:inherit}.b-cover .masthead{font:700 clamp(2.05rem,12vw,12.1rem)/.79 var(--display);letter-spacing:-.082em;margin:.14em 0 .15em;white-space:nowrap;text-align:left}.b-cover .byline{display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid var(--ink);padding-top:.65rem;align-items:baseline}.b-cover .byline p:first-child{font:600 clamp(1.25rem,2.6vw,2rem)/1.22 var(--serif)}.b-cover .byline p:last-child{font-size:.94rem}.b-cover .spread{display:grid;grid-template-columns:1.46fr 1fr;align-items:start;gap:clamp(.25rem,1.5vw,1.4rem);margin-top:clamp(1.7rem,4vw,3.5rem);isolation:isolate}.b-cover .paperlink{display:block;position:relative;text-decoration:none;color:var(--ink);background:var(--paper);padding:clamp(.5rem,1vw,1rem);box-shadow:2px 6px 12px #3b2c1f27}.b-cover .paperlink:hover .paper-title{text-decoration:underline}.b-cover .field{transform:rotate(-2deg);margin:1.1rem -1.25rem 0 .45rem}.b-cover .barge{transform:rotate(2.3deg);margin:0 .8rem 0 -.5rem;z-index:1}.b-cover .barge:before{content:"";width:24%;height:1.5rem;background:#be7881ad;position:absolute;z-index:2;top:-.6rem;left:11%;transform:rotate(-8deg);pointer-events:none}.b-cover .art{position:relative;overflow:hidden;container-type:size}.b-cover .field-art{height:clamp(13rem,32vw,32rem)}.b-cover .barge-art{height:clamp(7.5rem,15vw,15rem)}.b-cover .art img{position:absolute;display:block;max-width:none;min-width:100%;height:200%;width:auto;left:50%;transform:translateX(-50%)}.b-cover .field-art img{top:0}.b-cover .barge-art img{bottom:0}.b-cover .paper-title{display:block;font:600 clamp(1.2rem,2.75vw,2.65rem)/1.11 var(--serif);letter-spacing:-.035em;margin:.65rem .32rem .18rem}.b-cover .paperlink .eyebrow{display:block;margin:0 .32rem;font-size:.72rem}.b-cover .slip{display:block;text-decoration:none;color:var(--purple);background:var(--lav);margin:1.15rem .25rem .2rem 10%;padding:clamp(.72rem,2.2vw,1.65rem);transform:rotate(-2.7deg);box-shadow:2px 4px 9px #3f285121}.b-cover .slip strong{display:block;font:italic 700 clamp(1.35rem,3.2vw,3.25rem)/1.06 var(--serif);letter-spacing:-.05em;margin:.35rem 0}.b-cover .slip:hover strong{text-decoration:underline}.b-cover .colophon{margin-top:2.1rem;color:#393c1f;font-size:.8rem}@media(max-width:700px){.b-cover{padding-top:.8rem}.b-cover .topline{flex-wrap:wrap}.b-cover .topline nav{gap:.65rem}.b-cover .masthead{font-size:12.7vw;letter-spacing:-.073em;margin:.23em 0 .22em}.b-cover .byline{display:block}.b-cover .byline p:last-child{margin-top:.4rem}.b-cover .spread{grid-template-columns:1fr;gap:.85rem}.b-cover .field{margin:0 .2rem;transform:rotate(-1deg)}.b-cover .field-art{height:clamp(11.5rem,53vw,20rem)}.b-cover .right{display:grid;grid-template-columns:1.25fr 1fr;gap:.6rem;margin:0 .3rem}.b-cover .barge{transform:rotate(1deg);margin:0}.b-cover .barge-art{height:6.5rem}.b-cover .slip{margin:.95rem 0 0;align-self:center;transform:rotate(-2deg)}.b-cover .slip strong{font-size:clamp(1.08rem,4.1vw,1.9rem)}.b-cover .paper-title{font-size:clamp(1.15rem,3.8vw,1.9rem)}.b-cover .right .paper-title{font-size:1.04rem}
+.b-cover .right{display:grid;grid-template-columns:1fr;gap:.85rem;margin:0 .2rem}
+.b-cover .barge-art{height:clamp(8rem,35vw,12rem)}
+.b-cover .slip{margin:.45rem 0 0}.b-cover .slip strong{font-size:clamp(1.35rem,5.3vw,2rem)}
+.b-cover .right .paper-title{font-size:clamp(1.15rem,4.2vw,1.8rem)}
+.b-cover .colophon{margin-top:1.2rem}
+}
+.b-cover .b-intro{margin-top:.55rem}.b-cover .slip{color:var(--purple)}
+@media print{.b-cover{break-inside:avoid}}
+</style></head>
+<body class="home">
+<a class="skip" href="#main">跳到正文</a>
+<header class="b-cover" id="top"><div class="shell">
+<div class="topline"><span class="eyebrow">关于调度的研究手记</span><nav aria-label="主导航">
+<a href="projects/index.html">项目</a><a href="writing/index.html">文章</a><a href="cv/index.html">简历</a><a class="language" href="en/index.html" hreflang="en" lang="en">EN</a></nav></div>
+<h1 class="masthead">CHENHAO ZHI</h1>
+<div class="byline"><p>支晨浩 · 运筹与调度</p><p>清华大学深圳国际研究生院</p></div>
+<p class="b-intro">我研究资源有限时，如何让车辆、设备和任务在对的时间与地点配合。</p>
+<div class="spread"><a class="paperlink field" href="projects/h4/index.html"><div class="art field-art" aria-hidden="true"><img src="assets/cover.webp" alt="" fetchpriority="high"></div><span class="paper-title">卡车和无人机在哪里会合？</span><span class="eyebrow">H4 / 农田协同作业</span></a>
+<div class="right"><a class="paperlink barge" href="projects/tug-barge/index.html"><div class="art barge-art" aria-hidden="true"><img src="assets/cover.webp" alt=""></div><span class="paper-title">下一趟船，等哪艘空驳？</span><span class="eyebrow">航运调度</span></a>
+<a class="slip" href="writing/why-capacity/index.html"><span class="eyebrow">研究随笔</span><strong>总量够，不等于现在能用。</strong></a></div></div>
+<p class="colophon">封面插图为示意，非实景照片或实验图。</p></div></header>
+<main id="main" class="wrap">
+<section class="section" id="projects">
+<h2>项目索引</h2>
+<p class="sec-sub">研究三项，应用一项。</p>
+<ol class="toc">
+<li>
+<span class="num">01</span>
+<div class="body">
+<a class="t" href="projects/h4/index.html">H4 · 农田卡车与无人机</a>
+<p class="d">田块顺序不变，为什么换个会合点就可能飞不完？</p>
 </div>
-<div class="grid" data-lang="zh" hidden>
-<article class="card"><span class="meta">01 · 精确优化</span><h3>卡车–无人机协同调度</h3><p>面向多团队农田喷洒，研究如何在卡车与无人机同步约束下建模并设计精确求解算法。</p></article>
-<article class="card"><span class="meta">02 · 航运调度</span><h3>拖轮–驳船调度</h3><p>在拖带运力和空驳可用时间约束下，协调江海联运走廊的重驳配送与空驳回收。</p></article>
-<article class="card"><span class="meta">03 · 预测与决策</span><h3>船舶轨迹预测</h3><p>利用 AIS 与气象数据预测船舶位置，并将其作为下游路径优化模型的输入。</p></article>
+<span class="tag">研究</span>
+</li>
+<li>
+<span class="num">02</span>
+<div class="body">
+<a class="t" href="projects/tug-barge/index.html">拖轮与驳船</a>
+<p class="d">10 点发航、11 点空驳才能调度。</p>
 </div>
+<span class="tag">研究</span>
+</li>
+<li>
+<span class="num">03</span>
+<div class="body">
+<a class="t" href="projects/ais/index.html">AIS 船位预测</a>
+<p class="d">用 AIS 与气象海况做轨迹预测，输出供下游调度使用。</p>
+</div>
+<span class="tag">研究</span>
+</li>
+<li>
+<span class="num">04</span>
+<div class="body">
+<a class="t" href="projects/xupu/index.html">溆浦路线规划</a>
+<p class="d">两天抵达、预算、开放时间与必去点的应用原型。</p>
+</div>
+<span class="tag">应用</span>
+</li>
+</ol>
 </section>
-<section id="publications" class="section">
-<h2 data-lang="en">Publication</h2><h2 data-lang="zh" hidden>已发表论文</h2>
-<article class="card compact"><p class="meta">Scientific Reports · 2026 · Co-author</p><h3><a href="https://doi.org/10.1038/s41598-026-49360-y">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty</a></h3></article>
+
+<section class="section" id="writing">
+<h2>近期文章</h2>
+<ul class="toc toc-plain">
+<li>
+<a class="t" href="writing/why-capacity/index.html">为什么总容量够，任务还是排不进去？</a>
+<p class="d">总量够和排得进去是两件事：两台机器、一个空驳，最后提出两个对照实验。</p>
+</li>
+</ul>
 </section>
-<section id="notes" class="section compact">
-<div data-lang="en"><h2>Research note</h2><h3>Why available capacity is not enough</h3><p>If two servers each have two idle GPUs, the cluster has four idle GPUs in total. A job that needs four GPUs on one server still cannot start. A scheduler has to track where capacity is available, not just how much is free.</p></div>
-<div data-lang="zh" hidden><h2>研究随笔</h2><h3>为什么只看剩余容量不够？</h3><p>两台服务器各空着两张 GPU，集群一共有四张空闲卡。但如果任务要求四张卡必须在同一台机器上，它还是启动不了。调度不仅要看资源有多少，还要看它们分布在哪里。</p></div>
+
+<section class="section" id="paper">
+<h2>论文</h2>
+<p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
+<p>第三作者；实验由团队完成。</p>
+<p class="links"><span class="ext">DOI：<a href="https://www.nature.com/articles/s41598-026-49360-y">期刊原文</a></span><br>
+<span class="ext">GitHub：<a href="https://github.com/Dalianmaritime">https://github.com/Dalianmaritime</a></span></p>
 </section>
-<section id="education" class="section">
-<div data-lang="en"><h2>Education</h2><p><strong>Tsinghua Shenzhen International Graduate School</strong><br>Master’s studies in Logistics Engineering and Management</p><p><strong>Dalian Maritime University</strong><br>Undergraduate studies in Transportation</p></div>
-<div data-lang="zh" hidden><h2>教育背景</h2><p><strong>清华大学深圳国际研究生院</strong><br>物流工程与管理 · 硕士</p><p><strong>大连海事大学</strong><br>交通运输 · 本科</p></div>
+
+<section class="section" id="about">
+<h2>关于</h2>
+<p>支晨浩，清华大学深圳国际研究生院物流工程与管理硕士在读（2025 年起），本科就读于大连海事大学交通运输专业。</p>
+<p>研究方向是运筹与调度：农田里的卡车与无人机协同、拖轮与驳船调度，以及基于 AIS 与气象海况的船舶轨迹预测。</p>
+<p class="links"><a href="cv/index.html">网页简历</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
 </section>
 </main>
-<footer>Chenhao Zhi · 支晨浩</footer>
-<script>
-const zh=new URLSearchParams(location.search).get('lang')==='zh';
-document.documentElement.lang=zh?'zh-CN':'en';
-for(const el of document.querySelectorAll('[data-lang]'))el.hidden=el.dataset.lang!==(zh?'zh':'en');
-const link=document.querySelector('#language');link.textContent=zh?'English':'中文';link.lang=zh?'en':'zh-CN';link.href=zh?'?lang=en':'?lang=zh';
-</script>
+<footer class="site-foot wrap">
+<section class="beyond">
+<h2>研究之外 · 鹏羽探索精灵</h2>
+<div class="beyond-grid">
+<div class="beyond-text">
+<p>换一种方式做东西。书页做羽翼，深圳湾的海浪做底色，再系一条紫围巾。</p>
+<p>这是一个校园文创设计。我把形象放到帆布袋上，看看翼形、浪线和紫色提手如何在同一件物品上呼应。</p>
+</div>
+<figure class="beyond-fig">
+<img src="assets/pengyu.webp" alt="鹏羽探索精灵：书页羽翼、深圳湾海浪、紫围巾" loading="lazy">
+<figcaption>帆布袋设计样机 · 非实物照片</figcaption>
+</figure>
+</div>
+</section>
+</footer>
 </body>
 </html>

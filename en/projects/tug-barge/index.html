@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugs and barges · Research Notes</title>
+<meta name="description" content="The tug sails at 10:00 and the empty barge is only available at 11:00; with voyages and times fixed, the problem can be written exactly as a minimum-cost flow.">
+<link rel="stylesheet" href="../../../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="../../../projects/tug-barge/index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+<div class="masthead-top">
+<p class="masthead-sub">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</p>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../index.html">Projects</a>
+<a href="../../writing/index.html">Writing</a>
+<a href="../../cv/index.html">CV</a>
+<a class="lang" href="../../../projects/tug-barge/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+<a class="masthead-title" href="../../index.html" title="Back to the home page">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← All projects</a></nav>
+
+<h1>The tug sails at 10:00; the empty barge is only available at 11:00</h1>
+<p class="lead">The tug sails at 10:00 and the empty barge is in position only at 11:00. That one hour separates whether the work fits into the schedule from how well it is scheduled.</p>
+
+<section class="section">
+<h2><span class="sec-no">§1</span>Timing comes before cost</h2>
+<ul>
+<li>The tug&#x27;s departure time and the empty barge&#x27;s arrival time are given timing, not variables that can be shifted freely.</li>
+<li>Sailing at 10:00 with an empty barge available at 11:00 means there is no usable empty barge between 10:00 and 11:00; any job that needs one has to be scheduled after 11:00.</li>
+<li>So check whether the timing allows the work at all, and only then look at cost.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2><span class="sec-no">§2</span>With voyages and times fixed: an exact minimum-cost flow</h2>
+<ul>
+<li>Once the voyages and the times are fixed, the scheduling problem can be written as an exact minimum-cost flow: time points become nodes, feasible towing jobs become arcs, and the cost sits on the arcs.</li>
+<li>Exact here means optimal inside that fixed frame; it does not cover the choice of voyages or the adjustment of times.</li>
+<li>So this page does not claim that the whole joint scheduling is optimal. Treating voyages and times as decisions as well is a different problem.</li>
+</ul>
+</section>
+
+<figure class="timeline">
+<figcaption>A sketch of the time axis</figcaption>
+<div class="tl-row"><span class="tl-label">Tug</span><div class="tl-track"><span class="tl-bar span-all">sails 10:00</span></div></div>
+<div class="tl-row"><span class="tl-label">Empty barge</span><div class="tl-track"><span class="tl-bar alt span-last">available 11:00</span></div></div>
+<div class="tl-axis"><span>10:00</span><span>11:00</span></div>
+<p class="sch-foot">A text layout sketch, not a figure of results.</p>
+</figure>
+
+<aside class="note">
+<h3>Boundaries</h3>
+<p>This page makes no optimality claim about the joint scheduling, and cites no unpublished experimental figures.</p>
+</aside>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">Research Notes · Chenhao Zhi</p>
+</footer>
+</body>
+</html>
