@@ -28,21 +28,36 @@
 <main id="main" class="wrap">
 <nav class="crumb"><a href="../index.html">← Notes and papers</a></nav>
 
-<p class="meta-line"><span class="seal">Lead essay</span>Note No.01 · 2026.12 · Project: Tugs and barges · about 3 min</p>
+<article>
+<p class="meta-line"><span class="seal">Lead essay</span>Note No.01 · 2026.12</p>
 <h1 class="title">Why can a schedule fail when total capacity is enough?</h1>
+<p class="standfirst">Having enough in total and fitting into a schedule are different things: two machines, one empty barge, and a controlled experiment at the end.</p>
+<p class="note-byline">Project: <a href="../../projects/tug-barge/index.html">02 Tugs and barges</a> · about 3 min</p>
 
-<article class="article">
+<div class="article">
 <p>Two machines have four and two idle GPUs, respectively. A job that needs two GPUs on a single machine arrives first. A second job arrives while the first is still running and needs four GPUs on one machine.</p>
 <p>Put the first job on the four-GPU machine and both machines have two GPUs left. The second job waits. Put it on the two-GPU machine and the first machine still has four free GPUs; the second job can start. The total idle capacity after the first placement is four GPUs in both cases.</p>
 <p>A tug departure exposes a different constraint. An empty barge released at 11:00 cannot help a tug leaving at 10:00, even if the day’s total supply is sufficient. The GPU example is about which machine has room; the barge example is about when the resource becomes usable.</p>
 <p>To test the effect, replay the same chronological arrivals under two placement policies, with identical machine capacities and job durations and no access to future arrivals. Compare queueing delays for jobs that request four GPUs on one machine. For barges, hold the departure plan fixed and check which withdrawals become feasible as the release time changes. The two tests answer different questions.</p>
+<blockquote class="pull">
 <p>A useful habit when reading a capacity table: ask what was added together. Sometimes the answer is precisely what the schedule does not let you combine.</p>
-
-<div class="article-end">
-<p>Related projects: <a href="../../projects/tug-barge/index.html">02 Tugs and barges</a> · <a href="../../projects/h4/index.html">01 H4 Trucks and drones</a></p>
-<p>Further reading: <span class="todo">to be added</span></p>
-<p><a href="../index.html">← Back to notes and papers</a></p>
+</blockquote>
 </div>
+
+<footer class="note-foot">
+<div class="note-related">
+<h2>Related projects</h2>
+<ul>
+<li><a href="../../projects/tug-barge/index.html">02 Tugs and barges</a></li>
+<li><a href="../../projects/h4/index.html">01 H4 Trucks and drones</a></li>
+</ul>
+<p>Further reading: <span class="todo">to be added</span></p>
+</div>
+<nav class="pager" aria-label="Adjacent notes">
+<span class="is-empty">← Previous</span>
+<span class="is-empty">Next →</span>
+</nav>
+</footer>
 </article>
 </main>
 <footer class="site-foot wrap">
