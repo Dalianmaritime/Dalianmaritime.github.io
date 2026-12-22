@@ -9,40 +9,51 @@
 <link rel="stylesheet" href="../../css/site.css">
 <link rel="alternate" hreflang="zh-CN" href="index.html">
 <link rel="alternate" hreflang="en" href="../../en/projects/h4/index.html">
+<link rel="alternate" type="application/rss+xml" title="研究手记" href="../../rss.xml">
 </head>
 <body class="inner">
 <a class="skip" href="#main">跳到正文</a>
-<header class="masthead">
-<div class="masthead-top">
-<p class="masthead-sub">支晨浩 · 运筹与调度 / 清华 SIGS</p>
+<header class="shell">
+<div class="topline">
+<span class="eyebrow">支晨浩 · 运筹与调度 / 清华 SIGS</span>
 <nav class="site-nav" aria-label="站点导航">
 <a href="../index.html">项目</a>
-<a href="../../writing/index.html">文章</a>
+<a href="../../writing/index.html">手记</a>
 <a href="../../cv/index.html">简历</a>
 <a class="lang" href="../../en/projects/h4/index.html" lang="en" hreflang="en">EN</a>
 </nav>
 </div>
-<a class="masthead-title" href="../../index.html" title="回到主页">CHENHAO ZHI</a>
+<a class="masthead" href="../../index.html" title="回到主页">CHENHAO ZHI</a>
 </header>
 <main id="main" class="wrap">
 <nav class="crumb"><a href="../index.html">← 项目总目录</a></nav>
 
-<h1>田块顺序不变，为什么换个会合点就可能飞不完？</h1>
+<p class="meta-line">项目 No.01 · 脉络：农田协同 · 起止时间与状态<span class="todo">待补充</span></p>
+<h1 class="title">田块顺序不变，为什么换个会合点就可能飞不完？</h1>
 <p class="lead">同一块田、同一辆车、同一条服务顺序。只把会合点从田块的一端换到另一端，无人机就可能飞不完这一整行。</p>
 
-<section class="section">
-<h2><span class="sec-no">§1</span>设定</h2>
+<dl class="facts">
+<div><dt>我的角色</dt><dd>模型与精确求解算法<span class="todo">待补充</span></dd></div>
+<div><dt>工具与求解器</dt><dd><span class="todo">待补充</span></dd></div>
+<div><dt>规模与状态</dt><dd><span class="todo">待补充</span></dd></div>
+</dl>
+<p class="links">代码仓库<span class="todo">待补充</span> · 论文<span class="todo">待补充</span> · 演示<span class="todo">待补充</span></p>
+
+<div class="cols">
+<div>
+<h2>§1 问题与设定</h2>
 <ul>
 <li>田块按行作业，一行是一次完整的服务单元。</li>
 <li>田块两端都可以起降：无人机可以在行的起点端起飞，也可以在终点端起飞。</li>
 <li>卡车在两端之间移动，负责接应与补给。</li>
 <li>无人机受两条约束：电量决定这一行飞不飞得完，药量决定这一行喷不喷得完。两者不能互相抵扣。</li>
 </ul>
-</section>
 
-<section class="section">
-<h2><span class="sec-no">§2</span>两类会合</h2>
-<p>下面两行是同一块田、同一条服务顺序，只改会合点。</p>
+<h2>§2 我的工作</h2>
+<p><b>模型。</b>我把田块两侧的端点显式建模，以整行为服务单位。在给定作业期限与可用团队数量的前提下，目标是覆盖所有田行，并最小化无人机能耗与卡车行驶成本。每个架次都要满足电量、药量和车机在同一时间、地点完成会合的约束。</p>
+<p><b>算法。</b>在精确求解设计中，侧点图保留端点选择和作业方向；逻辑型 Benders 分解把上层调度决策与由它引出的子问题可行性检查分开。</p>
+<p><b>为什么先做可行性。</b>会合点换了，无人机额外飞行的距离就变了。返航段占掉的电量不能用来喷药，于是同一行在一种会合下飞得完，在另一种会合下可能飞不完。</p>
+
 <figure class="schematic">
 <figcaption>示意 A · 起点端会合</figcaption>
 <div class="sch-row">
@@ -63,31 +74,50 @@
 <p class="sch-return none">没有额外返航段</p>
 <p class="sch-foot">文字排版示意，不是实验结果图。</p>
 </figure>
-<p>会合点换了，无人机额外飞行的距离就变了。返航段占掉的电量不能用来喷药，于是同一行在一种会合下飞得完，在另一种会合下可能飞不完。</p>
-</section>
 
-<section class="section">
-<h2><span class="sec-no">§3</span>固定计划重放的单点例子</h2>
+<h2>§3 结果与证据</h2>
 <p>把一份已经排好的计划固定下来，只改会合点，重放这一行：某一个单点从飞得完变成飞不完。</p>
 <p>这是一个单点例子。它说明会合点会改变这一行的可行性；它不说明所有单点都不可行，也不说明某个单点可行，整体就一定可行。</p>
-</section>
+<p>完整实验数据与结果图<span class="todo">待补充</span></p>
 
 <aside class="note">
-<h3>边界</h3>
-<p>本页不引用未公开的实验结果。要判断整体是否可行，需要回到完整的模型里算。</p>
+<h3>当前边界</h3>
+<ul>
+<li>本页不引用未公开的实验结果。</li>
+<li>要判断整体是否可行，需要回到完整的模型里算。</li>
+<li>单点例子不构成整体可行性结论。</li>
+</ul>
 </aside>
 
-<section class="section">
-<h2><span class="sec-no">§4</span>结论</h2>
+<h2>§4 结论</h2>
 <ul>
 <li>顺序不变，不等于计划不变。会合点是可行性的一部分，不是事后可以微调的细节。</li>
 <li>先确认可行，再谈优化。</li>
 </ul>
-</section>
-<section class="section" id="model"><h2>我做的工作：把会合变成调度决策</h2><p>我把田块两侧的端点显式建模，以整行为服务单位。在给定作业期限与可用团队数量的前提下，目标是覆盖所有田行，并最小化无人机能耗与卡车行驶成本。每个架次都要满足电量、药量和车机在同一时间、地点完成会合的约束。</p><p>在精确求解设计中，侧点图保留端点选择和作业方向；逻辑型 Benders 分解把上层调度决策与由它引出的子问题可行性检查分开。</p></section>
+</div>
+
+<aside class="side">
+<h3>关键词</h3>
+<ul><li>会合点</li><li>整行服务</li><li>电量与药量</li></ul>
+<h3>方法</h3>
+<ul><li>侧点图</li><li>逻辑型 Benders 分解</li></ul>
+<h3>相关手记</h3>
+<ul><li><a href="../../writing/why-capacity/index.html">为什么总容量够，任务还是排不进去？</a></li></ul>
+<h3>代码</h3>
+<ul><li><span class="todo">待补充</span></li></ul>
+</aside>
+</div>
+
+<nav class="pager">
+<a href="../xupu/index.html">← 04 溆浦路线规划</a>
+<a href="../tug-barge/index.html">02 拖轮与驳船 →</a>
+</nav>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">研究手记 · 支晨浩</p>
+<p class="colophon">
+<span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
+<span><a href="../../archive/index.html">编年</a> · <a href="../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+</p>
 </footer>
 </body>
 </html>

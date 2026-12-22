@@ -7,114 +7,141 @@
 <title>Chenhao Zhi · Research Notes</title>
 <meta name="description" content="Research notes by Chenhao Zhi on operations research and scheduling: trucks and drones in the field, tugs and barges, AIS trajectory prediction, and a Xupu route-planning prototype.">
 <link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/cover.css">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
-<style id="b-cover-css">
-.b-cover{--ink:#201e1c;--lime:#e9edb9;--paper:#f6edd8;--purple:#4f299c;--lav:#dfc7ec;--display:"Bodoni 72","Bodoni MT","Didot","Times New Roman",serif;--serif:"Songti SC","Noto Serif CJK SC",Georgia,serif;--g:clamp(1rem,4.2vw,4.4rem);color:var(--ink);width:100%}
-.b-cover *{box-sizing:border-box}.b-cover .shell{max-width:100rem;margin:auto;padding-inline:var(--g);width:100%}
-.b-cover h1,.b-cover p,.b-cover h2{margin:0}.b-cover a{color:inherit}.b-cover .topline .eyebrow{font:750 .83rem/1.45 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--purple)}
-.b-cover .eyebrow{font-weight:750;letter-spacing:.125em;color:var(--purple);text-transform:uppercase}
-.b-cover .topline nav{padding:0;margin:0;background:none;position:static;box-shadow:none;border:0;min-height:auto}
-.b-cover .b-intro{max-width:46rem;margin:.55rem 0 0;font-size:1.02rem;line-height:1.65}
-.b-cover .paperlink{overflow:visible}.b-cover .right{min-width:0}.b-cover .language{display:inline-block;font-size:.87rem;line-height:1.6}
-.b-cover{background:var(--lime);padding:1.25rem 0 clamp(2rem,5vw,5.5rem);overflow:hidden}.b-cover .topline{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--ink);padding-bottom:.65rem}.b-cover .topline nav{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(.55rem,2.3vw,1.6rem);font-weight:650}.b-cover .topline nav a{text-decoration:none}.b-cover .topline nav a:hover{text-decoration:underline}.b-cover .language{border:1px solid var(--ink);background:transparent;padding:0 .45rem;color:inherit}.b-cover .masthead{font:700 clamp(2.05rem,12vw,12.1rem)/.79 var(--display);letter-spacing:-.082em;margin:.14em 0 .15em;white-space:nowrap;text-align:left}.b-cover .byline{display:flex;justify-content:space-between;gap:.6rem;border-top:1px solid var(--ink);padding-top:.65rem;align-items:baseline}.b-cover .byline p:first-child{font:600 clamp(1.25rem,2.6vw,2rem)/1.22 var(--serif)}.b-cover .byline p:last-child{font-size:.94rem}.b-cover .spread{display:grid;grid-template-columns:1.46fr 1fr;align-items:start;gap:clamp(.25rem,1.5vw,1.4rem);margin-top:clamp(1.7rem,4vw,3.5rem);isolation:isolate}.b-cover .paperlink{display:block;position:relative;text-decoration:none;color:var(--ink);background:var(--paper);padding:clamp(.5rem,1vw,1rem);box-shadow:2px 6px 12px #3b2c1f27}.b-cover .paperlink:hover .paper-title{text-decoration:underline}.b-cover .field{transform:rotate(-2deg);margin:1.1rem -1.25rem 0 .45rem}.b-cover .barge{transform:rotate(2.3deg);margin:0 .8rem 0 -.5rem;z-index:1}.b-cover .barge:before{content:"";width:24%;height:1.5rem;background:#be7881ad;position:absolute;z-index:2;top:-.6rem;left:11%;transform:rotate(-8deg);pointer-events:none}.b-cover .art{position:relative;overflow:hidden;container-type:size}.b-cover .field-art{height:clamp(13rem,32vw,32rem)}.b-cover .barge-art{height:clamp(7.5rem,15vw,15rem)}.b-cover .art img{position:absolute;display:block;max-width:none;min-width:100%;height:200%;width:auto;left:50%;transform:translateX(-50%)}.b-cover .field-art img{top:0}.b-cover .barge-art img{bottom:0}.b-cover .paper-title{display:block;font:600 clamp(1.2rem,2.75vw,2.65rem)/1.11 var(--serif);letter-spacing:-.035em;margin:.65rem .32rem .18rem}.b-cover .paperlink .eyebrow{display:block;margin:0 .32rem;font-size:.72rem}.b-cover .slip{display:block;text-decoration:none;color:var(--purple);background:var(--lav);margin:1.15rem .25rem .2rem 10%;padding:clamp(.72rem,2.2vw,1.65rem);transform:rotate(-2.7deg);box-shadow:2px 4px 9px #3f285121}.b-cover .slip strong{display:block;font:italic 700 clamp(1.35rem,3.2vw,3.25rem)/1.06 var(--serif);letter-spacing:-.05em;margin:.35rem 0}.b-cover .slip:hover strong{text-decoration:underline}.b-cover .colophon{margin-top:2.1rem;color:#393c1f;font-size:.8rem}@media(max-width:700px){.b-cover{padding-top:.8rem}.b-cover .topline{flex-wrap:wrap}.b-cover .topline nav{gap:.65rem}.b-cover .masthead{font-size:12.7vw;letter-spacing:-.073em;margin:.23em 0 .22em}.b-cover .byline{display:block}.b-cover .byline p:last-child{margin-top:.4rem}.b-cover .spread{grid-template-columns:1fr;gap:.85rem}.b-cover .field{margin:0 .2rem;transform:rotate(-1deg)}.b-cover .field-art{height:clamp(11.5rem,53vw,20rem)}.b-cover .right{display:grid;grid-template-columns:1.25fr 1fr;gap:.6rem;margin:0 .3rem}.b-cover .barge{transform:rotate(1deg);margin:0}.b-cover .barge-art{height:6.5rem}.b-cover .slip{margin:.95rem 0 0;align-self:center;transform:rotate(-2deg)}.b-cover .slip strong{font-size:clamp(1.08rem,4.1vw,1.9rem)}.b-cover .paper-title{font-size:clamp(1.15rem,3.8vw,1.9rem)}.b-cover .right .paper-title{font-size:1.04rem}
-.b-cover .right{display:grid;grid-template-columns:1fr;gap:.85rem;margin:0 .2rem}
-.b-cover .barge-art{height:clamp(8rem,35vw,12rem)}
-.b-cover .slip{margin:.45rem 0 0}.b-cover .slip strong{font-size:clamp(1.35rem,5.3vw,2rem)}
-.b-cover .right .paper-title{font-size:clamp(1.15rem,4.2vw,1.8rem)}
-.b-cover .colophon{margin-top:1.2rem}
-}
-.b-cover .b-intro{margin-top:.55rem}.b-cover .slip{color:var(--purple)}
-@media print{.b-cover{break-inside:avoid}}
-</style></head>
+<link rel="alternate" type="application/rss+xml" title="Research Notes" href="../rss.xml">
+</head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="b-cover" id="top"><div class="shell">
-<div class="topline"><span class="eyebrow">Fieldnotes on scheduling</span><nav aria-label="Main navigation">
-<a href="projects/index.html">Projects</a><a href="writing/index.html">Writing</a><a href="cv/index.html">Résumé</a><a class="language" href="../index.html" hreflang="zh-CN" lang="zh-CN">中文</a></nav></div>
+
+<div class="cover-band">
+<header class="shell">
+<div class="topline">
+<span class="eyebrow">Fieldnotes on scheduling</span>
+<nav class="site-nav" aria-label="Main navigation">
+<a href="projects/index.html">Projects</a>
+<a href="writing/index.html">Notes</a>
+<a href="cv/index.html">Résumé</a>
+<a class="lang" href="../index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+
+<div class="masthead-row">
 <h1 class="masthead">CHENHAO ZHI</h1>
-<div class="byline"><p>Operations research &amp; scheduling</p><p>Tsinghua Shenzhen International Graduate School</p></div>
-<p class="b-intro">I study how to coordinate vehicles, equipment, and tasks when time and resources are limited.</p>
-<div class="spread"><a class="paperlink field" href="projects/h4/index.html"><div class="art field-art" aria-hidden="true"><img src="../assets/cover.webp" alt="" fetchpriority="high"></div><span class="paper-title">Where should the truck and drone meet?</span><span class="eyebrow">H4 / Field operations</span></a>
-<div class="right"><a class="paperlink barge" href="projects/tug-barge/index.html"><div class="art barge-art" aria-hidden="true"><img src="../assets/cover.webp" alt=""></div><span class="paper-title">Which empty barge makes the next departure?</span><span class="eyebrow">Maritime scheduling</span></a>
-<a class="slip" href="writing/why-capacity/index.html"><span class="eyebrow">Research note</span><strong>Capacity is not availability.</strong></a></div></div>
-<p class="colophon">The cover artwork is illustrative, not field photography or experimental data.</p></div></header>
-<main id="main" class="wrap">
-<section class="section" id="projects">
-<h2>Project index</h2>
-<p class="sec-sub">Three research projects and one application.</p>
-<ol class="toc">
-<li>
-<span class="num">01</span>
-<div class="body">
-<a class="t" href="projects/h4/index.html">H4 · Trucks and drones in the field</a>
-<p class="d">The field order does not change, so why can a different rendezvous point leave a row unfinished?</p>
+<p class="issue"><b>No.01</b>2026.12<br>Shenzhen · Tsinghua SIGS</p>
 </div>
-<span class="tag">Research</span>
-</li>
-<li>
+
+<div class="byline">
+<p>Operations research &amp; scheduling</p>
+<p>Tsinghua Shenzhen International Graduate School</p>
+</div>
+<p class="intro">I study how to coordinate vehicles, equipment, and tasks when time and resources are limited.</p>
+
+<section class="cover-story">
+<a class="story-art" href="projects/h4/index.html" aria-label="Where should the truck and drone meet?"><img src="../assets/field.webp" alt="" fetchpriority="high"></a>
+<p class="story-meta"><span class="seal">Lead essay</span>H4 / Field operations</p>
+<h2 class="story-title"><a href="projects/h4/index.html">Where should the truck and drone meet?</a></h2>
+<div class="story-lead">
+<p>Same field, same truck, same service order. Move the rendezvous point from one end of the row to the other, and the drone may no longer finish that row.</p>
+<p>Both ends of a row can be used for take-off and landing, and one row is a complete unit of service. The drone carries two constraints: the battery decides whether the row can be flown to the end, the payload decides whether it can be sprayed to the end, and neither can be traded against the other.</p>
+<p>Change the rendezvous point and the extra flight distance changes with it. Battery spent on the extra leg cannot be spent on spraying, so the same row can be finishable under one rendezvous and not under the other.</p>
+</div>
+<p class="links"><a href="projects/h4/index.html">Read the full story →</a></p>
+</section>
+
+<a class="slip" href="writing/why-capacity/index.html">
+<span class="eyebrow">This issue</span>
+<strong>Capacity is not availability.</strong>
+</a>
+
+<div class="more-projects">
+<div class="more-head">
+<span class="eyebrow">The other three</span>
+<a class="sec-more" href="projects/index.html">All 4 projects →</a>
+</div>
+<div class="mini-grid">
+<article class="mini">
 <span class="num">02</span>
-<div class="body">
-<a class="t" href="projects/tug-barge/index.html">Tugs and barges</a>
-<p class="d">The tug sails at 10:00; the empty barge is only available at 11:00.</p>
-</div>
-<span class="tag">Research</span>
-</li>
-<li>
+<h3><a href="projects/tug-barge/index.html">Tugs and barges</a></h3>
+<p>The tug sails at 10:00; the empty barge is only available at 11:00.</p>
+</article>
+<article class="mini">
 <span class="num">03</span>
-<div class="body">
-<a class="t" href="projects/ais/index.html">AIS trajectory prediction</a>
-<p class="d">Trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
-</div>
-<span class="tag">Research</span>
-</li>
-<li>
+<h3><a href="projects/ais/index.html">AIS trajectory prediction</a></h3>
+<p>Trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
+</article>
+<article class="mini">
 <span class="num">04</span>
-<div class="body">
-<a class="t" href="projects/xupu/index.html">Xupu route planning</a>
-<p class="d">An application prototype: two-day arrival, budget, opening hours and must-visit stops.</p>
+<h3><a href="projects/xupu/index.html">Xupu route planning</a></h3>
+<p>An application prototype: two-day arrival, budget, opening hours and must-visit stops.</p>
+</article>
 </div>
-<span class="tag">Application</span>
-</li>
-</ol>
+</div>
+<p class="cover-note">The cover artwork is illustrative, not field photography or experimental data.</p>
+</header>
+</div>
+
+<main id="main" class="wrap">
+
+<section class="section" id="notes">
+<header class="section-head">
+<h2>Notes</h2>
+<span class="anno">Capacity is not availability</span>
+<a class="sec-more" href="writing/index.html">All 1 note →</a>
+</header>
+<article class="note-feature">
+<p class="note-meta"><span class="seal">Lead essay</span>Note No.01 · 2026.12 · Project: Tugs and barges · about 3 min</p>
+<h3><a href="writing/why-capacity/index.html">Why can a schedule fail when total capacity is enough?</a></h3>
+<p>Having enough in total and fitting into a schedule are different things: two machines, one empty barge, and a controlled experiment at the end.</p>
+<p class="links"><a href="writing/why-capacity/index.html">Read the note →</a></p>
+</article>
 </section>
 
-<section class="section" id="writing">
-<h2>Recent writing</h2>
-<ul class="toc toc-plain">
-<li>
-<a class="t" href="writing/why-capacity/index.html">Why can a schedule fail when total capacity is enough?</a>
-<p class="d">Having enough in total and fitting into a schedule are different things: two machines, one empty barge, and a controlled experiment at the end.</p>
-</li>
-</ul>
-</section>
-
-<section class="section" id="paper">
+<div class="minor">
+<div>
 <h2>Paper</h2>
 <p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
 <p>Third author; the experiments were carried out by the team.</p>
-<p class="links"><span class="ext">DOI: <a href="https://www.nature.com/articles/s41598-026-49360-y">Publisher’s article</a></span><br>
-<span class="ext">GitHub: <a href="https://github.com/Dalianmaritime">https://github.com/Dalianmaritime</a></span></p>
-</section>
-
-<section class="section" id="about">
+<p class="links">DOI: <a href="https://www.nature.com/articles/s41598-026-49360-y">Publisher’s article</a><br>
+GitHub: <a href="https://github.com/Dalianmaritime">github.com/Dalianmaritime</a></p>
+</div>
+<div>
 <h2>About</h2>
-<p>Chenhao Zhi is a master&#x27;s student in Logistics Engineering and Management at Tsinghua Shenzhen International Graduate School, starting in 2025. He studied Transportation at Dalian Maritime University.</p>
+<p>Chenhao Zhi is a master's student in Logistics Engineering and Management at Tsinghua Shenzhen International Graduate School, starting in 2025. He studied Transportation at Dalian Maritime University.</p>
 <p>His work is in operations research and scheduling: truck and drone coordination in the field, tug and barge scheduling, and ship trajectory prediction from AIS and weather and sea-state data.</p>
 <p class="links"><a href="cv/index.html">Web CV</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
-</section>
+</div>
+</div>
 </main>
-<footer class="site-foot wrap">
-<section class="beyond">
+
+<section class="band">
+<div class="wrap">
 <h2>Beyond research · Pengyu Explorer Sprite</h2>
-<div class="beyond-grid">
-<div class="beyond-text"><p>Book pages become wings, while waves from Shenzhen Bay carry the character across the canvas. The purple handles echo its scarf.</p><p>This campus design explores how a character changes when it moves from the sketchbook onto an everyday object.</p></div>
-<figure class="beyond-fig">
-<img src="../assets/pengyu.webp" alt="Pengyu Explorer Sprite: book-page wings, Shenzhen Bay waves, a purple scarf" loading="lazy">
-<figcaption>Canvas tote design mockup, not a product photograph.</figcaption>
+<div class="band-grid">
+<div class="band-text">
+<p>Book pages become wings, while waves from Shenzhen Bay carry the character across the canvas. The purple handles echo its scarf.</p>
+<p>This campus design explores how a character changes when it moves from the sketchbook onto an everyday object.</p>
+</div>
+<figure class="band-fig">
+<a class="preview" href="../assets/pengyu.webp" data-preview><img src="../assets/pengyu.webp" alt="Pengyu Explorer Sprite: book-page wings, Shenzhen Bay waves, a purple scarf" loading="lazy"></a>
+<figcaption>Canvas tote design mockup, not a product photograph. Click to enlarge.</figcaption>
 </figure>
 </div>
+</div>
 </section>
+
+<footer class="site-foot wrap">
+<p class="colophon">
+<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
+<span><a href="archive/index.html">Chronicle</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+</p>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+<form method="dialog"><button aria-label="Close image">Close ×</button></form>
+<img alt="">
+</dialog>
+<script src="../assets/js/preview.js" defer></script>
 </body>
 </html>
