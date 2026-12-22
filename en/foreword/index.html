@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The wishing model, and a wall that has not fallen yet · Foreword · Research Notes</title>
+<meta name="description" content="Foreword: the threshold of operations research stands at abstraction and mathematical logic, and what AI has lowered is writing a model out, not writing one that is right.">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="../../foreword/index.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../rss.xml">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell">
+<div class="topline">
+<span class="eyebrow">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</span>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="index.html">Foreword</a>
+<a href="../projects/index.html">Projects</a>
+<a href="../writing/index.html">Notes</a>
+<a href="../papers/index.html">Papers</a>
+<a class="lang" href="../../foreword/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+<a class="masthead" href="../index.html" title="Back to the home page">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← Home</a></nav>
+
+<article>
+<p class="meta-line"><span class="seal">Foreword</span>No.01 · 2026.12</p>
+<h1 class="title">The wishing model, and a wall that has not fallen yet</h1>
+<p class="standfirst">AI has made it cheap to write a model, but not cheap to write a correct one. I do not know when that wall comes down; until it does, what I have to do has not changed.</p>
+<p class="note-byline">About 3 min</p>
+
+<div class="article">
+<h2>§1 The threshold, and the half that came down</h2>
+<p>Operations research has its threshold in two places.</p>
+<p>One is abstraction: pulling the constraints out of a concrete situation and writing them down as variables, an objective and invariants. Both ends of a field row can be used for take-off and landing; a row has to be served as a whole; the tug sails at 10:00 and the empty barge is only available at 11:00. Those are facts about the world. Turning them into a model takes a step that does not depend on computing power, only on thinking it through.</p>
+<p>The other is mathematical logic: whether the model is right, whether the solution is optimal, and how far off it is. That needs a proof, or at least evidence you can recompute.</p>
+<p>Both are hard, but in different ways. Abstraction is hard because you have to think correctly; logic is hard because you have to compute correctly.</p>
+<p>The first time I wrote an exact model and then pushed the gap down to an acceptable range with an algorithm, the pleasure was real. It did not come from “it ran”. It came from “I know it is right, and I know how far it is from optimal”.</p>
+<p>That threshold is coming down. AI can produce a plausible-looking model quickly: complete in form, constraints all present, reading like the real thing. So getting a result has become easy, easy enough to feel like wishing. Make the wish, and the result is there.</p>
+<p>But the pleasure got shorter. Wishing can deliver a result; it cannot deliver “I know it is right”.</p>
+<p>And it makes things up. It writes a constraint backwards, flips the objective, calls an infeasible problem feasible — and it will not tell you that it is wrong, because it does not know. So what came down is only “writing one out”, not “writing one that is right”. Writing one that is right now has an extra step: self-review. Once the model is out, you have to be able to judge whether it is right, whether it can be trusted, and where it cannot.</p>
+<p>That is the ability that matters most, and the one most easily skipped when things get faster.</p>
+
+<h2>§2 Embrace boldly, argue carefully</h2>
+<p>My position on AI is two sentences: embrace it boldly, argue with it carefully.</p>
+<p>Embrace it, because it really has lowered the threshold. Not using it is tying your own hands.</p>
+<p>Argue with it, because wishing is not solving. A wishing foundation model gives you something that looks like an answer; operations research wants an answer that can be checked. When it says “this schedule is optimal”, I have to be able to push back: which constraint was dropped, which route cannot work that way, and in what sense this solution is optimal.</p>
+<p>There is still a wall here. AI has not reliably crossed “write a model that is right” — it can write one, but someone has to stand behind it.</p>
+<p>I do not know when that wall comes down. It may be sooner than I think, or later.</p>
+<blockquote class="pull">
+<p>Until it does, what I have to do has not changed: confirm feasibility first, then talk about optimisation.</p>
+</blockquote>
+</div>
+
+<footer class="note-foot">
+<div class="note-related">
+<h2>Related</h2>
+<ul>
+<li><a href="../writing/why-capacity/index.html">Note No.01 · Why can a schedule fail when total capacity is enough?</a></li>
+<li><a href="../projects/index.html">The four projects</a></li>
+</ul>
+</div>
+</footer>
+</article>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">
+<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
+<span><a href="../cv/index.html">Résumé</a> · <a href="../off-duty/index.html">Off duty</a> · <a href="../archive/index.html">Chronicle</a> · <a href="../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+</p>
+</footer>
+</body>
+</html>

@@ -1,6 +1,8 @@
 /* 封面专用样式（仅 index.html 与 en/index.html 加载） */
 
-.cover-band{background:var(--lime)}
+.cover-band{background:var(--lime);min-height:100svh;display:flex}
+.cover-band > .shell{display:flex;flex-direction:column;margin:0 auto;
+  padding-bottom:clamp(1.2rem,2.6vw,2.2rem)}
 
 .masthead-row{container-type:inline-size;position:relative;
   border-bottom:1px solid var(--ink);padding:.2em 0 .25em}
@@ -20,55 +22,95 @@
 .intro{max-width:44rem;margin-top:.5rem;font-family:var(--sans);font-size:1.02rem;
   line-height:1.65}
 
-/* 封面故事：整宽，大图 + 大标题 + 导语 */
-.cover-story{margin-top:clamp(1.8rem,4vw,3.2rem)}
-.story-art{display:block;aspect-ratio:2.4/1;overflow:hidden;background:var(--paper);
+/* 对开：左页主视觉 + 封面故事，右页封面线 + 进入 */
+.cover-spread{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+  gap:clamp(1.6rem,3vw,3rem);margin-top:clamp(1.6rem,3.4vw,2.8rem);flex:1 1 auto}
+
+.story-art{display:block;aspect-ratio:3/1;overflow:hidden;background:var(--paper);
   border:1px solid var(--ink)}
 .story-art img{width:100%;height:100%;object-fit:cover;object-position:center}
-.story-meta{margin:1.3rem 0 0;font:750 .82rem/1.5 var(--sans);letter-spacing:.12em;
+.story-meta{margin:1.1rem 0 0;font:750 .82rem/1.5 var(--sans);letter-spacing:.12em;
   text-transform:uppercase;color:var(--purple)}
-.story-title{font:700 clamp(1.9rem,4.4vw,2.9rem)/1.18 var(--serif);letter-spacing:-.02em;
-  margin:.5rem 0 .9rem;max-width:20em}
+.story-title{font:700 clamp(1.6rem,4.4vw,2.9rem)/1.18 var(--serif);letter-spacing:-.02em;
+  margin:.4rem 0 .9rem;max-width:20em;text-wrap:balance}
 .story-title a{color:inherit;text-decoration:none}
 .story-title a:hover{text-decoration:underline}
-.story-lead{columns:2;column-gap:2.5rem;max-width:58rem;margin-bottom:1.2rem}
-.story-lead p{margin-bottom:1rem;font-size:1.05rem}
-.story-lead p:last-child{margin-bottom:0}
+.cover-note{margin:0;font-size:.8rem;color:#393c1f}
 
-/* 本期观点：便笺，跟在封面故事之后 */
+.cover-side{display:flex;flex-direction:column}
+.cover-lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.cover-lines li{border-bottom:1px solid var(--hair)}
+.cover-lines a{display:block;padding:.85rem 0;text-decoration:none;color:var(--ink)}
+.cover-lines .seal{margin-right:.6rem}
+.cover-lines b{display:block;font-size:1.05rem;line-height:1.5;margin-top:.3rem}
+.cover-lines .cl-d{display:block;color:var(--ink-soft);font-size:.9rem;line-height:1.6}
+.cover-lines a:hover b{text-decoration:underline}
+
+.cover-foot{margin-top:auto;padding-top:clamp(1.2rem,2.4vw,1.8rem)}
+.enter{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;
+  padding:.5rem 1.1rem;border:1px solid var(--purple);color:var(--purple);
+  font:750 .9rem/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  text-decoration:none}
+.enter:hover{color:var(--purple-deep);border-color:var(--purple-deep)}
+
+/* 本期观点：便笺，卷首语方框之上 */
 .slip{display:block;text-decoration:none;color:var(--purple);background:var(--lav);
-  max-width:34rem;margin:2.4rem 0 0 6%;padding:clamp(.9rem,2.2vw,1.6rem);
-  transform:rotate(-1.6deg);box-shadow:2px 4px 9px #3f285121}
+  padding:clamp(.9rem,2.2vw,1.6rem);transform:rotate(-1.6deg);
+  box-shadow:2px 4px 9px #3f285121}
 .slip strong{display:block;font:italic 700 clamp(1.35rem,3.2vw,2.6rem)/1.1 var(--serif);
   letter-spacing:-.05em;margin:.35rem 0}
 .slip:hover strong{text-decoration:underline}
 
-/* 其余三项：横向三列小卡，只有编号、标题、一句问题 */
-.more-projects{margin-top:clamp(2.2rem,4vw,3.4rem);border-top:1px solid var(--ink);
-  padding-top:1.1rem}
-.more-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  flex-wrap:wrap;margin-bottom:1.3rem}
-.mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem}
-.mini .num{display:block;font:700 1.5rem/1 var(--display);color:var(--purple);
-  margin-bottom:.45rem}
-.mini h3{font-size:1.15rem;font-weight:700;margin-bottom:.35rem}
-.mini h3 a{color:inherit;text-decoration:none}
-.mini h3 a:hover{text-decoration:underline}
-.mini p{margin:0;color:var(--ink-soft);font-size:.95rem}
+/* 卷首语方框：精简版 + 跳转 */
+.foreword-box{display:grid;grid-template-columns:minmax(0,1fr) 21rem;
+  grid-template-areas:"title slip" "text slip" "foot slip";column-gap:2rem;
+  border:1px solid var(--ink);background:var(--paper);
+  padding:clamp(1.2rem,2.6vw,2rem)}
+.foreword-box .slip{grid-area:slip;align-self:start;max-width:none;margin:0}
+.foreword-box .slip strong{font-size:clamp(1.05rem,1.7vw,1.4rem)}
+.fb-title{grid-area:title;margin:0 0 .8rem;
+  font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.25;
+  letter-spacing:-.01em;text-wrap:balance}
+.fb-title .seal{margin-right:.6rem;vertical-align:middle}
+.fb-title a{color:inherit;text-decoration:none}
+.fb-title a:hover{text-decoration:underline}
+.fb-text{grid-area:text;margin:0 0 1rem;max-width:36em;color:var(--ink-soft)}
+.fb-foot{grid-area:foot;display:flex;justify-content:space-between;
+  align-items:baseline;gap:1rem;
+  flex-wrap:wrap;margin:0}
+.fb-meta{font:650 .85rem/1.7 var(--sans);color:var(--ink-soft)}
+.fb-more{font:650 .88rem/1.6 var(--sans)}
 
-.cover-note{margin-top:2.1rem;font-size:.8rem;color:#393c1f}
+.about-text{max-width:36em}
+.about-text p{margin-bottom:.9rem}
+.about-text p:last-child{margin-bottom:0}
 
+@media (max-width:900px){
+  .cover-spread{grid-template-columns:1fr}
+  .cover-foot{margin-top:clamp(1.2rem,2.4vw,1.8rem)}
+}
 @media (max-width:700px){
   .cover-band .topline{flex-wrap:wrap}
+  .cover-band .eyebrow{display:none}
+  .cover-band > .shell{padding-bottom:.8rem}
+  .cover-spread{margin-top:1.2rem}
+  .story-meta{margin-top:.8rem}
+  .story-title{margin-bottom:.6rem}
+  .cover-foot{padding-top:.9rem}
+  .cover-lines a{display:flex;align-items:baseline;gap:.6rem;padding:.6rem 0}
+  .cover-lines .seal{margin-right:0;flex:0 0 auto}
+  .cover-lines b{margin-top:0;font-size:.98rem}
+  .cover-lines .cl-d{display:none}
   .issue{position:static;width:auto;text-align:left;margin:.4rem 0 .2rem}
   .issue b{font-size:1.5rem}
   .byline{display:block}
   .byline p:last-child{margin-top:.4rem}
-  .story-lead{columns:1}
-  .slip{margin:2rem 0 0;transform:rotate(-1deg)}
-  .mini-grid{grid-template-columns:1fr;gap:1.3rem}
+  .foreword-box{grid-template-columns:1fr;
+    grid-template-areas:"slip" "title" "text" "foot"}
+  .foreword-box .slip{margin:0 0 1.1rem;transform:rotate(-1deg)}
 }
 
 @media print{
   .cover-band{break-inside:avoid}
+  .enter{display:none}
 }

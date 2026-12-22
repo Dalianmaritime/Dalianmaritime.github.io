@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>许愿的模型，和还没塌的墙 · 卷首 · 研究手记</title>
+<meta name="description" content="卷首语：运筹的门槛立在抽象与数理逻辑两处，AI 降下来的是写出来，不是写对。">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="alternate" hreflang="zh-CN" href="index.html">
+<link rel="alternate" hreflang="en" href="../en/foreword/index.html">
+<link rel="alternate" type="application/rss+xml" title="研究手记" href="../rss.xml">
+</head>
+<body class="inner">
+<a class="skip" href="#main">跳到正文</a>
+<header class="shell">
+<div class="topline">
+<span class="eyebrow">支晨浩 · 运筹与调度 / 清华 SIGS</span>
+<nav class="site-nav" aria-label="站点导航">
+<a href="index.html">卷首</a>
+<a href="../projects/index.html">项目</a>
+<a href="../writing/index.html">手记</a>
+<a href="../papers/index.html">论文</a>
+<a class="lang" href="../en/foreword/index.html" lang="en" hreflang="en">EN</a>
+</nav>
+</div>
+<a class="masthead" href="../index.html" title="回到主页">CHENHAO ZHI</a>
+</header>
+<main id="main" class="wrap">
+<nav class="crumb"><a href="../index.html">← 主页</a></nav>
+
+<article>
+<p class="meta-line"><span class="seal">卷首</span>No.01 · 2026.12</p>
+<h1 class="title">许愿的模型，和还没塌的墙</h1>
+<p class="standfirst">AI 把「写出一个模型」这件事变便宜了，但「写对」没有跟着变便宜。我不知道那堵墙什么时候塌；在它塌之前，我该做的事没有变。</p>
+<p class="note-byline">阅读约 3 分钟</p>
+
+<div class="article">
+<h2>§1 门槛，和降下来的那一半</h2>
+<p>运筹的门槛立在两个地方。</p>
+<p>一处是抽象：把一个具体场景里的约束抽出来，写成变量、目标和不变量。田块两端可以起降、一行必须整行服务、10 点发航 11 点空驳——这些是现实，要变成模型里的东西，中间那一步不靠算力，靠想清楚。</p>
+<p>另一处是数理逻辑：模型对不对，解是不是最优，差多少。这件事要有证明，或者至少有能复算的证据。</p>
+<p>两处都难，但难的方式不一样。抽象难在要想对，数理逻辑难在要算得清。</p>
+<p>我第一次把一个精确解模型写出来，再用算法把 gap 压到能接受的范围，是有实感的快乐。那种快乐不来自「跑通了」，而来自「我知道它是对的，也知道它离最优还有多远」。</p>
+<p>现在这道门槛在降。AI 能很快给出一个像模像样的模型，形式完整，约束齐备，读起来像那么回事。于是「得到一个结果」变得很容易，容易到有点像许愿——许完愿，结果就在那里了。</p>
+<p>但那种快乐变短了。许愿给得了结果，给不了「我知道它是对的」。</p>
+<p>而且它会胡言乱语。约束写反、目标写错、把一个不可行的问题说成可行——它不会告诉你它错了，因为它不知道自己错了。所以门槛降下来的只是「写出来」，不是「写对」。写对这件事现在多了一道工序：自我审查。模型出来之后，要能判断它对不对、能不能信、哪里不能信。</p>
+<p>这是最要紧的能力，也是最容易在「变快」里被省掉的一步。</p>
+
+<h2>§2 大胆拥抱，小心争辩</h2>
+<p>对 AI，我的态度是两句话：大胆拥抱，小心争辩。</p>
+<p>拥抱是因为它确实降低了门槛。不用它，是把自己绑住。</p>
+<p>争辩是因为不能把许愿当成求解。许愿式的基模给的是看起来像答案的东西，而运筹要的是能被检验的答案。它说「这样排是最优的」，我要能反驳它：哪个约束被漏了，哪条路径不能这样走，这个解在什么意义下才是最优。</p>
+<p>目前这里还有一堵墙。AI 还没有可靠地跨过「写对模型」这件事——它能写，写对要人来兜。</p>
+<p>我不知道这堵墙什么时候塌。可能比我想象的快，也可能比我想象的慢。</p>
+<blockquote class="pull">
+<p>在它塌之前，我该做的事没有变：先确认可行，再谈优化。</p>
+</blockquote>
+</div>
+
+<footer class="note-foot">
+<div class="note-related">
+<h2>相关</h2>
+<ul>
+<li><a href="../writing/why-capacity/index.html">手记 No.01 · 为什么总容量够，任务还是排不进去？</a></li>
+<li><a href="../projects/index.html">四个项目</a></li>
+</ul>
+</div>
+</footer>
+</article>
+</main>
+<footer class="site-foot wrap">
+<p class="colophon">
+<span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
+<span><a href="../cv/index.html">简历</a> · <a href="../off-duty/index.html">研究之外</a> · <a href="../archive/index.html">编年</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+</p>
+</footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>支晨浩 · 研究手记</title>
-<meta name="description" content="支晨浩的运筹与调度研究手记：农田卡车与无人机、拖轮与驳船、AIS 船位预测，以及溆浦路线规划应用原型。">
+<meta name="description" content="支晨浩的运筹与调度研究手记：卷首语、农田卡车与无人机、拖轮与驳船、AIS 船位预测，以及溆浦路线规划应用原型。">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/cover.css">
 <link rel="alternate" hreflang="zh-CN" href="index.html">
@@ -19,9 +19,10 @@
 <div class="topline">
 <span class="eyebrow">关于调度的研究手记</span>
 <nav class="site-nav" aria-label="主导航">
+<a href="foreword/index.html">卷首</a>
 <a href="projects/index.html">项目</a>
 <a href="writing/index.html">手记</a>
-<a href="cv/index.html">简历</a>
+<a href="papers/index.html">论文</a>
 <a class="lang" href="en/index.html" lang="en" hreflang="en">EN</a>
 </nav>
 </div>
@@ -37,110 +38,116 @@
 </div>
 <p class="intro">我研究资源有限时，如何让车辆、设备和任务在对的时间与地点配合。</p>
 
+<div class="cover-spread">
 <section class="cover-story">
 <a class="story-art" href="projects/h4/index.html" aria-label="卡车和无人机在哪里会合？"><img src="assets/field.webp" alt="" fetchpriority="high"></a>
-<p class="story-meta"><span class="seal">卷首</span>H4 / 农田协同作业</p>
+<p class="story-meta"><span class="seal">封面故事</span>H4 / 农田协同作业</p>
 <h2 class="story-title"><a href="projects/h4/index.html">卡车和无人机在哪里会合？</a></h2>
-<div class="story-lead">
-<p>同一块田、同一辆车、同一条服务顺序。只把会合点从田块的一端换到另一端，无人机就可能飞不完这一整行。</p>
-<p>田块两端都可以起降，一行是一次完整的服务单元。无人机受两条约束：电量决定这一行飞不飞得完，药量决定这一行喷不喷得完，两者不能互相抵扣。</p>
-<p>会合点换了，无人机额外飞行的距离就变了。返航段占掉的电量不能用来喷药，于是同一行在一种会合下飞得完，在另一种会合下可能飞不完。</p>
-</div>
-<p class="links"><a href="projects/h4/index.html">展卷读全文 →</a></p>
+<p class="cover-note">封面插图为示意，非实景照片或实验图。</p>
 </section>
 
-<a class="slip" href="writing/why-capacity/index.html">
-<span class="eyebrow">本期观点</span>
-<strong>总量够，不等于现在能用。</strong>
-</a>
-
-<div class="more-projects">
-<div class="more-head">
-<span class="eyebrow">其余三项</span>
-<a class="sec-more" href="projects/index.html">全部 4 个项目 →</a>
-</div>
-<div class="mini-grid">
-<article class="mini">
-<span class="num">02</span>
-<h3><a href="projects/tug-barge/index.html">拖轮与驳船</a></h3>
-<p>10 点发航、11 点空驳才能调度。</p>
-</article>
-<article class="mini">
-<span class="num">03</span>
-<h3><a href="projects/ais/index.html">AIS 船位预测</a></h3>
-<p>用 AIS 与气象海况做轨迹预测，输出供下游调度使用。</p>
-</article>
-<article class="mini">
-<span class="num">04</span>
-<h3><a href="projects/xupu/index.html">溆浦路线规划</a></h3>
-<p>两天抵达、预算、开放时间与必去点的应用原型。</p>
-</article>
+<div class="cover-side">
+<ol class="cover-lines">
+<li><a href="#foreword"><span class="seal">卷首</span><b>许愿的模型，和还没塌的墙</b><span class="cl-d">运筹与 AI 的两点想法</span></a></li>
+<li><a href="#projects"><span class="seal">项目</span><b>四个调度问题</b><span class="cl-d">农田协同 · 拖轮驳船 · 船位预测 · 路线规划</span></a></li>
+<li><a href="#papers"><span class="seal">论文</span><b>1 篇 · Scientific Reports (2026)</b><span class="cl-d">电动公交动态碳排放核算</span></a></li>
+</ol>
+<div class="cover-foot">
+<a class="enter" href="#main">进入 ↓</a>
 </div>
 </div>
-<p class="cover-note">封面插图为示意，非实景照片或实验图。</p>
+</div>
 </header>
 </div>
 
 <main id="main" class="wrap">
 
-<section class="section" id="notes">
-<header class="section-head">
-<h2>手记</h2>
-<span class="anno">总量够，不等于现在能用</span>
-<a class="sec-more" href="writing/index.html">全部 1 篇手记 →</a>
-</header>
-<article class="note-feature">
-<p class="note-meta"><span class="seal">卷首</span>手记 No.01 · 2026.12 · 所属项目：拖轮与驳船 · 阅读约 3 分钟</p>
-<h3><a href="writing/why-capacity/index.html">为什么总容量够，任务还是排不进去？</a></h3>
-<p>总量够和排得进去是两件事：两台机器、一个空驳，最后提出两个对照实验。</p>
-<p class="links"><a href="writing/why-capacity/index.html">阅读全文 →</a></p>
-</article>
+<section class="section" id="foreword">
+<div class="foreword-box">
+<a class="slip" href="foreword/index.html">
+<span class="eyebrow">本期观点</span>
+<strong>许愿给得了结果，给不了「我知道它是对的」。</strong>
+</a>
+<h3 class="fb-title"><span class="seal">卷首</span><a href="foreword/index.html">许愿的模型，和还没塌的墙</a></h3>
+<p class="fb-text">AI 让写出模型变便宜了，但写对没有跟着变便宜。墙还没塌，我该做的事没有变。</p>
+<p class="fb-foot"><span class="fb-meta">2026.12 · 阅读约 3 分钟</span><a class="fb-more" href="foreword/index.html">展卷读全文 →</a></p>
+</div>
 </section>
 
-<div class="minor">
-<div>
+<section class="section" id="projects">
+<header class="section-head">
+<h2>项目</h2>
+<span class="anno">什么约束让这件事排不进去</span>
+<a class="sec-more" href="projects/index.html">全部 4 个项目 →</a>
+</header>
+<ol class="toc">
+<li>
+<span class="num">01</span>
+<div class="body">
+<a class="t" href="projects/h4/index.html">H4 · 农田卡车与无人机</a>
+<p class="d">田块两端可起降、整行服务，卡车与无人机配合；电量与药量是两条各自的约束。</p>
+<span class="meta">脉络：农田协同 · 起止时间与状态<span class="todo">待补充</span></span>
+</div>
+</li>
+<li>
+<span class="num">02</span>
+<div class="body">
+<a class="t" href="projects/tug-barge/index.html">拖轮与驳船</a>
+<p class="d">10 点发航、11 点空驳才能调度：时序先于费用。</p>
+<span class="meta">脉络：航运调度 · 起止时间与状态<span class="todo">待补充</span></span>
+</div>
+</li>
+<li>
+<span class="num">03</span>
+<div class="body">
+<a class="t" href="projects/ais/index.html">AIS 船位预测</a>
+<p class="d">用 AIS 与气象海况做船舶轨迹预测，输出交给下游调度。</p>
+<span class="meta">脉络：轨迹预测 · 起止时间与状态<span class="todo">待补充</span></span>
+</div>
+</li>
+<li>
+<span class="num">04</span>
+<div class="body">
+<a class="t" href="projects/xupu/index.html">溆浦路线规划</a>
+<p class="d">两天抵达，预算、开放时间与必去点；应用原型，不是官方上线系统。</p>
+<span class="meta">脉络：应用原型 · 起止时间与状态<span class="todo">待补充</span></span>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="section" id="papers">
+<header class="section-head">
 <h2>论文</h2>
+<span class="anno">按标准格式单独列</span>
+<a class="sec-more" href="papers/index.html">全部 1 篇论文 →</a>
+</header>
+<div class="paper-item">
 <p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
 <p>第三作者；实验由团队完成。</p>
 <p class="links">DOI：<a href="https://www.nature.com/articles/s41598-026-49360-y">期刊原文</a><br>
 GitHub：<a href="https://github.com/Dalianmaritime">github.com/Dalianmaritime</a></p>
 </div>
-<div>
+</section>
+
+<section class="section" id="about">
+<header class="section-head">
 <h2>关于</h2>
+<span class="anno">运筹与调度 · 清华 SIGS</span>
+</header>
+<div class="about-text">
 <p>支晨浩，清华大学深圳国际研究生院物流工程与管理硕士在读（2025 年起），本科就读于大连海事大学交通运输专业。</p>
 <p>研究方向是运筹与调度：农田里的卡车与无人机协同、拖轮与驳船调度，以及基于 AIS 与气象海况的船舶轨迹预测。</p>
 <p class="links"><a href="cv/index.html">网页简历</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
 </div>
-</div>
-</main>
-
-<section class="band">
-<div class="wrap">
-<h2>研究之外 · 鹏羽探索精灵</h2>
-<div class="band-grid">
-<div class="band-text">
-<p>换一种方式做东西。书页做羽翼，深圳湾的海浪做底色，再系一条紫围巾。</p>
-<p>这是一个校园文创设计。我把形象放到帆布袋上，看看翼形、浪线和紫色提手如何在同一件物品上呼应。</p>
-</div>
-<figure class="band-fig">
-<a class="preview" href="assets/pengyu.webp" data-preview><img src="assets/pengyu.webp" alt="鹏羽探索精灵：书页羽翼、深圳湾海浪、紫围巾" loading="lazy"></a>
-<figcaption>帆布袋设计样机 · 非实物照片 · 点击放大</figcaption>
-</figure>
-</div>
-</div>
 </section>
+</main>
 
 <footer class="site-foot wrap">
 <p class="colophon">
 <span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
-<span><a href="archive/index.html">编年</a> · <a href="rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+<span><a href="cv/index.html">简历</a> · <a href="off-duty/index.html">研究之外</a> · <a href="archive/index.html">编年</a> · <a href="rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
 </p>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="查看大图">
-<form method="dialog"><button aria-label="关闭大图">关闭 ×</button></form>
-<img alt="">
-</dialog>
-<script src="assets/js/preview.js" defer></script>
 </body>
 </html>

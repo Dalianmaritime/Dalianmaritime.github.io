@@ -106,6 +106,12 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 .links{font-family:var(--sans);font-size:.88rem;line-height:1.9}
 .ext{white-space:nowrap}
 
+/* 论文条目：单条不加线，多条之间用细线分隔 */
+.paper-item p{margin:0 0 .7rem}
+.paper-item p:last-child{margin-bottom:0}
+.paper-item + .paper-item{border-top:1px solid var(--hair);margin-top:1.6rem;
+  padding-top:1.6rem}
+
 /* 项目页元信息三条 */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem;
   border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);
@@ -239,6 +245,10 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 .article{max-width:var(--measure)}
 .article p{margin:0 0 1.5rem}
 .article p:first-of-type{font-size:1.08rem}
+.article h2{font:750 .84rem/1.4 var(--sans);letter-spacing:.15em;
+  text-transform:uppercase;color:var(--purple);border-top:1px solid var(--ink);
+  padding-top:.8rem;margin:2.4rem 0 1rem}
+.article h2:first-child{margin-top:0}
 
 /* ── 手记页 ───────────────────────────────── */
 .standfirst{font-size:1.18rem;line-height:1.7;max-width:34em;margin:0 0 .9rem}

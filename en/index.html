@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chenhao Zhi · Research Notes</title>
-<meta name="description" content="Research notes by Chenhao Zhi on operations research and scheduling: trucks and drones in the field, tugs and barges, AIS trajectory prediction, and a Xupu route-planning prototype.">
+<meta name="description" content="Research notes by Chenhao Zhi on operations research and scheduling: a foreword, trucks and drones in the field, tugs and barges, AIS trajectory prediction, and a Xupu route-planning prototype.">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/cover.css">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
@@ -19,9 +19,10 @@
 <div class="topline">
 <span class="eyebrow">Fieldnotes on scheduling</span>
 <nav class="site-nav" aria-label="Main navigation">
+<a href="foreword/index.html">Foreword</a>
 <a href="projects/index.html">Projects</a>
 <a href="writing/index.html">Notes</a>
-<a href="cv/index.html">Résumé</a>
+<a href="papers/index.html">Papers</a>
 <a class="lang" href="../index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 </div>
@@ -37,110 +38,116 @@
 </div>
 <p class="intro">I study how to coordinate vehicles, equipment, and tasks when time and resources are limited.</p>
 
+<div class="cover-spread">
 <section class="cover-story">
 <a class="story-art" href="projects/h4/index.html" aria-label="Where should the truck and drone meet?"><img src="../assets/field.webp" alt="" fetchpriority="high"></a>
-<p class="story-meta"><span class="seal">Lead essay</span>H4 / Field operations</p>
+<p class="story-meta"><span class="seal">Cover story</span>H4 / Field operations</p>
 <h2 class="story-title"><a href="projects/h4/index.html">Where should the truck and drone meet?</a></h2>
-<div class="story-lead">
-<p>Same field, same truck, same service order. Move the rendezvous point from one end of the row to the other, and the drone may no longer finish that row.</p>
-<p>Both ends of a row can be used for take-off and landing, and one row is a complete unit of service. The drone carries two constraints: the battery decides whether the row can be flown to the end, the payload decides whether it can be sprayed to the end, and neither can be traded against the other.</p>
-<p>Change the rendezvous point and the extra flight distance changes with it. Battery spent on the extra leg cannot be spent on spraying, so the same row can be finishable under one rendezvous and not under the other.</p>
-</div>
-<p class="links"><a href="projects/h4/index.html">Read the full story →</a></p>
+<p class="cover-note">The cover illustration is schematic, not a photograph or an experimental figure.</p>
 </section>
 
-<a class="slip" href="writing/why-capacity/index.html">
-<span class="eyebrow">This issue</span>
-<strong>Capacity is not availability.</strong>
-</a>
-
-<div class="more-projects">
-<div class="more-head">
-<span class="eyebrow">The other three</span>
-<a class="sec-more" href="projects/index.html">All 4 projects →</a>
-</div>
-<div class="mini-grid">
-<article class="mini">
-<span class="num">02</span>
-<h3><a href="projects/tug-barge/index.html">Tugs and barges</a></h3>
-<p>The tug sails at 10:00; the empty barge is only available at 11:00.</p>
-</article>
-<article class="mini">
-<span class="num">03</span>
-<h3><a href="projects/ais/index.html">AIS trajectory prediction</a></h3>
-<p>Trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
-</article>
-<article class="mini">
-<span class="num">04</span>
-<h3><a href="projects/xupu/index.html">Xupu route planning</a></h3>
-<p>An application prototype: two-day arrival, budget, opening hours and must-visit stops.</p>
-</article>
+<div class="cover-side">
+<ol class="cover-lines">
+<li><a href="#foreword"><span class="seal">Foreword</span><b>The wishing model, and a wall that has not fallen yet</b><span class="cl-d">Two thoughts on operations research and AI</span></a></li>
+<li><a href="#projects"><span class="seal">Projects</span><b>Four scheduling questions</b><span class="cl-d">Field coordination · Tugs and barges · Trajectory prediction · Route planning</span></a></li>
+<li><a href="#papers"><span class="seal">Papers</span><b>1 paper · Scientific Reports (2026)</b><span class="cl-d">Dynamic carbon accounting for electric buses</span></a></li>
+</ol>
+<div class="cover-foot">
+<a class="enter" href="#main">Enter ↓</a>
 </div>
 </div>
-<p class="cover-note">The cover artwork is illustrative, not field photography or experimental data.</p>
+</div>
 </header>
 </div>
 
 <main id="main" class="wrap">
 
-<section class="section" id="notes">
-<header class="section-head">
-<h2>Notes</h2>
-<span class="anno">Capacity is not availability</span>
-<a class="sec-more" href="writing/index.html">All 1 note →</a>
-</header>
-<article class="note-feature">
-<p class="note-meta"><span class="seal">Lead essay</span>Note No.01 · 2026.12 · Project: Tugs and barges · about 3 min</p>
-<h3><a href="writing/why-capacity/index.html">Why can a schedule fail when total capacity is enough?</a></h3>
-<p>Having enough in total and fitting into a schedule are different things: two machines, one empty barge, and a controlled experiment at the end.</p>
-<p class="links"><a href="writing/why-capacity/index.html">Read the note →</a></p>
-</article>
+<section class="section" id="foreword">
+<div class="foreword-box">
+<a class="slip" href="foreword/index.html">
+<span class="eyebrow">This issue</span>
+<strong>Wishing can deliver a result; it cannot deliver “I know it is right”.</strong>
+</a>
+<h3 class="fb-title"><span class="seal">Foreword</span><a href="foreword/index.html">The wishing model, and a wall that has not fallen yet</a></h3>
+<p class="fb-text">AI has made writing a model cheap, but writing a correct one has not got cheaper with it. The wall has not fallen, and what I have to do has not changed.</p>
+<p class="fb-foot"><span class="fb-meta">2026.12 · About 3 min</span><a class="fb-more" href="foreword/index.html">Read the foreword →</a></p>
+</div>
 </section>
 
-<div class="minor">
-<div>
-<h2>Paper</h2>
+<section class="section" id="projects">
+<header class="section-head">
+<h2>Projects</h2>
+<span class="anno">Which constraint keeps it from fitting in</span>
+<a class="sec-more" href="projects/index.html">All 4 projects →</a>
+</header>
+<ol class="toc">
+<li>
+<span class="num">01</span>
+<div class="body">
+<a class="t" href="projects/h4/index.html">H4 · Trucks and drones in the field</a>
+<p class="d">Both ends of a field row can be used for take-off and landing, a row is served as a whole, and truck and drone work together; battery and payload are two separate constraints.</p>
+<span class="meta">Line: field coordination · dates and status <span class="todo">to be added</span></span>
+</div>
+</li>
+<li>
+<span class="num">02</span>
+<div class="body">
+<a class="t" href="projects/tug-barge/index.html">Tugs and barges</a>
+<p class="d">The tug sails at 10:00 and the empty barge is only available at 11:00: timing comes before cost.</p>
+<span class="meta">Line: maritime scheduling · dates and status <span class="todo">to be added</span></span>
+</div>
+</li>
+<li>
+<span class="num">03</span>
+<div class="body">
+<a class="t" href="projects/ais/index.html">AIS trajectory prediction</a>
+<p class="d">Ship trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
+<span class="meta">Line: trajectory prediction · dates and status <span class="todo">to be added</span></span>
+</div>
+</li>
+<li>
+<span class="num">04</span>
+<div class="body">
+<a class="t" href="projects/xupu/index.html">Xupu route planning</a>
+<p class="d">Two-day arrival, budget, opening hours and must-visit stops; an application prototype, not an officially launched system.</p>
+<span class="meta">Line: application prototype · dates and status <span class="todo">to be added</span></span>
+</div>
+</li>
+</ol>
+</section>
+
+<section class="section" id="papers">
+<header class="section-head">
+<h2>Papers</h2>
+<span class="anno">Listed separately in standard format</span>
+<a class="sec-more" href="papers/index.html">All 1 paper →</a>
+</header>
+<div class="paper-item">
 <p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
 <p>Third author; the experiments were carried out by the team.</p>
 <p class="links">DOI: <a href="https://www.nature.com/articles/s41598-026-49360-y">Publisher’s article</a><br>
 GitHub: <a href="https://github.com/Dalianmaritime">github.com/Dalianmaritime</a></p>
 </div>
-<div>
+</section>
+
+<section class="section" id="about">
+<header class="section-head">
 <h2>About</h2>
+<span class="anno">Operations research &amp; scheduling · Tsinghua SIGS</span>
+</header>
+<div class="about-text">
 <p>Chenhao Zhi is a master's student in Logistics Engineering and Management at Tsinghua Shenzhen International Graduate School, starting in 2025. He studied Transportation at Dalian Maritime University.</p>
 <p>His work is in operations research and scheduling: truck and drone coordination in the field, tug and barge scheduling, and ship trajectory prediction from AIS and weather and sea-state data.</p>
 <p class="links"><a href="cv/index.html">Web CV</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
 </div>
-</div>
-</main>
-
-<section class="band">
-<div class="wrap">
-<h2>Beyond research · Pengyu Explorer Sprite</h2>
-<div class="band-grid">
-<div class="band-text">
-<p>Book pages become wings, while waves from Shenzhen Bay carry the character across the canvas. The purple handles echo its scarf.</p>
-<p>This campus design explores how a character changes when it moves from the sketchbook onto an everyday object.</p>
-</div>
-<figure class="band-fig">
-<a class="preview" href="../assets/pengyu.webp" data-preview><img src="../assets/pengyu.webp" alt="Pengyu Explorer Sprite: book-page wings, Shenzhen Bay waves, a purple scarf" loading="lazy"></a>
-<figcaption>Canvas tote design mockup, not a product photograph. Click to enlarge.</figcaption>
-</figure>
-</div>
-</div>
 </section>
+</main>
 
 <footer class="site-foot wrap">
 <p class="colophon">
 <span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
-<span><a href="archive/index.html">Chronicle</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
+<span><a href="cv/index.html">Résumé</a> · <a href="off-duty/index.html">Off duty</a> · <a href="archive/index.html">Chronicle</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
 </p>
 </footer>
-
-<dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
-<form method="dialog"><button aria-label="Close image">Close ×</button></form>
-<img alt="">
-</dialog>
-<script src="../assets/js/preview.js" defer></script>
 </body>
 </html>
