@@ -131,8 +131,9 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
   border:1px solid var(--purple);color:var(--purple);padding:.1rem .5rem;white-space:nowrap}
 
 /* ── 两栏：正文 + 侧栏 ────────────────────── */
-.cols{display:grid;grid-template-columns:minmax(0,var(--measure)) var(--side);gap:3.5rem;
-  justify-content:space-between;align-items:start;max-width:64rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) var(--side);gap:3rem;align-items:start}
+.cols > div > p,.cols > div > ul,.cols > div > ol,.cols > div > .note,
+.cols > div > .schematic,.cols > div > .timeline{max-width:var(--measure)}
 .cols p{margin-bottom:1.1rem}
 .side{position:sticky;top:2rem;font-family:var(--sans);font-size:.86rem;line-height:1.7;
   border-top:2px solid var(--ink);padding-top:.9rem}
@@ -141,6 +142,36 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 .side h3:first-child{margin-top:0}
 .side ul{list-style:none;padding:0;margin:0}
 .side li{padding:.15rem 0}
+
+/* ── 项目页主视觉 ─────────────────────────── */
+.project-art{margin:2rem 0 2.6rem}
+.project-art img{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;
+  border:1px solid var(--ink);background:var(--paper)}
+.project-art figcaption{margin-top:.5rem;font-family:var(--sans);font-size:.78rem;
+  color:var(--ink-soft)}
+
+/* ── 示意 A / B 并排对照 ───────────────────── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.4rem 0}
+.compare .schematic{margin:0}
+.compare .schematic{padding:.9rem}
+.compare .sch-end{min-width:5.5rem;padding:.45rem .5rem}
+.compare .sch-leg{flex:1 1 6rem;padding:.7rem .3rem}
+.compare .sch-foot{grid-column:1/-1;margin:0}
+
+/* ── 决策卡：横向三列 ─────────────────────── */
+.decisions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;
+  margin:1.2rem 0 0}
+.decision{border-top:1px solid var(--ink);padding-top:.8rem}
+.decision .num{display:block;font:700 1.4rem/1 var(--display);color:var(--purple);
+  margin-bottom:.5rem}
+.decision h3{font-size:1.05rem;font-weight:700;margin-bottom:.4rem}
+.decision p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+/* ── 档案：元信息与链接，置于文末 ─────────── */
+.archive-block{margin:3rem 0 0;border-top:2px solid var(--ink);padding-top:.9rem}
+.archive-block h2{font:750 .84rem/1.4 var(--sans);letter-spacing:.15em;
+  text-transform:uppercase;color:var(--purple);margin-bottom:1rem}
+.archive-block .facts{margin:0 0 1rem;border-top:0;padding-top:0}
 
 /* ── 紫色注释 ─────────────────────────────── */
 .note{border-left:4px solid var(--purple);background:var(--purple-note);
@@ -299,8 +330,12 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 .colophon a{color:inherit}
 
 /* ── 窄屏 ─────────────────────────────────── */
+@media (max-width:1100px){
+  .decisions{grid-template-columns:1fr;gap:1.2rem}
+}
 @media (max-width:900px){
   .cols{grid-template-columns:1fr;gap:2rem}
+  .compare{grid-template-columns:1fr}
   .side{position:static}
   .cv-card{grid-template-columns:1fr}
   .band-grid{grid-template-columns:1fr}

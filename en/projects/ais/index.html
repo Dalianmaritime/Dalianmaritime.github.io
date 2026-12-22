@@ -28,16 +28,14 @@
 <main id="main" class="wrap">
 <nav class="crumb"><a href="../index.html">← All projects</a></nav>
 
-<p class="meta-line">Project No.03 · Line: trajectory prediction · dates and status <span class="todo">to be added</span></p>
+<p class="meta-line">Project No.03 · Line: trajectory prediction</p>
 <h1 class="title">Trajectory prediction from AIS and weather and sea-state data</h1>
 <p class="lead">The part I am responsible for is predicting ship trajectories from AIS data together with weather and sea-state data, and handing the output to downstream scheduling.</p>
 
-<dl class="facts">
-<div><dt>My role</dt><dd>Trajectory prediction <span class="todo">to be added</span></dd></div>
-<div><dt>Tools and solvers</dt><dd><span class="todo">to be added</span></dd></div>
-<div><dt>Scale and status</dt><dd><span class="todo">to be added</span></dd></div>
-</dl>
-<p class="links">Code <span class="todo">to be added</span> · Paper <span class="todo">to be added</span> · Demo <span class="todo">to be added</span></p>
+<figure class="project-art">
+<img src="../../../assets/project-ais.webp" alt="Chart-like engraving of a coastline and open sea with a merchant ship; a solid purple line with dots marks the past track, a purple dashed fan ahead marks the predicted track, three purple arrows show wind direction and purple wave lines show sea state" width="1536" height="512">
+<figcaption>Illustrative artwork: the solid purple line is the historical track, the dashed fan is the uncertainty of the predicted trajectory, the arrows are wind and the wave lines are sea state. Not field photography or experimental data.</figcaption>
+</figure>
 
 <div class="cols">
 <div>
@@ -58,8 +56,23 @@
 </div>
 
 <h2>§2 My work</h2>
-<p><b>Model type, data sources and time range</b> <span class="todo">to be added</span></p>
-<p><b>Who takes over downstream scheduling</b> <span class="todo">to be added</span></p>
+<div class="decisions">
+<article class="decision">
+<span class="num">01</span>
+<h3>Align both data sources on one time axis</h3>
+<p>The historical and current AIS tracks are combined with wind, wave and current data before they enter the model together.</p>
+</article>
+<article class="decision">
+<span class="num">02</span>
+<h3>The output is a prediction, not a schedule</h3>
+<p>A sequence of future positions over a time window. What downstream receives is the prediction, not a schedule computed on my side.</p>
+</article>
+<article class="decision">
+<span class="num">03</span>
+<h3>Model type and data sources</h3>
+<p><span class="todo">to be added</span></p>
+</article>
+</div>
 
 <h2>§3 Results and evidence</h2>
 <p>Publishable accuracy figures and result figures <span class="todo">to be added</span></p>
@@ -69,6 +82,7 @@
 <ul>
 <li>I did not build the downstream scheduling solver.</li>
 <li>This page reports no real-time performance and no accuracy figures.</li>
+<li>Who takes over downstream scheduling <span class="todo">to be added</span></li>
 </ul>
 </aside>
 </div>
@@ -80,10 +94,18 @@
 <ul><li><span class="todo">to be added</span></li></ul>
 <h3>Related notes</h3>
 <ul><li>None yet</li></ul>
-<h3>Code</h3>
-<ul><li><span class="todo">to be added</span></li></ul>
 </aside>
 </div>
+
+<section class="archive-block">
+<h2>Archive</h2>
+<dl class="facts">
+<div><dt>My role</dt><dd>Trajectory prediction <span class="todo">to be added</span></dd></div>
+<div><dt>Tools and solvers</dt><dd><span class="todo">to be added</span></dd></div>
+<div><dt>Scale and status</dt><dd>Dates and status <span class="todo">to be added</span></dd></div>
+</dl>
+<p class="links">Code <span class="todo">to be added</span> · Paper <span class="todo">to be added</span> · Demo <span class="todo">to be added</span></p>
+</section>
 
 <nav class="pager">
 <a href="../tug-barge/index.html">← 02 Tugs and barges</a>

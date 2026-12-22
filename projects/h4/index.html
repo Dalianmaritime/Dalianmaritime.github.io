@@ -28,52 +28,66 @@
 <main id="main" class="wrap">
 <nav class="crumb"><a href="../index.html">← 项目总目录</a></nav>
 
-<p class="meta-line">项目 No.01 · 脉络：农田协同 · 起止时间与状态<span class="todo">待补充</span></p>
+<p class="meta-line">项目 No.01 · 脉络：农田协同</p>
 <h1 class="title">田块顺序不变，为什么换个会合点就可能飞不完？</h1>
 <p class="lead">同一块田、同一辆车、同一条服务顺序。只把会合点从田块的一端换到另一端，无人机就可能飞不完这一整行。</p>
 
-<dl class="facts">
-<div><dt>我的角色</dt><dd>模型与精确求解算法<span class="todo">待补充</span></dd></div>
-<div><dt>工具与求解器</dt><dd><span class="todo">待补充</span></dd></div>
-<div><dt>规模与状态</dt><dd><span class="todo">待补充</span></dd></div>
-</dl>
-<p class="links">代码仓库<span class="todo">待补充</span> · 论文<span class="todo">待补充</span> · 演示<span class="todo">待补充</span></p>
+<figure class="project-art">
+<img src="../../assets/project-h4.webp" alt="农田版画：卡车停在田行一端，无人机在行中喷洒，紫色虚线标出起点、会合点与终点三个圆环" width="1536" height="512">
+<figcaption>示意插图：紫色虚线为会合路线，三个圆环依次是起点、会合点与终点。非实景照片或实验图。</figcaption>
+</figure>
 
 <div class="cols">
 <div>
 <h2>§1 问题与设定</h2>
+<p>田块按行作业，一行是一次完整的服务单元。田块两端都可以起降：无人机可以在行的起点端起飞，也可以在终点端起飞。卡车在两端之间移动，负责接应与补给。</p>
+<p>无人机受两条约束，两条不能互相抵扣。</p>
 <ul>
-<li>田块按行作业，一行是一次完整的服务单元。</li>
-<li>田块两端都可以起降：无人机可以在行的起点端起飞，也可以在终点端起飞。</li>
-<li>卡车在两端之间移动，负责接应与补给。</li>
-<li>无人机受两条约束：电量决定这一行飞不飞得完，药量决定这一行喷不喷得完。两者不能互相抵扣。</li>
+<li>电量：决定这一行飞不飞得完。</li>
+<li>药量：决定这一行喷不喷得完。</li>
+<li>会合：车与机必须在同一时间、同一地点碰头。</li>
 </ul>
 
-<h2>§2 我的工作</h2>
-<p><b>模型。</b>我把田块两侧的端点显式建模，以整行为服务单位。在给定作业期限与可用团队数量的前提下，目标是覆盖所有田行，并最小化无人机能耗与卡车行驶成本。每个架次都要满足电量、药量和车机在同一时间、地点完成会合的约束。</p>
-<p><b>算法。</b>在精确求解设计中，侧点图保留端点选择和作业方向；逻辑型 Benders 分解把上层调度决策与由它引出的子问题可行性检查分开。</p>
-<p><b>为什么先做可行性。</b>会合点换了，无人机额外飞行的距离就变了。返航段占掉的电量不能用来喷药，于是同一行在一种会合下飞得完，在另一种会合下可能飞不完。</p>
-
+<div class="compare">
 <figure class="schematic">
 <figcaption>示意 A · 起点端会合</figcaption>
 <div class="sch-row">
 <span class="sch-end"><b>起点端</b>卡车接应</span>
-<span class="sch-leg">无人机整行服务 · 载药飞行</span>
-<span class="sch-end"><b>终点端</b>无人机完成喷洒</span>
+<span class="sch-leg">整行服务 · 载药飞行</span>
+<span class="sch-end"><b>终点端</b>完成喷洒</span>
 </div>
-<p class="sch-return">完成田行服务后空飞：终点端 → 起点端</p>
-<p class="sch-foot">文字排版示意，不是实验结果图。</p>
+<p class="sch-return">空飞返航：终点端 → 起点端</p>
 </figure>
 <figure class="schematic">
 <figcaption>示意 B · 终点端会合</figcaption>
 <div class="sch-row">
 <span class="sch-end"><b>起点端</b>无人机起飞</span>
-<span class="sch-leg">无人机整行服务 · 载药飞行</span>
+<span class="sch-leg">整行服务 · 载药飞行</span>
 <span class="sch-end"><b>终点端</b>卡车接应</span>
 </div>
 <p class="sch-return none">没有额外返航段</p>
-<p class="sch-foot">文字排版示意，不是实验结果图。</p>
 </figure>
+<p class="sch-foot">同一块田、同一条服务顺序，只改会合点。文字排版示意，不是实验结果图。</p>
+</div>
+
+<h2>§2 我的工作</h2>
+<div class="decisions">
+<article class="decision">
+<span class="num">01</span>
+<h3>把端点显式建模</h3>
+<p>田块两侧的端点显式建模，以整行为服务单位。目标是覆盖所有田行，并最小化无人机能耗与卡车行驶成本。</p>
+</article>
+<article class="decision">
+<span class="num">02</span>
+<h3>侧点图 + 逻辑型 Benders</h3>
+<p>侧点图保留端点选择和作业方向；逻辑型 Benders 分解把上层调度决策与它引出的子问题可行性检查分开。</p>
+</article>
+<article class="decision">
+<span class="num">03</span>
+<h3>先可行，再优化</h3>
+<p>会合点换了，返航段占掉的电量就不能用来喷药。同一行在一种会合下飞得完，在另一种会合下可能飞不完。</p>
+</article>
+</div>
 
 <h2>§3 结果与证据</h2>
 <p>把一份已经排好的计划固定下来，只改会合点，重放这一行：某一个单点从飞得完变成飞不完。</p>
@@ -103,10 +117,18 @@
 <ul><li>侧点图</li><li>逻辑型 Benders 分解</li></ul>
 <h3>相关手记</h3>
 <ul><li><a href="../../writing/why-capacity/index.html">为什么总容量够，任务还是排不进去？</a></li></ul>
-<h3>代码</h3>
-<ul><li><span class="todo">待补充</span></li></ul>
 </aside>
 </div>
+
+<section class="archive-block">
+<h2>档案</h2>
+<dl class="facts">
+<div><dt>我的角色</dt><dd>模型与精确求解算法<span class="todo">待补充</span></dd></div>
+<div><dt>工具与求解器</dt><dd><span class="todo">待补充</span></dd></div>
+<div><dt>规模与状态</dt><dd>起止时间与状态<span class="todo">待补充</span></dd></div>
+</dl>
+<p class="links">代码仓库<span class="todo">待补充</span> · 论文<span class="todo">待补充</span> · 演示<span class="todo">待补充</span></p>
+</section>
 
 <nav class="pager">
 <a href="../xupu/index.html">← 04 溆浦路线规划</a>

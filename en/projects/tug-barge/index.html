@@ -28,30 +28,20 @@
 <main id="main" class="wrap">
 <nav class="crumb"><a href="../index.html">← All projects</a></nav>
 
-<p class="meta-line">Project No.02 · Line: maritime scheduling · dates and status <span class="todo">to be added</span></p>
+<p class="meta-line">Project No.02 · Line: maritime scheduling</p>
 <h1 class="title">The tug sails at 10:00; the empty barge is only available at 11:00</h1>
 <p class="lead">The tug sails at 10:00 and the empty barge is in position only at 11:00. That one hour separates whether the work fits into the schedule from how well it is scheduled.</p>
 
-<dl class="facts">
-<div><dt>My role</dt><dd><span class="todo">to be added</span></dd></div>
-<div><dt>Tools and solvers</dt><dd><span class="todo">to be added</span></dd></div>
-<div><dt>Scale and status</dt><dd><span class="todo">to be added</span></dd></div>
-</dl>
-<p class="links">Code <span class="todo">to be added</span> · Paper <span class="todo">to be added</span> · Demo <span class="todo">to be added</span></p>
+<figure class="project-art">
+<img src="../../../assets/project-tug-barge.webp" alt="Engraving of a river: a tug towing a loaded barge downstream on the left, an empty barge moored at a stone quay on the right, two purple clock faces in the sky showing ten and eleven o'clock, and a purple dashed line from the tug to the empty barge" width="1536" height="512">
+<figcaption>Illustrative artwork: the two clocks are the departure time and the time the empty barge becomes available; the dashed line shows that the barge misses this departure. Not field photography or experimental data.</figcaption>
+</figure>
 
 <div class="cols">
 <div>
 <h2>§1 Timing comes before cost</h2>
-<ul>
-<li>The tug's departure time and the empty barge's arrival time are given timing, not variables that can be shifted freely.</li>
-<li>Sailing at 10:00 with an empty barge available at 11:00 means there is no usable empty barge between 10:00 and 11:00; any job that needs one has to be scheduled after 11:00.</li>
-<li>So check whether the timing allows the work at all, and only then look at cost.</li>
-</ul>
-
-<h2>§2 My work</h2>
-<p><b>Model.</b> Once the voyages and the times are fixed, the scheduling problem can be written as an exact minimum-cost flow: time points become nodes, feasible towing jobs become arcs, and the cost sits on the arcs.</p>
-<p><b>What "exact" means here.</b> Optimal inside that fixed frame; it does not cover the choice of voyages or the adjustment of times.</p>
-<p><b>Scope.</b> So this page does not claim that the whole joint scheduling is optimal. Treating voyages and times as decisions as well is a different problem.</p>
+<p>The tug's departure time and the empty barge's arrival time are given timing, not variables that can be shifted freely. Sailing at 10:00 with an empty barge available at 11:00 means there is no usable empty barge between 10:00 and 11:00; any job that needs one has to be scheduled after 11:00.</p>
+<p>So check whether the timing allows the work at all, and only then look at cost.</p>
 
 <figure class="timeline">
 <figcaption>A sketch of the time axis</figcaption>
@@ -60,6 +50,25 @@
 <div class="tl-axis"><span>10:00</span><span>11:00</span></div>
 <p class="sch-foot">A text layout sketch, not a figure of results.</p>
 </figure>
+
+<h2>§2 My work</h2>
+<div class="decisions">
+<article class="decision">
+<span class="num">01</span>
+<h3>Treat timing as a constraint, not a variable</h3>
+<p>Departure and availability times are given and are not shifted; feasibility is decided before cost is compared.</p>
+</article>
+<article class="decision">
+<span class="num">02</span>
+<h3>Write a minimum-cost flow once voyages and times are fixed</h3>
+<p>Time points become nodes, feasible towing jobs become arcs, and the cost sits on the arcs. Inside that fixed frame the optimum can be found.</p>
+</article>
+<article class="decision">
+<span class="num">03</span>
+<h3>Claim optimality only inside that frame</h3>
+<p>It does not cover the choice of voyages or the adjustment of times, so this page does not claim the whole joint scheduling is optimal.</p>
+</article>
+</div>
 
 <h2>§3 Results and evidence</h2>
 <p>Instance scale, publishable results and result figures <span class="todo">to be added</span></p>
@@ -81,10 +90,18 @@
 <ul><li>Minimum-cost flow</li></ul>
 <h3>Related notes</h3>
 <ul><li><a href="../../writing/why-capacity/index.html">Why can a schedule fail when total capacity is enough?</a></li></ul>
-<h3>Code</h3>
-<ul><li><span class="todo">to be added</span></li></ul>
 </aside>
 </div>
+
+<section class="archive-block">
+<h2>Archive</h2>
+<dl class="facts">
+<div><dt>My role</dt><dd><span class="todo">to be added</span></dd></div>
+<div><dt>Tools and solvers</dt><dd><span class="todo">to be added</span></dd></div>
+<div><dt>Scale and status</dt><dd>Dates and status <span class="todo">to be added</span></dd></div>
+</dl>
+<p class="links">Code <span class="todo">to be added</span> · Paper <span class="todo">to be added</span> · Demo <span class="todo">to be added</span></p>
+</section>
 
 <nav class="pager">
 <a href="../h4/index.html">← 01 H4 Trucks and drones</a>

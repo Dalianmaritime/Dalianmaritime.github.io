@@ -18,12 +18,13 @@ css/site.css          全站样式
 css/cover.css         封面专用样式（仅首页加载）
 assets/fonts/         Bodoni Moda（SIL OFL 1.1，自托管）
 assets/js/preview.js  图片放大预览（约 20 行，无依赖）
+assets/project-*.webp 四个项目页的主视觉插图（3:1）
 ```
 
 ## 维护要点
 - 刊头字体是自托管的 Bodoni Moda，文件在 `assets/fonts/`，不要再引系统字体做刊头。
 - 每加一篇手记，需要同时改三处：`writing/` 新页面、`writing/index.html` 的列表、`rss.xml` 的 `<item>`，以及 `archive/index.html` 的编年条目。
-- `assets/field.webp` 是从原 `assets/cover.webp` 拆出的占位图，用作首页封面故事；`assets/barge.webp` 暂未引用，保留备用。原图 `cover.webp` 未删。最终插画按卡片比例重新生成后再替换。
+- 插图：`assets/project-*.webp` 是四个项目页的主视觉；`assets/field.webp` 是首页封面故事；`assets/barge.webp` 暂未引用，保留备用。原图 `assets/cover.webp` 未删。全部为示意插图，不是实景照片或实验图。
 - 全站仍带 `noindex`。正式上线前需去掉，并补 favicon、OG 卡片、canonical 与 `sitemap.xml`。
 
 ## 部署时
