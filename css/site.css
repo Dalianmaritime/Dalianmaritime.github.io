@@ -266,50 +266,44 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 
 /* ── 简历 ─────────────────────────────────── */
 .cv-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
-  flex-wrap:wrap;margin:2.2rem 0 .4rem}
-.cv-head h1{margin:0}
-.cv-updated{font-family:var(--sans);font-size:.85rem;color:var(--ink-soft)}
-.cv-name{font-family:var(--sans);font-size:1rem;color:var(--ink-soft)}
+  flex-wrap:wrap;margin:1.4rem 0 .6rem}
+.cv-head .meta-line{margin:0}
+.cv-print{font:650 .85rem/1.6 var(--sans);color:var(--purple);background:none;
+  border:1px solid var(--purple);border-radius:0;padding:.2rem .7rem;min-height:36px;
+  cursor:pointer}
+.cv-print:hover{color:var(--purple-deep);border-color:var(--purple-deep)}
+.cv-title{font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.2;letter-spacing:-.01em;
+  margin:0 0 .5rem}
+.cv-title-en{font-family:var(--display);font-weight:600;font-size:.5em;letter-spacing:.02em;
+  color:var(--ink-soft);margin-left:.5em;white-space:nowrap}
+.cv-line{font-family:var(--sans);font-size:.9rem;color:var(--ink-soft);margin:0}
 
-.cv-card{border:1px solid var(--ink);background:var(--paper);padding:1.4rem 1.6rem;
-  margin:1.8rem 0 0;display:grid;grid-template-columns:1.2fr 1fr;gap:1.6rem 2.4rem}
-.cv-card h2{font:600 clamp(1.3rem,2.6vw,1.9rem)/1.25 var(--serif);margin:0 0 .4rem}
-.cv-card .cv-tag{margin:0 0 1rem;color:var(--ink-soft)}
-.cv-stats{display:flex;gap:1.8rem;flex-wrap:wrap;font-family:var(--sans)}
-.cv-stats div{display:flex;flex-direction:column}
-.cv-stats b{font:700 1.9rem/1.1 var(--display);color:var(--purple)}
-.cv-stats span{font-size:.8rem;color:var(--ink-soft)}
-.cv-focus{font-family:var(--sans);font-size:.86rem;line-height:1.8}
-.cv-focus h3{font:750 .74rem/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink-soft);margin:0 0 .3rem}
-.cv-focus ul{list-style:none;padding:0;margin:0}
+.cv-skills{margin:1.8rem 0 0;border-top:2px solid var(--ink);padding-top:.9rem}
+.cv-skills h2,.cv-band h2{font:750 .84rem/1.4 var(--sans);letter-spacing:.15em;
+  text-transform:uppercase;color:var(--purple);margin-bottom:1rem}
+.cv-skills .facts{grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border:0;padding:0}
 
-.cv{margin:2.4rem 0 0;border-top:2px solid var(--ink)}
-.cv-row{display:grid;grid-template-columns:10rem minmax(0,38em);gap:.4rem 1.6rem;
-  padding:1.1rem 0;border-bottom:1px solid var(--hair)}
-.cv-row h2{font:750 .82rem/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;
-  color:var(--purple)}
+.cv-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);
+  gap:0 3rem;align-items:start;margin:2.4rem 0 0}
+.cv-side{position:sticky;top:2rem}
+
+.cv-block{margin:0 0 2rem}
+.cv-block:last-child{margin-bottom:0}
+.cv-block h2{font:750 .84rem/1.4 var(--sans);letter-spacing:.15em;text-transform:uppercase;
+  color:var(--purple);border-top:1px solid var(--ink);padding-top:.8rem;margin-bottom:.9rem}
+.cv-block p{margin:0 0 .7rem}
+.cv-block p:last-child{margin-bottom:0}
 .cv-list{margin:0;padding-left:1.1rem}
-.cv-body p{margin:0 0 .7rem}
-.cv-body p:last-child{margin-bottom:0}
 .when{color:var(--ink-soft);font-size:.92rem}
 
-.cv-timeline{list-style:none;margin:0;padding:0}
-.cv-timeline li{display:grid;grid-template-columns:5.5rem 1fr;gap:.3rem 1.2rem;
-  padding:.8rem 0;border-bottom:1px solid var(--hair)}
-.cv-timeline .yr{font:700 .85rem/1.8 var(--sans);color:var(--purple)}
-.cv-timeline .todo{margin-left:0}
-.cv-timeline b{display:block;font-size:1.05rem}
-.cv-timeline p{margin:.2rem 0 0;color:var(--ink-soft);font-size:.95rem}
+.cv-projects li{padding:.8rem 0;grid-template-columns:3rem minmax(0,1fr);gap:.9rem}
+.cv-projects .num{font-size:1.15rem}
+.cv-projects .t{font-size:1.05rem}
+.cv-projects .d{margin:.2rem 0 0;font-size:.95rem}
+.cv-projects .meta{margin-top:.25rem}
 
-.cv-principles{list-style:none;margin:0;padding:0;counter-reset:principle}
-.cv-principles li{counter-increment:principle;display:grid;
-  grid-template-columns:2.4rem 1fr;gap:1rem;padding:.8rem 0;
-  border-bottom:1px solid var(--hair)}
-.cv-principles li:before{content:counter(principle,decimal-leading-zero);
-  font:700 1.2rem/1.4 var(--display);color:var(--purple)}
-.cv-principles b{display:block;font-size:1.05rem;margin-bottom:.2rem}
-.cv-principles p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.cv-band{margin:2.6rem 0 0;border-top:2px solid var(--ink);padding-top:.9rem}
+.cv-band .decisions{margin-top:0}
 
 .todo{display:inline-block;font:700 .74rem/1.6 var(--sans);letter-spacing:.08em;
   color:var(--purple);border:1px dashed var(--purple);padding:0 .45rem;margin-left:.4rem}
@@ -349,12 +343,14 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
 /* ── 窄屏 ─────────────────────────────────── */
 @media (max-width:1100px){
   .decisions{grid-template-columns:1fr;gap:1.2rem}
+  .cv-skills .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .cols{grid-template-columns:1fr;gap:2rem}
   .compare{grid-template-columns:1fr}
   .side{position:static}
-  .cv-card{grid-template-columns:1fr}
+  .cv-grid{grid-template-columns:1fr;gap:2rem}
+  .cv-side{position:static}
   .band-grid{grid-template-columns:1fr}
   .minor{grid-template-columns:1fr;gap:2rem}
 }
@@ -362,10 +358,10 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
   .topline{flex-wrap:wrap}
   .site-nav{gap:.65rem}
   .facts{grid-template-columns:1fr;gap:.8rem}
+  .cv-skills .facts{grid-template-columns:1fr}
   .toc li{grid-template-columns:3rem 1fr}
   .toc .tag{grid-column:2;justify-self:start}
   .toc .num{font-size:1.25rem}
-  .cv-row{grid-template-columns:1fr}
   .log li{grid-template-columns:3.6rem 1fr}
   .log .tag{grid-column:2;justify-self:start}
   .tl-row{grid-template-columns:1fr}
@@ -385,7 +381,35 @@ h1.title{font-size:clamp(1.75rem,3.6vw,2.6rem);line-height:1.3;letter-spacing:-.
   a{color:#000;text-decoration:underline}
   a[href^="http"]::after{content:" (" attr(href) ")"}
   .masthead{font-size:26pt}
-  .schematic,.timeline,.note,.band-fig,.cv-card{page-break-inside:avoid}
+  .schematic,.timeline,.note,.band-fig{page-break-inside:avoid}
   .section{margin:1.2rem 0}
   h1,h2{page-break-after:avoid}
+
+  /* 简历：按一页纸排，去掉站点外壳 */
+  body.cv-page .shell,body.cv-page .site-foot,body.cv-page .cv-print{display:none}
+  body.cv-page{background:#fff;font-size:9.5pt;line-height:1.5}
+  .cv-head{margin:0 0 .4rem}
+  .cv-title{font-size:19pt;margin-bottom:.3rem}
+  body.cv-page .standfirst{margin-bottom:.5rem}
+  .cv-title-en,body.cv-page .meta-line,.cv-skills h2,.cv-block h2,.cv-band h2,
+    .cv-skills dt,.cv-projects .num,body.cv-page .decision .num{color:#000}
+  .cv-skills,.cv-band,.cv-block h2,body.cv-page .decision{border-top-color:#000}
+  .cv-skills{margin-top:1rem;padding-top:.6rem}
+  .cv-skills h2,.cv-band h2{margin-bottom:.6rem}
+  .cv-grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:0 1.4rem;
+    margin-top:1.2rem}
+  .cv-side{position:static}
+  .cv-skills .facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cv-block{margin-bottom:1.2rem}
+  .cv-block h2{padding-top:.5rem;margin-bottom:.5rem}
+  .cv-block p{margin-bottom:.4rem}
+  .cv-projects li{padding:.5rem 0}
+  .cv-band{margin-top:1.4rem;padding-top:.7rem}
+  body.cv-page .decisions{grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  body.cv-page .decision,.cv-projects li{break-inside:avoid;page-break-inside:avoid}
+  body.cv-page .todo{border:0;padding:0;margin:0 0 0 .2em;color:#000;
+    font:400 9pt/1.5 var(--sans);letter-spacing:0}
+  body.cv-page .todo::before{content:"["}
+  body.cv-page .todo::after{content:"]"}
+  a.url::after{content:none}
 }
