@@ -38,6 +38,30 @@ body.home{--purple:#8d3121;--purple-deep:#682616}
 .issue-pages .enter:is(:hover,:focus-visible){color:var(--rust)}
 /* 翻开。左页呈图与摘句，右页抽取目录。 */
 .open-book{min-height:min(92svh,54rem);outline:none;display:flex;flex-direction:column;width:min(100%,84rem);margin:auto}
+/* 目录页眉 · 致谢与荐读 */
+.credit-line{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  border-block:1px solid var(--rule);padding:1rem 0;font:500 clamp(1.04rem,1.34vw,1.22rem)/1.65 var(--kai)}
+.credit-line p{display:flex;align-items:center;gap:.7rem}
+.credit-line .credit-stamp{flex:none;color:var(--rust);border:1px solid;border-radius:3px;
+  padding:.15em .58em;font:600 .92rem/1.45 var(--kai);letter-spacing:.09em;transform:rotate(-2deg)}
+.credit-line a{color:var(--river);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#305e6455}
+.credit-line a:is(:hover,:focus-visible){color:var(--rust);text-decoration-color:currentColor}
+.credit-line .recommend{flex:none;gap:.1rem;font:500 .93rem/1.5 var(--sans);color:var(--ink-faint)}
+.credit-line .recommend a{font:700 1.13rem/1.6 var(--kai)}
+.credit-line:lang(en){font:400 1.04rem/1.55 Georgia,serif}
+.credit-line:lang(en) .credit-stamp{font:italic 500 .98rem/1.45 Georgia,serif;letter-spacing:0}
+@media(max-width:960px){
+  .credit-line{display:grid;justify-content:start;gap:.55rem}
+  .credit-line p{align-items:baseline;gap:.55rem}
+  .credit-line .recommend{padding-left:3.9rem;flex-wrap:wrap}
+  .credit-line:lang(en) .recommend{padding-left:0}
+}
+@media(max-width:540px){
+  .credit-line p:first-child{display:block}
+  .credit-line .credit-stamp{display:inline-block;margin:0 .5rem .25rem 0}
+  .credit-line .recommend{padding-left:0}
+  .credit-line .recommend a{font-size:1rem}
+}
 .spread{overflow-anchor:none;display:grid;grid-template-columns:minmax(0,1.64fr) minmax(21rem,1fr);
   gap:clamp(1.6rem,3.5vw,3.8rem);margin:auto 0;padding-block:clamp(1.65rem,5svh,5rem)}
 .display-case,.drawer{background:#fffcf6;border:1px solid #bcb2a085;
