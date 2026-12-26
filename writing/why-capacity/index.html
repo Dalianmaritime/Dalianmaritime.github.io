@@ -5,40 +5,79 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>为什么总容量够，任务还是排不进去？ · 研究手记</title>
 <meta name="description" content="总量够和排得进去是两件事：两台机器、一个空驳，最后给出两个对照实验的设计。">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="alternate" hreflang="zh-CN" href="index.html">
-<link rel="alternate" hreflang="en" href="../../en/writing/why-capacity/index.html">
+<link rel="stylesheet" href="../../css/site.css?v=20261226-1">
 <link rel="alternate" type="application/rss+xml" title="研究手记" href="../../rss.xml">
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/why-capacity/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/why-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/why-capacity/">
+<link rel="canonical" href="https://dalianmaritime.github.io/writing/why-capacity/">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/LXGWWenKai-Medium-subset.woff2" crossorigin>
+<meta name="author" content="研究手记">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="为什么总容量够，任务还是排不进去？">
+<meta property="og:description" content="总量够和排得进去是两件事：两台机器、一个空驳，最后给出两个对照实验的设计。">
+<meta property="og:url" content="https://dalianmaritime.github.io/writing/why-capacity/">
+<meta property="og:site_name" content="研究手记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="研究手记">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/writing/why-capacity/","@type":"BlogPosting","headline":"为什么总容量够，任务还是排不进去？","description":"总量够和排得进去是两件事：两台机器、一个空驳，最后给出两个对照实验的设计。","datePublished":"2026-12","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/writing/why-capacity/","isPartOf":{"@type":"WebSite","name":"研究手记","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
 </head>
 <body class="inner">
 <a class="skip" href="#main">跳到正文</a>
 <header class="shell">
 <div class="topline">
-<span class="eyebrow">支晨浩 · 运筹与调度 / 清华 SIGS</span>
+<a class="masthead" href="../../index.html" title="回到主页"><span class="journal">研究手记</span><span class="latin">RESEARCH NOTES</span></a>
 <nav class="site-nav" aria-label="站点导航">
 <a href="../../foreword/index.html">卷首</a>
 <a href="../../projects/index.html">项目</a>
-<a href="../index.html">手记</a>
-<a href="../../papers/index.html">论文</a>
+<a href="../index.html" aria-current="page">文章</a>
+<a href="../../about/index.html">关于</a>
 <a class="lang" href="../../en/writing/why-capacity/index.html" lang="en" hreflang="en">EN</a>
 </nav>
 </div>
-<a class="masthead" href="../../index.html" title="回到主页">CHENHAO ZHI</a>
 </header>
 <main id="main" class="wrap">
-<nav class="crumb"><a href="../index.html">← 手记</a></nav>
+<nav class="crumb"><a href="../index.html#notes">← 技术手记</a></nav>
 
 <article>
 <p class="meta-line"><span class="seal">本期</span>手记 No.01 · 2026.12</p>
 <h1 class="title">为什么总容量够，任务还是排不进去？</h1>
 <p class="standfirst">总量够和排得进去是两件事：两台机器、一个空驳，最后提出两个对照实验。</p>
-<p class="note-byline">所属项目：<a href="../../projects/tug-barge/index.html">02 拖轮与驳船</a> · 阅读约 3 分钟</p>
+<p class="note-byline">所属项目：<a href="../../projects/index.html#item-06">06 拖轮与驳船联合调度</a> · 阅读约 3 分钟</p>
 
 <div class="article">
 <p>两台服务器分别空着 4 张和 2 张 GPU。先来一个需要同机 2 张卡的任务；它还没结束时，又来了一个必须在同一台机器上使用 4 张卡的任务。</p>
-<p>如果先把小任务放到第一台，两台就各剩 2 张卡，大任务只能等。如果先占掉第二台的 2 张卡，第一台的 4 张仍能一起使用，大任务可以立即开始。两种放法的总空闲量都等于 4 张卡，区别是它们在哪台机器上。</p>
-<p>空驳调度里，藏起来的是时间。11 点完成卸载、可以重新调度的空驳，赶不上 10 点发航的拖轮。日总量即使够，也不能拿未来的空驳顶今天早上的缺口。GPU 是同机约束，空驳是释放时间约束，两者不是同一个模型。</p>
-<p>要检验这个机制，可以让两条 GPU 放置策略重放同一条按时到来的任务流，机器容量和任务运行时长相同，都不能偷看未来，比较同机 4 卡任务的排队时间。空驳另做一个对照：固定航次与出发时间，只改变空驳的释放时刻，看哪些航次失去可用空驳。这两组实验回答的是不同问题。</p>
+<table>
+<caption>两种放法，总空闲量都是 4 张卡</caption>
+<thead><tr><th scope="col">放法</th><th scope="col">两台剩余</th><th scope="col">同机 4 卡任务</th></tr></thead>
+<tbody>
+<tr><td>小任务放第一台</td><td>2 张 + 2 张</td><td>只能等</td></tr>
+<tr><td>小任务放第二台</td><td>4 张 + 0 张</td><td>可以立即开始</td></tr>
+</tbody>
+</table>
+<p>两种放法的总空闲量都等于 4 张卡，区别是它们在哪台机器上。</p>
+<p>空驳调度里，藏起来的是时间。11 点完成卸载、可以重新调度的空驳，赶不上 10 点发航的拖轮。日总量即使够，也不能拿未来的空驳顶今天早上的缺口。<strong>GPU 是同机约束，空驳是释放时间约束，两者不是同一个模型。</strong></p>
+<table>
+<caption>两组对照实验，回答的是不同问题</caption>
+<thead><tr><th scope="col">实验</th><th scope="col">固定什么</th><th scope="col">改变什么</th><th scope="col">看什么</th></tr></thead>
+<tbody>
+<tr><td>GPU 放置</td><td>机器容量、任务运行时长、同一条按时到来的任务流（都不能偷看未来）</td><td>放置策略</td><td>同机 4 卡任务的排队时间</td></tr>
+<tr><td>空驳释放</td><td>航次与出发时间</td><td>空驳的释放时刻</td><td>哪些航次失去可用空驳</td></tr>
+</tbody>
+</table>
 <blockquote class="pull">
 <p>下次看到一张容量汇总表，先问一句：它把什么加在了一起？有时那正是排程规则不允许你随便合并的东西。</p>
 </blockquote>
@@ -48,8 +87,8 @@
 <div class="note-related">
 <h2>相关项目</h2>
 <ul>
-<li><a href="../../projects/tug-barge/index.html">02 拖轮与驳船</a></li>
-<li><a href="../../projects/h4/index.html">01 H4 农田卡车与无人机</a></li>
+<li><a href="../../projects/index.html#item-06">06 拖轮与驳船联合调度</a></li>
+<li><a href="../../projects/index.html#item-03">03 卡车与无人机协同调度 · 精确解</a></li>
 </ul>
 <p>延伸阅读：<span class="todo">待补充</span></p>
 </div>
@@ -61,10 +100,11 @@
 </article>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
-<span><a href="../../cv/index.html">简历</a> · <a href="../../off-duty/index.html">研究之外</a> · <a href="../../archive/index.html">编年</a> · <a href="../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+<div class="colophon">
+<p><b>研究手记</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">关于</a>　<a href="../../archive/index.html">编年</a>　<a href="../../rss.xml">RSS</a></p>
+</div>
 </footer>
+<script src="../../assets/js/tables.js" defer></script>
 </body>
 </html>

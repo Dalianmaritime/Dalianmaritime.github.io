@@ -4,109 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Research Notes</title>
-<meta name="description" content="All projects by Chenhao Zhi: three research projects and one application prototype.">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="alternate" hreflang="zh-CN" href="../../projects/index.html">
-<link rel="alternate" hreflang="en" href="index.html">
+<meta name="description" content="Ten projects in optimisation, maritime research, software and research tools.">
+<link rel="stylesheet" href="../../css/site.css?v=20261226-1">
 <link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../rss.xml">
+<link rel="stylesheet" href="../../css/projects.css?v=20261226-4">
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/projects/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/projects/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/projects/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/projects/">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects · Research Notes">
+<meta property="og:description" content="Ten projects in optimisation, maritime research, software and research tools.">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/projects/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<!-- site-meta:end -->
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell">
 <div class="topline">
-<span class="eyebrow">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</span>
+<a class="masthead" href="../index.html" title="Back to the home page"><span class="journal">Research Notes</span><span class="latin">研究手记</span></a>
 <nav class="site-nav" aria-label="Site navigation">
 <a href="../foreword/index.html">Foreword</a>
-<a href="index.html">Projects</a>
-<a href="../writing/index.html">Notes</a>
-<a href="../papers/index.html">Papers</a>
+<a href="index.html" aria-current="page">Projects</a>
+<a href="../writing/index.html">Writing</a>
+<a href="../about/index.html">About</a>
 <a class="lang" href="../../projects/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 </div>
-<a class="masthead" href="../index.html" title="Back to the home page">CHENHAO ZHI</a>
 </header>
 <main id="main" class="wrap">
-<nav class="crumb"><a href="../index.html">← Home</a></nav>
-
-<p class="meta-line">All projects · 4 projects</p>
-<h1 class="title">Projects</h1>
-<p class="lead">Three research projects and one application prototype. Each page covers only the setup, the constraints and the boundaries.</p>
-
-<section class="section">
-<header class="section-head">
-<h2>Research</h2>
-<span class="anno">Which constraint keeps it from fitting in</span>
-</header>
-<ol class="toc">
-<li>
-<span class="num">01</span>
-<div class="body">
-<a class="t" href="h4/index.html">H4 · Trucks and drones in the field</a>
-<p class="d">Both ends of a field row can be used for take-off and landing, a row is served as a whole, and truck and drone work together; battery and payload are two separate constraints.</p>
-<ul class="points">
-<li>The field order does not change, yet a different rendezvous point can leave a row unfinished</li>
-<li>A single-point example from replaying a fixed plan</li>
-</ul>
-<span class="meta">Line: field coordination · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-<li>
-<span class="num">02</span>
-<div class="body">
-<a class="t" href="tug-barge/index.html">Tugs and barges</a>
-<p class="d">The tug sails at 10:00 and the empty barge is only available at 11:00: timing comes before cost.</p>
-<ul class="points">
-<li>With voyages and times fixed, the problem can be written exactly as a minimum-cost flow</li>
-<li>No claim that the whole joint scheduling is optimal</li>
-</ul>
-<span class="meta">Line: maritime scheduling · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-<li>
-<span class="num">03</span>
-<div class="body">
-<a class="t" href="ais/index.html">AIS trajectory prediction</a>
-<p class="d">Ship trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
-<ul class="points">
-<li>The inputs are AIS tracks and weather and sea-state data</li>
-<li>The downstream solver is outside this project</li>
-</ul>
-<span class="meta">Line: trajectory prediction · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
+<header class="catalog-heading"><h1>Workbench</h1><p>Ten projects</p></header>
+<div class="catalog-columns" aria-hidden="true"><span>No.</span><span>Project</span><span>The question</span><span>Methods and tools</span></div>
+<ol class="catalog-list">
+<li id="item-01"><span class="rid">01</span><strong>Graduate research planner</strong><span class="question">Where did Friday’s experiment leave off?</span><span class="method">Offline HTML · Work log</span></li>
+<li id="item-02"><span class="rid">02</span><strong>Truck–drone scheduling · Heuristics</strong><span class="question">How do we divide the fields and plan the sorties?</span><span class="method">ALNS · Sortie splitting</span></li>
+<li id="item-03"><span class="rid">03</span><strong>Truck–drone scheduling · Exact methods</strong><span class="question">Can the drone still finish if the pickup point moves?</span><span class="method">Logic-based Benders decomposition</span></li>
+<li id="item-04"><span class="rid">04</span><strong>Defence decisions for offshore platforms</strong><span class="question">When does a suspicious signal warrant an inspection?</span><span class="method">Dynamic games · Rainbow DQN</span></li>
+<li id="item-05"><span class="rid">05</span><strong>Port supervision system</strong><span class="question">Do the records match what is happening at the berth?</span><span class="method">Vessel movements · Port operations</span></li>
+<li id="item-06"><span class="rid">06</span><strong>Joint tug and barge scheduling</strong><span class="question">Which empty barges can the tug collect on its way back?</span><span class="method">Timing · Minimum-cost flow</span></li>
+<li id="item-07"><span class="rid">07</span><strong>Codex image generator and MCP</strong><span class="question">How can I generate images as I code?</span><span class="method">Codex · MCP</span></li>
+<li id="item-08"><span class="rid">08</span><strong>Vessel trajectory prediction with AIS</strong><span class="question">Where will the vessel be, given the wind, waves and currents?</span><span class="method">AIS and weather alignment</span></li>
+<li id="item-09"><span class="rid">09</span><strong>Smart Trip travel planner</strong><span class="question">What has to move if we add one more stop?</span><span class="method">Opening hours · Itineraries</span></li>
+<li id="item-10"><span class="rid">10</span><strong>Paper editing and Maritime Professor GPT</strong><span class="question">The prose reads well. Are the assumptions clear?</span><span class="method">Editing · Maritime research</span></li>
 </ol>
-</section>
-
-<section class="section">
-<header class="section-head">
-<h2>Application</h2>
-</header>
-<ol class="toc">
-<li>
-<span class="num">04</span>
-<div class="body">
-<a class="t" href="xupu/index.html">Xupu route planning</a>
-<p class="d">Two-day arrival, budget, opening hours and must-visit stops; an application prototype, not an officially launched system.</p>
-<ul class="points">
-<li>Four kinds of constraints handled together</li>
-<li>No suggestion of an official launch</li>
-</ul>
-<span class="meta">Line: application prototype · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-</ol>
-</section>
-
-<aside class="note">
-<h3>What the four projects share</h3>
-<p>Each one first asks which constraint keeps the work from fitting into a schedule, and only then asks how to schedule it.</p>
-</aside>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
-<span><a href="../cv/index.html">Résumé</a> · <a href="../off-duty/index.html">Off duty</a> · <a href="../archive/index.html">Chronicle</a> · <a href="../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+<div class="colophon">
+<p><b>Research Notes</b> No.01 · 2026.12</p>
+<p><a href="../about/index.html">About</a>　<a href="../archive/index.html">Archive</a>　<a href="../../rss.xml">RSS</a></p>
+</div>
 </footer>
 </body>
 </html>

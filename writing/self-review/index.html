@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我凭什么说它错了 · 建模与判断 · 研究手记</title>
+<meta name="description" content="数学模型、枚举程序和验证器给出了同一个答案。要是三份作业里，有一句题目大家都读错了呢？">
+<link rel="stylesheet" href="../../css/site.css?v=20261226-1">
+<link rel="alternate" type="application/rss+xml" title="研究手记" href="../../rss.xml">
+<link rel="stylesheet" href="../../css/foreword.css?v=20261225-1">
+<link rel="stylesheet" href="../../css/written.css">
+<script defer src="../../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/self-review/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/self-review/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/self-review/">
+<link rel="canonical" href="https://dalianmaritime.github.io/writing/self-review/">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/LXGWWenKai-Medium-subset.woff2" crossorigin>
+<meta name="author" content="研究手记">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="我凭什么说它错了">
+<meta property="og:description" content="数学模型、枚举程序和验证器给出了同一个答案。要是三份作业里，有一句题目大家都读错了呢？">
+<meta property="og:url" content="https://dalianmaritime.github.io/writing/self-review/">
+<meta property="og:site_name" content="研究手记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="研究手记">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/writing/self-review/","@type":"BlogPosting","headline":"我凭什么说它错了","description":"数学模型、枚举程序和验证器给出了同一个答案。要是三份作业里，有一句题目大家都读错了呢？","datePublished":"2026-12-24","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/writing/self-review/","isPartOf":{"@type":"WebSite","name":"研究手记","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
+</head>
+<body id="top" class="inner foreword">
+<a class="skip" href="#main">跳到正文</a>
+<header class="shell">
+<div class="topline">
+<a class="masthead" href="../../index.html" title="回到主页"><span class="journal">研究手记</span><span class="latin">RESEARCH NOTES</span></a>
+<nav class="site-nav" aria-label="站点导航">
+<a href="../../foreword/index.html">卷首</a>
+<a href="../../projects/index.html">项目</a>
+<a href="../../writing/index.html" aria-current="page">文章</a>
+<a href="../../about/index.html">关于</a>
+<a class="lang" href="../../en/writing/self-review/index.html" lang="en" hreflang="en">EN</a>
+</nav>
+</div>
+</header>
+<div class="page-progress" aria-hidden="true"></div>
+<main id="main" class="wrap">
+<div class="issue">
+<article>
+<header class="opening">
+<p class="meta-line"><a class="seal" href="../index.html#models">建模与判断</a>随笔 · 2026.12.24</p>
+<h1 class="title">我凭什么说它错了</h1>
+<p class="deck">数学模型、枚举程序和验证器给出了同一个答案。要是三份作业里，有一句题目大家都读错了呢？</p>
+<p class="author">研究手记 <span> / </span> 约 6 分钟</p>
+</header>
+<details class="small-toc"><summary>本篇目录</summary><nav><a href="#pencil"><span>01</span>红笔好用的时候</a>
+<a href="#papers"><span>02</span>三份作业</a>
+<a href="#independent"><span>03</span>我会把哪张纸给它</a>
+<a href="#proof"><span>04</span>轮到我看不懂</a>
+<a href="#trust"><span>05</span>红笔交给谁</a>
+</nav></details>
+<div class="essay">
+<section id="pencil">
+<h2><span>一</span>红笔好用的时候</h2>
+<p>最早让大模型写数学模型，我很容易在一页纸上找到几处值得圈出来的地方。</p>
+<p>比方说，前面定义了一组 0–1 变量，后面两两相乘，结尾还郑重其事地写上一句，至此，我们得到了一个混合整数线性规划模型。</p>
+<p>再比如一个很大的 M。它很大，我看出来了。可为什么大到这里就够了？我拿一组时间窗的端点代进去，有时用不了几行，就能找出一份原本行得通、却被这条约束排除在外的方案。</p>
+<p>这种错误看多了，有一个不大好的后果。我很容易相信，给我一支红笔，我就能把关。</p>
+<p>后来它会主动推导每一对任务各自需要多大的 M，顺便把绝不可能相邻的任务对提前删掉。再后来，有些地方它索性换了个建模办法，连 M 都省了。</p>
+<p>红笔倒还在手里。</p>
+</section>
+<section id="papers">
+<h2><span>二</span>三份作业</h2>
+<p>我会希望多看一点证据。把算例缩小，先用求解器把数学模型解到最优。另写一份程序，把所有可能的顺序枚举一遍。最后再写一个检查器，拿到排好的方案，从头算一次，看看有没有违反哪条限制。</p>
+<p>这几样东西，今天都可以在同一个对话框里要到。做得讲究些，还可以分给不同的 Agent，用不同的语言写，彼此不看代码。</p>
+<p>假设三份都交上来了。前两份最优值一样，最后一份也说可行。求解日志的末尾印着一个我从前特别爱看的数。</p>
+<p>gap = 0。</p>
+<p>我想给这几份作业添一道很小的题。只有三件任务，叫甲、乙、丙。规定甲先做，机器也已经准备好。剩下乙、丙的顺序可以自己排。三件都要做，每件做一分钟。</p>
+<p>甲做完直接换到丙，清洗机器得十分钟。甲换到乙、乙再换到丙，各花一分钟。其余切换也各花一分钟。只有紧挨着做的两件任务，中间才需要换一次。</p>
+<p>照甲、乙、丙的顺序，三分钟干活，两分钟换机器，五分钟就结束了。</p>
+<p>现在设想，有人在给大家整理题目的时候，写了这么一句。</p>
+<blockquote class="pull"><p>只要甲排在丙前面，丙就得在甲结束至少十分钟以后才能开始。</p></blockquote>
+<p>留意一下「前面」。</p>
+<p>甲当然在丙前面。可是中间做过乙，机器已经换过一回了。轮到丙，得看它刚刚做完什么。那十分钟，原是留给甲直接换到丙的。</p>
+<p>按整理过的题目，从零开始计时，甲在第 1 分钟结束，丙要等到第 11 分钟末才能开始，第 12 分钟末做完。把乙塞在中间也没用。要是几份程序都领到这张题单，它们完全可以一致认定，十二分钟就是最优。</p>
+<p>要是把那份五分钟的排法喂给检查器，它还能很准确地告诉我，违反的是哪一条。</p>
+<p><strong>最令我安心的那道保险，恰好会拦下正确的答案。</strong></p>
+</section>
+<section id="independent">
+<h2><span>三</span>我会把哪张纸给它</h2>
+<p>这是个特意编得很小的例子。「紧挨着」漏掉了，大家一眼都能看出来。真做起研究，这个词可能藏在一篇论文的第二页，和数学模型隔着两张图、三段假设。也可能是我把现场听来的话整理成问题描述时，亲手删掉的。</p>
+<p>从前说交叉验证，我想得最多的是别让两份程序共用同一段代码。如今我还会想，它们从哪一张纸开始，就已经在抄同一份作业了？</p>
+<p>要是让我重新安排刚才的检查，我宁愿把最初那段话留给其中一个人，连那份整理得很工整的符号表也先不给他。请他顺着机器干活的顺序往下走，每做完一件，只记一笔，机器现在是什么状态，接下来要花多久。</p>
+<p>我还想倒过来查。除了把程序排出来的方案送去验，也从程序外面找一份自己有把握能做的安排，看看模型肯不肯收。</p>
+<p>这一来，那个零我还是很愿意看。只是它的管辖范围，我得记清楚。求解器替我证明了，照我交给它的那几页式子，十二分钟已经不能再少了。五分钟那份，早在它开始算以前，就被我挡在门外了。</p>
+</section>
+<section id="proof">
+<h2><span>四</span>轮到我看不懂</h2>
+<p>到这里，写这篇文章其实还挺舒服。题是我出的，错是我埋的，最后由我拿出一张五分钟的排程，显得很有水平。</p>
+<p>换一道我不知道答案的题呢？</p>
+<p>比如一个模型替我设计了一条割，给了两页证明。小算例上枚举过，没找到反例。大算例上的效果好得很。偏偏证明中间有一步，我反复读了几遍，自己推不出来。</p>
+<p>我大概会另开一个窗口。先不说是哪家模型写的，免得它客气。请它尽量挑毛病，最好给我找出一个反例。</p>
+<p>假如它找到了，三五个数，我拿笔一验，原来那一步确实不成立。事情到这里，心里踏实了。</p>
+<p>假如它说，证明正确，并且给我补了另外两页我仍然看不懂的证明呢？</p>
+<p>很奇怪，我想我多少也会放心一点。</p>
+<p>这一点放心，是从哪里来的？</p>
+<p>我读一篇顶刊论文，也很少从第一页验到最后一页。我信作者做过前面的工作，信同行读过，信某条用惯了的定理可以直接拿来用。人要是每句话都从头证起，这辈子大概走不了多远。</p>
+<p>可要是有人问起，为什么敢用那条定理，我至少希望自己翻得出它的条件，指出自己的问题在哪儿满足了它。至于那两个对话框，我得弄清楚，第二份证明到底替我补上了哪一步。会不会它也恰好在那一步，说了句「显然」。</p>
+</section>
+<section id="trust">
+<h2><span>五</span>红笔交给谁</h2>
+<p>我还是会请大模型检查我的工作。有时它能在很短的时间里指出一个我盯了一下午也没看出来的问题。真拿出反例，我愿意改，出自谁手倒不重要。</p>
+<p>让我有些不安的是，往后我很可能连那天下午也省了。</p>
+<p>第一次，它替我找出错，我还会奇怪，自己怎么没看出来。次数多了，我会知道，送过去等它查完比较快。再往后，有一页我拿不准的推导，我甚至未必先动笔试一遍。</p>
+<p>我今天敢说某个地方值得怀疑，多少是因为从前自己在附近栽过跟头。那些跟头以后谁去栽？下一回换了个问题，我还认得出那个地方吗？</p>
+<p>说到底，我也没什么道理要求大模型的数学水平，永远停在我恰好能检查的程度。</p>
+<p>有一天，它圈出了我证明里的一行。我问了三遍，还是觉得自己原来写得对。它也很坚持。</p>
+<p>到时候，按下「拒绝修改」倒是很容易。</p>
+<p>我凭什么说它错了？</p>
+</section>
+</div>
+</article>
+<aside class="guide">
+<div class="meter"><b>本篇目录</b><span class="percent">0%</span></div>
+<nav aria-label="章节导航">
+<div class="progress" aria-hidden="true"></div>
+<a href="#pencil"><span>01</span>红笔好用的时候</a>
+<a href="#papers"><span>02</span>三份作业</a>
+<a href="#independent"><span>03</span>我会把哪张纸给它</a>
+<a href="#proof"><span>04</span>轮到我看不懂</a>
+<a href="#trust"><span>05</span>红笔交给谁</a>
+</nav>
+<div class="guide-end"><a href="../index.html#essays">← 全部随笔</a><a href="#top">回到开头 ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>接着读</h2>
+<ul>
+<li><a href="../written-vs-right/index.html"><small>建模与判断</small><b>写出来，和写对</b><span>约 7 分钟　↗</span></a></li>
+<li><a href="../when-the-wall-falls/index.html"><small>科研与时代</small><b>这堵墙可能怎么塌</b><span>约 7 分钟　↗</span></a></li>
+</ul><a class="back-writing" href="../index.html#essays">全部随笔 →</a></div></footer>
+</main>
+<footer class="site-foot wrap">
+<div class="colophon">
+<p><b>研究手记</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">关于</a>　<a href="../../archive/index.html">编年</a>　<a href="../../rss.xml">RSS</a></p>
+</div>
+</footer>
+</body>
+</html>

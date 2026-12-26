@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes me think it’s wrong? · Models and judgement · Research Notes</title>
+<meta name="description" content="A formulation, an enumeration program and a checker all agree. What if all three of them misread the same sentence?">
+<link rel="stylesheet" href="../../../css/site.css?v=20261226-1">
+<link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../../rss.xml">
+<link rel="stylesheet" href="../../../css/foreword.css?v=20261225-1">
+<link rel="stylesheet" href="../../../css/written.css">
+<script defer src="../../../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/self-review/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/self-review/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/self-review/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/writing/self-review/">
+<link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What makes me think it’s wrong?">
+<meta property="og:description" content="A formulation, an enumeration program and a checker all agree. What if all three of them misread the same sentence?">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/writing/self-review/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-24">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://dalianmaritime.github.io/en/writing/self-review/","@type":"BlogPosting","headline":"What makes me think it’s wrong?","description":"A formulation, an enumeration program and a checker all agree. What if all three of them misread the same sentence?","datePublished":"2026-12-24","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/en/writing/self-review/","isPartOf":{"@type":"WebSite","name":"Research Notes","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
+</head>
+<body id="top" class="inner foreword">
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell">
+<div class="topline">
+<a class="masthead" href="../../index.html" title="Back to the home page"><span class="journal">Research Notes</span><span class="latin">研究手记</span></a>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../../foreword/index.html">Foreword</a>
+<a href="../../projects/index.html">Projects</a>
+<a href="../../writing/index.html" aria-current="page">Writing</a>
+<a href="../../about/index.html">About</a>
+<a class="lang" href="../../../writing/self-review/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+</header>
+<div class="page-progress" aria-hidden="true"></div>
+<main id="main" class="wrap">
+<div class="issue">
+<article>
+<header class="opening">
+<p class="meta-line"><a class="seal" href="../index.html#models">Models and judgement</a>Essay · 2026.12.24</p>
+<h1 class="title">What makes me think it’s wrong?</h1>
+<p class="deck">A formulation, an enumeration program and a checker all agree. What if all three of them misread the same sentence?</p>
+<p class="author">Research Notes <span> / </span> 6 min read</p>
+</header>
+<details class="small-toc"><summary>Contents</summary><nav><a href="#pencil"><span>01</span>When the red pen was easy</a>
+<a href="#papers"><span>02</span>Three submissions</a>
+<a href="#independent"><span>03</span>Which sheet do I hand over?</a>
+<a href="#proof"><span>04</span>My turn to be lost</a>
+<a href="#trust"><span>05</span>Who gets the pen?</a>
+</nav></details>
+<div class="essay">
+<section id="pencil">
+<h2><span>I</span>When the red pen was easy</h2>
+<p>In the early days of asking language models for mathematical formulations, I could usually find a few things to circle on any given page.</p>
+<p>A set of binary variables would be defined at the top, multiplied together in pairs further down and followed by a solemn declaration that we now had a mixed-integer linear program.</p>
+<p>Or there’d be a very large M. I could see it was large. What made it large enough? Sometimes all it took was plugging in the endpoints of a few time windows to produce a perfectly workable schedule that the constraint had ruled out.</p>
+<p>Seeing a lot of mistakes like that had an unfortunate side effect. Give me a red pen, I thought, and I could be trusted to catch them.</p>
+<p>Later, the model would derive a separate M for each pair of jobs and discard pairs that could never be adjacent while it was at it. Later still, in some places it chose a different formulation and dispensed with M altogether.</p>
+<p>I still had the pen.</p>
+</section>
+<section id="papers">
+<h2><span>II</span>Three submissions</h2>
+<p>I’d like more evidence. Shrink the instance and have a solver take the formulation to optimality. Write a separate program to enumerate every possible sequence. Finally, write a checker that takes a finished schedule and works through it from scratch to see if any rule has been broken.</p>
+<p>You can ask for all three in a single chat window these days. If you want to take extra care, assign them to different agents working in different languages without access to one another’s code.</p>
+<p>Suppose all three come back. The first two agree on the optimum and the last one pronounces the schedule feasible. At the bottom of the solver log is a sight I used to love.</p>
+<p>gap = 0.</p>
+<p>Here’s a tiny test for those three submissions. There are three jobs, A, B and C. The machine is ready for A, which goes first. We’re free to choose the order of B and C. Each job takes one minute and we must do all three.</p>
+<p>Going straight from A to C requires ten minutes of cleaning. From A to B takes one minute, and from B to C another. All other changes take one minute too. A changeover is needed only between consecutive jobs.</p>
+<p>Run A, B, C in that order. Three minutes of work and two of changeovers. Done in five.</p>
+<p>Now imagine someone preparing a common problem statement for all three programmers. It contains this line.</p>
+<blockquote class="pull"><p>If A comes before C, C may start no earlier than ten minutes after A finishes.</p></blockquote>
+<p>Look at “before.”</p>
+<p>A does come before C. But B has run in between and the machine has already changed state. When it’s C’s turn, what matters is the job that just finished. Those ten minutes were for going directly from A to C.</p>
+<p>Under the edited instructions, A finishes at minute one. C can start at minute eleven at the earliest and finish at twelve. Slipping B in between won’t help. Given this brief, all three programs can agree that twelve minutes is optimal.</p>
+<p>Feed the five-minute schedule to the checker. It can tell me exactly which rule I’ve broken.</p>
+<p><strong>The safeguard I found most reassuring would turn away the right answer.</strong></p>
+</section>
+<section id="independent">
+<h2><span>III</span>Which sheet do I hand over?</h2>
+<p>I deliberately made the example small. Everyone can see where “consecutive” went missing. In a real project the word might be on page two of a paper, separated from the formulation by two figures and three paragraphs of assumptions. I may have deleted it myself while typing up what somebody told me on site.</p>
+<p>When I thought about independent checks, I used to worry mainly about two programs sharing a piece of code. Now I also wonder at what point they started copying from the same sheet of paper.</p>
+<p>If I could assign the exercise again, I’d give one person the original account. I’d even hold back the beautifully organized table of notation. Follow the machine through the day, I’d say. After each job, write down the state it’s in and how long it will take to get ready for the next one.</p>
+<p>I’d also like to run the check in reverse. Besides testing schedules that come out of the program, I’d bring it one I had good reason to believe would work and see if the formulation would let it in.</p>
+<p>I’m still very happy to see that zero. I just have to remember how far its jurisdiction extends. The solver proved that under the equations I gave it, twelve minutes was the best we could do. I’d turned the five-minute schedule away before the solver even got started.</p>
+</section>
+<section id="proof">
+<h2><span>IV</span>My turn to be lost</h2>
+<p>So far this has been a rather comfortable essay to write. I set the problem, planted the mistake and arrived with a five-minute schedule looking quite clever.</p>
+<p>What about a problem whose answer I don’t know?</p>
+<p>Suppose a model designs a cut for me and supplies two pages of proof. Enumeration on small instances turns up no counterexample. On large instances the results are excellent. Somewhere in the middle of the proof, though, is a step I’ve read several times and still can’t derive.</p>
+<p>I’d probably open another window. I’d keep the name of the first model to myself, in case the second felt obliged to be polite. Please do your best to find a flaw, I’d say. A counterexample would be ideal.</p>
+<p>Suppose it finds one. A handful of numbers I can check with a pencil. The step really was invalid. I’m satisfied.</p>
+<p>What if it declares the proof correct and obligingly supplies two more pages of proof I don’t understand either?</p>
+<p>The curious thing is that I think I’d feel a little more confident then, too.</p>
+<p>Where would that extra confidence have come from?</p>
+<p>I rarely check a paper in a leading journal from the first page to the last. I trust that the authors have done the groundwork, that other people have read it and that I can use a familiar theorem. Nobody would get far in a lifetime proving every sentence from scratch.</p>
+<p>But if someone asked why I felt entitled to use that theorem, I’d like to be able to find its conditions and point to the places where my problem meets them. With those two chat windows, I need to work out exactly which step the second proof supplied. Did it happen to say “clearly” at precisely the same spot?</p>
+</section>
+<section id="trust">
+<h2><span>V</span>Who gets the pen?</h2>
+<p>I’ll keep asking language models to check my work. Sometimes one spots in a moment what I’ve missed all afternoon. Show me a counterexample and I’ll change my mind. I don’t much care who found it.</p>
+<p>What unsettles me is how readily I can imagine dispensing with the afternoon too.</p>
+<p>The first time a model finds my mistake, I’ll wonder how I missed it. After a few rounds I’ll know it’s quicker to send the work straight over. Eventually, faced with a page of algebra I’m unsure about, I may not even pick up a pencil first.</p>
+<p>Some of my confidence in saying a step looks suspicious comes from having tripped over something nearby myself. Who’ll do the tripping from now on? Will I recognize the spot the next time it comes up in another problem?</p>
+<p>After all, I have very little reason for asking a language model to keep its mathematics permanently at a level I happen to be able to check.</p>
+<p>One day it circles a line in my proof. I ask three times. I still think I was right. It’s equally adamant.</p>
+<p>Clicking “Reject change” will be easy enough.</p>
+<p>What makes me think it’s wrong?</p>
+</section>
+</div>
+</article>
+<aside class="guide">
+<div class="meter"><b>Contents</b><span class="percent">0%</span></div>
+<nav aria-label="Chapters">
+<div class="progress" aria-hidden="true"></div>
+<a href="#pencil"><span>01</span>When the red pen was easy</a>
+<a href="#papers"><span>02</span>Three submissions</a>
+<a href="#independent"><span>03</span>Which sheet do I hand over?</a>
+<a href="#proof"><span>04</span>My turn to be lost</a>
+<a href="#trust"><span>05</span>Who gets the pen?</a>
+</nav>
+<div class="guide-end"><a href="../index.html#essays">← All essays</a><a href="#top">Back to top ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>Further reading</h2>
+<ul>
+<li><a href="../written-vs-right/index.html"><small>Models and judgement</small><b>Written out, and written right</b><span>7 min read　↗</span></a></li>
+<li><a href="../when-the-wall-falls/index.html"><small>Research and change</small><b>How the wall might come down</b><span>7 min read　↗</span></a></li>
+</ul><a class="back-writing" href="../index.html#essays">All essays →</a></div></footer>
+</main>
+<footer class="site-foot wrap">
+<div class="colophon">
+<p><b>Research Notes</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">About</a>　<a href="../../archive/index.html">Archive</a>　<a href="../../../rss.xml">RSS</a></p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,3 @@
+.opening .seal{text-decoration:none}
+.opening .seal:hover{background:var(--purple-deep);color:var(--paper)}
+.essay i{font-family:var(--serif);font-style:italic}

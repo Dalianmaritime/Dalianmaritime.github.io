@@ -4,75 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>许愿的模型，和还没塌的墙 · 卷首 · 研究手记</title>
-<meta name="description" content="卷首语：运筹的门槛立在抽象与数理逻辑两处，AI 降下来的是写出来，不是写对。">
-<link rel="stylesheet" href="../css/site.css">
-<link rel="alternate" hreflang="zh-CN" href="index.html">
-<link rel="alternate" hreflang="en" href="../en/foreword/index.html">
+<meta name="description" content="大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。">
+<link rel="stylesheet" href="../css/site.css?v=20261226-1">
 <link rel="alternate" type="application/rss+xml" title="研究手记" href="../rss.xml">
+<link rel="stylesheet" href="../css/foreword.css?v=20261225-1">
+<script defer src="../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/foreword/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/foreword/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/foreword/">
+<link rel="canonical" href="https://dalianmaritime.github.io/foreword/">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/LXGWWenKai-Medium-subset.woff2" crossorigin>
+<meta name="author" content="研究手记">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="许愿的模型，和还没塌的墙">
+<meta property="og:description" content="大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。">
+<meta property="og:url" content="https://dalianmaritime.github.io/foreword/">
+<meta property="og:site_name" content="研究手记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="研究手记">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/foreword/","@type":"BlogPosting","headline":"许愿的模型，和还没塌的墙","description":"大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。","datePublished":"2026-12","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/foreword/","isPartOf":{"@type":"WebSite","name":"研究手记","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
 </head>
-<body class="inner">
+<body id="top" class="inner foreword">
 <a class="skip" href="#main">跳到正文</a>
 <header class="shell">
 <div class="topline">
-<span class="eyebrow">支晨浩 · 运筹与调度 / 清华 SIGS</span>
+<a class="masthead" href="../index.html" title="回到主页"><span class="journal">研究手记</span><span class="latin">RESEARCH NOTES</span></a>
 <nav class="site-nav" aria-label="站点导航">
-<a href="index.html">卷首</a>
+<a href="index.html" aria-current="page">卷首</a>
 <a href="../projects/index.html">项目</a>
-<a href="../writing/index.html">手记</a>
-<a href="../papers/index.html">论文</a>
+<a href="../writing/index.html">文章</a>
+<a href="../about/index.html">关于</a>
 <a class="lang" href="../en/foreword/index.html" lang="en" hreflang="en">EN</a>
 </nav>
 </div>
-<a class="masthead" href="../index.html" title="回到主页">CHENHAO ZHI</a>
 </header>
+<div class="page-progress" aria-hidden="true"></div>
 <main id="main" class="wrap">
-<nav class="crumb"><a href="../index.html">← 主页</a></nav>
-
+<div class="issue">
 <article>
-<p class="meta-line"><span class="seal">卷首</span>No.01 · 2026.12</p>
+<header class="opening">
+<p class="meta-line"><span class="seal">卷首长文</span>No.01 &nbsp;·&nbsp; 2026.12</p>
 <h1 class="title">许愿的模型，和还没塌的墙</h1>
-<p class="standfirst">AI 把「写出一个模型」这件事变便宜了，但「写对」没有跟着变便宜。我不知道那堵墙什么时候塌；在它塌之前，我该做的事没有变。</p>
-<p class="note-byline">阅读约 3 分钟</p>
-
-<div class="article">
-<h2>§1 门槛，和降下来的那一半</h2>
-<p>运筹的门槛立在两个地方。</p>
-<p>一处是抽象：把一个具体场景里的约束抽出来，写成变量、目标和不变量。田块两端可以起降、一行必须整行服务、10 点发航 11 点空驳——这些是现实，要变成模型里的东西，中间那一步不靠算力，靠想清楚。</p>
-<p>另一处是数理逻辑：模型对不对，解是不是最优，差多少。这件事要有证明，或者至少有能复算的证据。</p>
-<p>两处都难，但难的方式不一样。抽象难在要想对，数理逻辑难在要算得清。</p>
-<p>我第一次把一个精确解模型写出来，再用算法把 gap 压到能接受的范围，是有实感的快乐。那种快乐不来自「跑通了」，而来自「我知道它是对的，也知道它离最优还有多远」。</p>
-<p>现在这道门槛在降。AI 能很快给出一个像模像样的模型，形式完整，约束齐备，读起来像那么回事。于是「得到一个结果」变得很容易，容易到有点像许愿——许完愿，结果就在那里了。</p>
-<p>但那种快乐变短了。许愿给得了结果，给不了「我知道它是对的」。</p>
-<p>而且它会胡言乱语。约束写反、目标写错、把一个不可行的问题说成可行——它不会告诉你它错了，因为它不知道自己错了。所以门槛降下来的只是「写出来」，不是「写对」。写对这件事现在多了一道工序：自我审查。模型出来之后，要能判断它对不对、能不能信、哪里不能信。</p>
-<p>这是最要紧的能力，也是最容易在「变快」里被省掉的一步。</p>
-
-<h2>§2 大胆拥抱，小心争辩</h2>
-<p>对 AI，我的态度是两句话：大胆拥抱，小心争辩。</p>
-<p>拥抱是因为它确实降低了门槛。不用它，是把自己绑住。</p>
-<p>争辩是因为不能把许愿当成求解。许愿式的基模给的是看起来像答案的东西，而运筹要的是能被检验的答案。它说「这样排是最优的」，我要能反驳它：哪个约束被漏了，哪条路径不能这样走，这个解在什么意义下才是最优。</p>
-<p>目前这里还有一堵墙。AI 还没有可靠地跨过「写对模型」这件事——它能写，写对要人来兜。</p>
-<p>我不知道这堵墙什么时候塌。可能比我想象的快，也可能比我想象的慢。</p>
-<blockquote class="pull">
-<p>在它塌之前，我该做的事没有变：先确认可行，再谈优化。</p>
-</blockquote>
+<p class="deck">大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。<br>如今，连那些还没有答案的题，也可以交给大模型去试了。</p>
+<p class="author">研究手记 <span> / </span> 约 23 分钟</p>
+</header>
+<details class="small-toc"><summary>本篇目录</summary><nav><a href="#purple-book"><span>00</span>一本紫色封皮的书</a>
+<a href="#benders"><span>01</span>原来已经可以这样做了</a>
+<a href="#wishes"><span>02</span>许愿式编程</a>
+<a href="#variables"><span>03</span>要是晚几年上大学</a>
+<a href="#reviewing"><span>04</span>坐到审稿人的位置以后</a>
+<a href="#objective"><span>05</span>一年磨一篇，还是投十篇？</a>
+<a href="#lighthouse"><span>06</span>驾驶员和灯塔</a>
+<a href="#wall"><span>07</span>墙还没有塌</a>
+</nav></details>
+<div class="essay">
+<section id="purple-book">
+<h2><span>序</span>一本紫色封皮的书</h2>
+<p>那时候，答案离我很近。一本紫色封皮的书，往后翻几页，连程序也有。</p>
+<p>这本书叫《运筹优化常用模型、算法及案例实战》，是刘兴禄学长和几位合作者写的。<sup><a id="ref-1" href="#note-1">[1]</a></sup> 要是有同学刚学完本科的《运筹学》，想动手做点东西，问我接下来读什么，我到今天还会推荐这本书。至于怎么读，我现在也说不好了。</p>
+<p>我在大二接触了 Gurobi。那会儿还没有用 AI 帮忙，申请学术许可证成功，高兴了一回。后来把虚拟环境配好，又高兴了一回。这两件事情我居然都还记得。今天要是把配置环境的事交给一个能直接操作电脑的 AI，顺利的话，几分钟也就做完了。</p>
+<p>大三遇到了我的本科指导老师，开始学精确算法。也是在这一年，我把那本紫皮书从头到尾读完，把里面的模型和算法自己动手实现了一遍。</p>
+<p>读书和自己写程序有一点很不一样。书里说「对任意两个不同的点」，我读到这里，几乎用不着停顿。轮到我写两层循环，得先决定，刚刚算过从甲到乙，下面从乙到甲，还要不要再算一遍？</p>
+<p>要是只问两个点之间的距离，往往可以省掉一次。要是问从一个点到另一个点要花多少时间，去和回就未必一样。我当然知道这个道理。可在动手以前，我甚至没有意识到，自己读那句话时，心里已经偷偷替它作了一个决定。</p>
+<p>这大概是我很喜欢写程序的一点。读到似懂非懂的地方，我可以很自然地翻到下一页。计算机却还停在那里，等我把下一行写出来。</p>
+<p>所以，等到自己的程序总算和书上算出同一个结果，我很开心。</p>
+<p>这个世界上没有因此多出一个答案。那个数在我翻开书以前就已经印在那里了。</p>
+<p><strong>只是现在，我也知道怎样得到它了。</strong></p>
+<p>后来，第一次在大规模算例上看到自己的精确算法把 gap 压到零，我很开心。在有些算例上，我写的算法甚至跑赢了直接调用的通用求解器。再后来，写完了第一篇文章，也很开心。这几件事，哪一件都比配好一个虚拟环境难得多。可你要问我，后来到底多高兴了几倍，我还真答不上来。</p>
+<p>最近几个月，我借助大模型做完了一些比当初复杂得多的工作。有时候结果相当好，有时候很差。奇怪的是，这两种情形如今给我的感受，竟然也没有相差多少。</p>
+<p>我已经很久没有体会过当时那种高兴了。</p>
+</section>
+<section id="benders">
+<h2><span>一</span>原来已经可以这样做了</h2>
+<p>2026 年，我听几位学弟学妹说起他们用 AI 做研究的事。他们用的是 Auto Research，其中一项工作是做 Benders 分解。</p>
+<p>第一反应是，怎么可能？更让我难以接受的，是他们说起这件事时的轻描淡写。有几位的语气里甚至带着点不屑。听他们那么一说，算法本身，连同我当年为了学会它花的那些工夫，好像都不值一提了。</p>
+<p>听到一个自己学过的算法的名字，有个坏处。我接下来想到的，往往是当年学它的时候觉得麻烦的那些地方。</p>
+<p>比如，一件事可以分两步做。先由主问题拿出一份初步方案，再交给子问题，看看剩下的事能不能办到，办到又得花多大代价。假如办不到，子问题得给主问题带回去一点有用的消息。</p>
+<p>只告诉它「这一份不行」，也能往下做。可天下的排法那么多，一回只排除一种，得试到哪一年？最好能从这次失败里找出一个足够普遍的理由，一次划掉一大批。另一方面，话说得稍微过头一点，有可能连最好的那份方案也一并划掉了。</p>
+<p>在这类分解里，我们把添回去的约束叫作「割」。我觉得有意思的恰恰是，说到什么分寸，既能让前面的程序长一点记性，又不至于冤枉一份本来行得通的方案。</p>
+<p>所以我脑子里很快就有了许多可以追问的事情。割是怎么来的？换一组数据还成立吗？程序说它已经找到了最优解，那些被它提前排除掉、从来没有机会再试一次的方案，凭什么不可能更好？</p>
+<p>这些问题，到今天我也认为值得问。只是那时我多少还有点笃定，等问到这里，AI 恐怕就做不下去了。</p>
+<p>后来在实习和自己的研究里，我陆续用上了更强的基座模型。原来一个算法得由我拆成好几步，逐步交代给它。慢慢地，连该怎么拆、哪一步值得先试，它也能说出些我没想到的办法来。</p>
+<p>我没有把那几位同学的程序拿回来逐行检查。他们那一次究竟做到了什么程度，我至今不知道。我渐渐能够相信的是，自己当初亲手做过的那一类工作，今天确实有可能用他们说的方式做出来。</p>
+<p>这就有些尴尬了。</p>
+<p>要是他们来问我 Benders 分解怎么做，我很愿意讲。可要是他们接着问「有了这样的工具，为什么还得像你当年那样花几个月去学」，我倒得想一会儿。</p>
+<p>后来我还想过一件有点难为情的事。假如他们用的还是那个工具，做的还是那件事，临了多说一句「学长，你们当年能自己写出来，真挺厉害的」，<strong>我会不会就好受许多？</strong></p>
+</section>
+<section id="wishes">
+<h2><span>二</span>许愿式编程</h2>
+<p>「许愿式编程」这个词，我最早是在网上听来的。</p>
+<p>起初听着好笑。我那时也常对着对话框许愿，愿望说得越大，接下来归我干的活往往越多。</p>
+<p>比如，希望它替我写一个精确算法。说完这句话，我得先把数学模型给它，把打算怎么分解讲清楚，告诉它哪几个量要从主问题传到子问题，再把程序跑起来，把报错的地方贴回去。有时聊得太久，它已经忘了我们起初为什么要这样做，我只好把前面的事情重新讲一遍。</p>
+<p>等到程序终于能跑，回过头来看，最费脑筋的几件事，我在想办法把愿望说清楚的时候，已经自己做完了。</p>
+<p>那时候要是有人问我，怎么才能把问题给大模型讲明白，我能讲上半天。现在回头看，有些经验连下一个版本都没熬到。</p>
+<p>随着基座模型一代代变强，同一句话发出去，<strong>轮到我开口的时间越来越晚。</strong></p>
+<p>最早，它写到怎么分解就得停下来等我。后来，它能自己列出几种分法，问我想试哪一种。再后来，我发现完全可以回一句，都试一下吧。让它自己选几个小算例，和直接求解的结果对一对，查清楚哪种分法为什么慢，哪一种从一开始就不成立，等有了点眉目再来找我。</p>
+<p>「都试一下吧。」这句话说起来很轻巧。换作从前，光是为了决定先试哪一个，我就得认真读上好些天论文。选错了，接下来几个星期可能都要搭进去。</p>
+<p>「许愿式编程」这个网上听来的玩笑，眼看着就要当真了。</p>
+<p>以前有些没把握的想法，根本抽不出工夫去试。现在倒是都试过了。结果好，记下来。结果不好，接着改。做完一件事，脑子里马上就冒出下一件事。我有点说不清，从什么时候起，做完一件事，我竟然也没什么感觉了。</p>
+<p>有时候我想，假如大三那会儿，也有人跟我说，紫皮书上这几种算法，拿不准先学哪一种，没关系，我今晚都替你写了，明早起来看结果就行。</p>
+<p>我多半会说，好啊。</p>
+<blockquote class="pull"><p>那我还会不会把那本书读完呢？</p></blockquote>
+</section>
+<section id="variables">
+<h2><span>三</span>要是晚几年上大学</h2>
+<p>我近来常觉得，自己上大学的时间很凑巧。</p>
+<p>我本科读了两个学位，课上得多，也算比较早就跟着老师做研究。从交通物流一路学到运筹、算法和编程，再到独立把一个问题做完、写成文章，我一直觉得自己本科的底子打得挺扎实。这一点，直到今天我也没怎么怀疑过。</p>
+<p>这几年学的东西，哪一门课教了什么，倒未必都还记得。真要说这段经历给了我什么，我想，是后来遇到一个完全陌生的问题，心里大致知道可以从哪里学起，也有耐心等到自己弄明白。</p>
+<p>有意思的是，<strong>我到今天还在花这几年攒下来的本钱。</strong></p>
+<p>大模型给出三种解法，我读完以后，觉得第二种可以先放一放，第三种倒值得仔细看看。我能说出理由，有时还能在它往下写以前，就猜到它会在哪一步遇到麻烦。每逢这时候，我都很庆幸自己在本科做过那些题。</p>
+<p>可有一个问题，我以前很少想。今天的我用起 AI 来这么得心应手，有多少是因为当初学这些东西的时候，手边恰好还没有它？</p>
+<p>去年备考，我用 Gemini 帮忙复习。一页推导读不下去，让它把中间省略的几步补上。还看不懂，就换个例子再讲一遍。以前往往得翻好几本书，才找得到一本肯把这几步写全的。</p>
+<p>这几个月在实习和科研里接触到的基座模型，比那时候又强了许多。我拿一段看不懂的证明去问，它能看出这段证明可能有错，试着补上缺的条件，再去检查改完以后，后面几个结论还成不成立。原来我预备问它一句话，等它答完，连我打算接下来花几天做的事，也有了眉目。</p>
+<p>我能做的事情确实越来越多了。可要说这一年自己的水平到底长进了多少，我的第一反应竟然是，好像没怎么长进。</p>
+<p>我读到过一篇关于高中生学数学的论文。Bastani 等人找了近一千名学生，一组照常练习，一组能用类似普通 ChatGPT 的对话工具，还有一组用的也是 GPT-4，老师事先把解法、常见错误和提示交给了它，请它尽量给线索，留给学生自己往下做。<sup><a id="ref-2" href="#note-2">[2]</a></sup></p>
+<p>练习时，和没用 AI 的同学相比，普通对话组的成绩高了 48%，有教学提示的那组高了 127%。</p>
+<p>后来，研究者把工具收走了。</p>
+<p>再独立考试，普通对话组的平均成绩比一直没用 AI 的同学低了 17%。有教学提示的那组，先前那么大的优势也消失了，成绩和对照组没有显著差别。</p>
+<p>我想了很久的倒是后一组。要是赶在下课前进教室看一眼，看见学生跟着提示，一步步把原来不会的题做出来，我大概也会觉得，这堂课上得真好。</p>
+<p>现在我有点拿不准，该在什么时候走进这间教室。</p>
+<p>AI 究竟是在帮人，还是在害人？</p>
+<p>我当然希望有人把我卡了三个星期的一步点破。一个人闷头想了三个星期，也完全可能一无所获。况且那项实验用的是 GPT-4，换成今天的模型，也许真能把我教得好得多。</p>
+<p>可我也知道，自己有时问了一道题，读到一个很漂亮的反例，只有三个点，一看就懂。隔上几天，碰到一个相近的问题，还是想不到该从哪里下手。再问它，还是一看就懂。</p>
+<p>从前读到这里，我会纳闷，这个人当初怎么会想到只用三个点？如今这句话也可以接着问下去。它会把怎样从十个点减到三个点，哪几个条件迫使它保留第三个点，讲得清清楚楚。</p>
+<p>我连「他是怎么想到的」都听懂了。</p>
+<p>下一回，该我想到的时候呢？</p>
+<p>考试好歹还有人替我把工具收走。现在做研究，下一回碰到这样的题，模型还在，往往比上一次更聪明。<strong>哪怕我一直没有学会，也可能一次比一次做得好。</strong></p>
+<p>要是晚几年上大学，我也许能借它的帮助，比当初多读好几本书。也可能读完第一本，觉得每一页都懂了，便满心欢喜地去读第二本了。</p>
+</section>
+<section id="reviewing">
+<h2><span>四</span>坐到审稿人的位置以后</h2>
+<p>过去几个月，我有机会担任本领域两本顶级期刊的审稿人。</p>
+<p>我得承认，有些稿子读得我相当恼火。引言的遣词造句，几条研究贡献之间过分工整的对仗，图里那些熟悉的色块、箭头和层层嵌套的框，都有一股很浓的 AI 味。再往下读，连选什么题、用什么方法、怎么安排实验、如何解释结果，都让我疑心，作者究竟在哪一步亲自想过这件事。</p>
+<p>单凭这些，我判断不了一篇具体的稿子是怎么写出来的。何况我自己每天都在用大模型，写这篇卷首语也用了。</p>
+<p>Kusumegi 等人分析了三个预印本平台的资料。他们观察到，采用大语言模型辅助写作的研究者，产出手稿的速度有所增加。对于母语并非英语的作者，写作上的便利尤其可贵。他们还发现，过去从语言复杂程度里多少能读出的一些有关论文质量的信息，也变得不那么可靠了。<sup><a id="ref-3" href="#note-3">[3]</a></sup></p>
+<p>英文写得漂亮和研究做得好，本来就不该混为一谈。作为一个也要用英文写论文的人，我很乐意看到语言上的这道门槛降下来。</p>
+<p>我很反感的是把一篇论文从头到尾交给 Auto Research，自己只管投稿。给它一个大方向，让它自己找题，拼一套方法，反复跑实验，直到某张表上有几列数字足够好看，再围绕这几列数字写一篇论文。作者看一眼，觉得像那么回事，签上名字就投了。</p>
+<p>有时我觉得挺荒唐。一个人要是连自己署名的文章都不愿从头到尾读一遍，怎么好意思指望几位素不相识的审稿人替他认真读完？</p>
+<p>回过头看，本科做第一篇论文时，我有相当一部分功夫，是在动笔以后才学到的。</p>
+<p>比如，程序跑完了，十组算例里有八组快了。我很高兴，提笔想写「我们的方法更快」。写到这里，另外两组怎么办？要是恰好最难的两组都慢了呢？要是八组各快一秒，余下两组各慢一个钟头呢？</p>
+<p>改来改去，我只敢写「在这八组算例上，我们的方法更快」。多写了几个字，倒给自己添了一件事。为什么偏偏是这八组？</p>
+<p>我喜欢写论文的这部分麻烦。一个念头搁在自己脑子里，很容易觉得已经想通了。等到要把它写给一个没见过我、也没有义务顺着我的意思往下读的人看，我才看见自己到底懂了多少。有时一句话迟迟写不下去，最后得回去改程序，甚至得重新想一遍当初提的问题。</p>
+<p>把这段工夫也一并交出去，最后拿回一篇自己都未必讲得明白的文章。对一个还在学着做研究的人来说，我看不出这样写十篇，能给他多少训练。</p>
+<p>当然，他愿意怎样花自己的时间，原本轮不到我管。<strong>可文章一旦投出来，就开始花别人的时间了。</strong></p>
+<p>在我看来，眼下许多这类纯靠 Auto Research 做出来的工作，说穿了还是在「炼丹」。换模块，调参数，换一批数据，哪一组赢了，就回过头去解释为什么这组搭配有道理。连引言里那个据说长期困扰学界的问题，有时都像是看完实验结果才想出来的。最后挑几列数字加粗，在摘要里宣布又做到了 SOTA。</p>
+<p>看见箭落在哪里，才发觉那里也许值得画个靶，这完全可以是一个有趣的发现。可既然已经画好了，能不能照着这个靶，再射一箭？</p>
+<blockquote class="pull"><p>我想看的是画好靶以后射出的第一箭。</p></blockquote>
+<p>换一批没见过的数据，事先告诉我，你认为这个办法会在哪些地方好，哪些地方不好，为什么。哪怕后来猜错了，只要能把错在哪里讲清楚，下一位做这道题的人就有可能少走几个月的弯路。</p>
+<p>我一直觉得，论文是写给这位后来者看的。我在一个问题上往前走了一段，把沿途弄明白的事情写下来，交给你。你读完，可以从我停下来的地方接着走。</p>
+<p>现在他得先读上十几页，翻出几篇参考文献，仔细核对实验设置，才能弄清楚，这篇文章里其实没有一件值得带走的东西。</p>
+<p>我觉得大部分这样的水文，纯粹是在浪费别人的时间。</p>
+<p>最让我泄气的是，今天写出这么一篇像模像样的文章，可能比别人弄清楚它为什么不值得读还快。</p>
+</section>
+<section id="objective">
+<h2><span>五</span>一年磨一篇，还是投十篇？</h2>
+<p>我以前听人把投顶会、投顶刊叫作「抽奖」，玩笑大多开在一篇文章写完以后。辛辛苦苦做了一年，终于投出去，接下来看运气了。</p>
+<p>2026 年，我见过有人在一年里把会议给的投稿名额都用满了。至于能中几篇，听起来纯靠玄学。再听到「抽奖」两个字，我才发觉，原来在年初就可以盘算，这一年要买多少张票。</p>
+<p>今年的 NeurIPS，光是主赛道就收到了 30,709 篇有效投稿。上一届是 21,575 篇。<sup><a id="ref-4" href="#note-4">[4]</a></sup></p>
+<p>多出来的 9,134 篇里，有多少和 AI 有关，我不知道。我只知道，每多一篇稿子送出去，就得再找几个人来读。</p>
+<p>AAAI-26 给作者设了上限，一个人最多能在十篇投稿上署名。<sup><a id="ref-5" href="#note-5">[5]</a></sup> 我头一回读到这条规定，想的是，一个人怎么忙得过来十篇？后来想到，同一个数字，落在另一张日程表上，也可以是一句提醒，还差两篇就投满了。</p>
+<p>稿子多了，审稿人也有自己的论文要赶。作者开着 Auto Research 写，审稿人再开一个窗口，让 AI 替自己读，替自己挑毛病，最后连收还是拒也照着它的意思填。这是我对眼下这种风气最悲观的地方。</p>
+<p>ICLR 2026 的程序主席在<a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">会后复盘</a>里，专门谈了怎样处理疑似整份由大模型生成的审稿意见。他们用两套工具筛查，把两边都标出来的意见交给领域主席，作为判断评审质量的一条线索。</p>
+<p>我有时会想，万一我的文章恰好落到这样一位审稿人手里呢？</p>
+<p>比方说，我花了一年，就写出这么一篇文章。起初想证一个结论，折腾了好几个月，倒找到了一个反例。只好回过头去，一点点弄清楚这个结论在什么条件下还能成立。整篇文章里，我最满意的恰好就是把这条界限说清楚的那几行证明。</p>
+<p>收到的审稿意见却说，本文的结论只在某个条件下成立，建议作者考虑去掉这一假设，以增强方法的一般性。</p>
+<p>我该怎么回？那几个月里，我干的就是这件事。去掉它会怎样，反例就在下一页。</p>
+<p>对方读过，觉得这条界限没什么意思，或者指出早有人做到了，我都认。可要是收到一封措辞客气、条理清楚的拒稿信，读到最后，我连有没有人翻过那一页都说不准，这就很难受了。</p>
+<p>以前我总觉得，能有一整年安安静静地做一道自己想做的题，已经很奢侈了。现在有时候觉得，碰上一个愿意把文章读完的审稿人，也快成了一件奢侈的事了。</p>
+<p>评审里有运气，这件事早就有人做过实验。<sup><a id="ref-6" href="#note-6">[6]</a></sup> 要是换个人来替我打算，他大概会说，何必拿一年的心血去赌一个陌生人肯不肯翻到下一页？不如开足马力，投十篇水文，分给十拨人去审，总有机会撞上一回好运气。</p>
+<p>这话听着刺耳。可要我说，照这个办法去做的人，最后一定会吃亏，我还真没这个底气。</p>
+<p>一个人认真做了一年，最后被拒了，还有可能想，明年我得把这件事做得更好。可要是他想了很久，得出的教训是，<strong>明年得多投九篇呢？</strong></p>
+</section>
+<section id="lighthouse">
+<h2><span>六</span>驾驶员和灯塔</h2>
+<p>说到这里，也该说说我自己了。我担心审稿人把论文交给 AI，轮到自己做研究，又有多少事已经交出去了？</p>
+<p>我以前常把自己比作 Codex 的高级驾驶员。</p>
+<p>那会儿，这个位置我坐得还挺踏实。聊得久了，模型会忘记前面的约定。引一篇论文，作者和刊名我都很熟悉，唯独那篇论文找不到。碰到一段长一点的数学推导，我得陪它从头走到尾，随时准备叫停。懂行的人离开一会儿，等回来，事情可能已经错出去很远了。</p>
+<p>后来，有些时候我倒觉得自己请来了一位很有经验的教授。我带着一个想法去问第三步该怎么办，谈了一会儿，它觉得我第一步就选得不大好，建议先做一个很小的实验。等看过结果，再决定这条路值不值得走。</p>
+<p>我越来越能想象这样一个场面。</p>
+<p>以前要做一件大一点的研究，得有一支很大的团队。有人读文献，有人想办法，有人实现，有人专门找反例。大家各自忙了几天，坐下来一谈，才发现两拨人对同一个条件的理解不一样。于是摊开那篇论文，一起去看原文究竟怎么写的。</p>
+<p>后来，也许屋里只坐着一个人，手底下却有几十个、几百个 Agent。还是各自去做那些事。遇到说法不一致的地方，来问这个人。他调出原文，想一想，告诉它们按哪一种理解接着做。</p>
+<p>每次想到这里，我总会很自然地把自己安顿在那把椅子上。我读过一些书，做过一些题，遇到它们拿不准的事，还能帮着作个判断。</p>
+<p>可仔细想想，故事偏偏讲到这里就停了，未免也太照顾我了。</p>
+<p>两个 Agent 拿着不同的解释来找我，我做的头一件事是翻原文。为什么不能让另一个 Agent 去翻？原文也有歧义，那就各按一种理解往下推，找一个两边会给出不同答案的例子。这个主意，它自己想不想得到？</p>
+<p>再往后，负责分派任务、听取汇报、裁决分歧、决定哪条路该放弃的，也许就是一个更强的 Agent。它带着其余几百个 Agent，照样能把研究往下做。</p>
+<blockquote class="pull"><p>头一次，屋里那么多人只剩下了我。再过一次，连我也可以出去了。</p></blockquote>
+<p>我曾经觉得，至少复杂的数学推理和运筹建模还隔着一堵很厚的墙。在我熟悉的一些题目上，我觉得这堵墙已经塌了。余下的部分，我也怀疑撑不了多久。如今让我在意的是，等我把方向盘交出去，过些日子，它还有没有理由再交还给我？</p>
+<p>1983 年，Lisanne Bainbridge 在《自动化的反讽》里谈到，平日把操作交给机器，等机器遇上意外，再请人接手。偏偏是那些日常操作，让这个人在意外来临时还保有接手的本领。<sup><a id="ref-7" href="#note-7">[7]</a></sup></p>
+<p>我读到这里，想到大二大三的自己。今天我之所以还能看出一段推导从哪一行开始有问题，靠的是从前自己也曾在那一行写错过许多遍。如今头几次看它做对了，我还很愿意拿张纸验一验。等它接连做对了许多次，再遇到一页很长的推导，我已经在想，能不能另开一个窗口，请它替我看一遍。</p>
+<p>一边是它越来越少需要我接手，一边是我越来越懒得接手。我不知道哪一边走得更快。</p>
+<p>有时我还想往后退一步。驾驶员可以不当，留在岸上做一座灯塔，总还可以替它指个方向。比如告诉它，哪些问题值得研究。</p>
+<p>可我自己是怎么知道一道题值不值得做的？我得读过许多文章，亲手试过几条路，知道别人为什么走不下去，才偶尔敢说一句，往这里试试。</p>
+<p>可往后一直在读、一直在试、一直在碰壁的都是它，我偶尔过来看一眼，等它拿不准方向的时候，为什么还要回头看岸上这盏灯？</p>
+</section>
+<section id="wall">
+<h2><span>尾声</span>墙还没有塌</h2>
+<p>写到这里，又想起开头那本紫皮书。</p>
+<p>假如今天有一位刚学完运筹学的同学来问我，想动手做点东西，有没有什么书可以推荐，我还是会把刘兴禄学长那本书推荐给他。</p>
+<p>至于他问，书里的程序都有了，大模型也能写，值得自己再写一遍吗？我想了这么久，还是只敢告诉他，我当年这样做的时候，确实很高兴。</p>
+<p>从前我总觉得，本科花几个月去做一些已经知道答案的题，是为了往后有一天，能独立去做一道还没有答案的题。只要想到往后那一天，眼下这些工夫就都值得。</p>
+<p>如今，连那道还没有答案的题，也可以交给大模型去试了。</p>
+<p>我还是想知道它的答案。哪怕明天就能知道，我也嫌晚。只是以前等一个答案的时候，我还顺带着盼望，等我终于把它做出来，我就比今天又厉害了一点。</p>
+<p>这两件原来可以一同盼望的事，如今得分开想了。</p>
+<hr>
+<p>我给自己订了一份大模型新闻简报，每天早上十点送来。哪天没收到，我还会去问一句，今天怎么没汇报？</p>
+<p>这几个月，模型又学会了什么？从前做不来的题，现在能做到哪一步了？我倒能说出个大概。</p>
+<p>把这两个问题掉过头来问问自己，我反而得想上好一会儿。</p>
+<p>下回再读到那个只用了三个点的反例，我想先别急着往下翻。拿张纸，自己试试，两个点到底够不够。真想不明白，当然可以去问它。只是我还想给自己留一点时间，看看我能想到哪一步。</p>
+<p>那堵墙还能站多久，我说不好。</p>
+<p>我希望在这个 AI 时代，我能多学一点，多想一点。</p>
+</section>
 </div>
-
-<footer class="note-foot">
-<div class="note-related">
-<h2>相关</h2>
-<ul>
-<li><a href="../writing/why-capacity/index.html">手记 No.01 · 为什么总容量够，任务还是排不进去？</a></li>
-<li><a href="../projects/index.html">四个项目</a></li>
-</ul>
-</div>
-</footer>
+<section class="sources" id="notes">
+<h2>注释与阅读</h2>
+<ol><li id="note-1"><a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_09109001.html">刘兴禄等，《运筹优化常用模型、算法及案例实战》，清华大学出版社，2022。</a> <a href="#ref-1" aria-label="返回正文 1">↩</a></li>
+<li id="note-2"><a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al. “Generative AI without guardrails can harm learning: Evidence from high school mathematics.” <i>PNAS</i>, 2025.</a> <a href="#ref-2" aria-label="返回正文 2">↩</a></li>
+<li id="note-3"><a href="https://doi.org/10.1126/science.adw3000">Kusumegi et al. “Scientific production in the era of large language models.” <i>Science</i>, 2025.</a> <a href="#ref-3" aria-label="返回正文 3">↩</a></li>
+<li id="note-4"><a href="https://blog.aaai.org/program-chair-reflections-from-running-a-massive-aaai-26-conference/">AAAI-26 · Program Chair Reflections</a> · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">ICLR 2026 · Review Process</a> · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">NeurIPS 2026 · Main Track</a> AAAI-26 收到近 26,000 篇论文，ICLR 2026 收到 19,525 篇符合格式要求的有效投稿。 <a href="#ref-4" aria-label="返回正文 4">↩</a></li>
+<li id="note-5"><a href="https://aaai.org/conference/aaai/aaai-26/submission-instructions/">AAAI-26 · Submission Instructions.</a> 十篇为该届技术赛道、AI 对齐和 AI 促进社会公益赛道合计的署名上限。 <a href="#ref-5" aria-label="返回正文 5">↩</a></li>
+<li id="note-6"><a href="https://arxiv.org/abs/2306.03262">Beygelzimer et al. “Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment.” 2023.</a> <a href="https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment/">会议主席的说明</a> NeurIPS 2021 随机抽出约一成投稿，交给两组人独立评审。在这些论文中，约 23% 得到了相反的录用建议。 <a href="#ref-6" aria-label="返回正文 6">↩</a></li>
+<li id="note-7"><a href="https://doi.org/10.1016/0005-1098(83)90046-8">Lisanne Bainbridge. “Ironies of Automation.” <i>Automatica</i>, 1983.</a> <a href="#ref-7" aria-label="返回正文 7">↩</a></li>
+</ol>
+<p>这篇卷首语的写法和页边的阅读进度，受到了<a href="https://tzujan.me/posts/dissolving-the-intelligence-filter/">《走出稀缺纪元》</a>的启发。</p>
+</section>
 </article>
+<aside class="guide">
+<div class="meter"><b>本篇目录</b><span class="percent">0%</span></div>
+<nav aria-label="章节导航">
+<div class="progress" aria-hidden="true"></div>
+<a href="#purple-book"><span>00</span>一本紫色封皮的书</a>
+<a href="#benders"><span>01</span>原来已经可以这样做了</a>
+<a href="#wishes"><span>02</span>许愿式编程</a>
+<a href="#variables"><span>03</span>要是晚几年上大学</a>
+<a href="#reviewing"><span>04</span>坐到审稿人的位置以后</a>
+<a href="#objective"><span>05</span>一年磨一篇，还是投十篇？</a>
+<a href="#lighthouse"><span>06</span>驾驶员和灯塔</a>
+<a href="#wall"><span>07</span>墙还没有塌</a>
+</nav>
+<div class="guide-end"><a href="#notes">注释与阅读</a><a href="#top">回到开头 ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>接着读</h2>
+<ul>
+<li><a href="../writing/written-vs-right/index.html"><small>建模与判断</small><b>写出来，和写对</b><span>约 7 分钟　↗</span></a></li>
+<li><a href="../writing/before-i-could-guess/index.html"><small>学习与直觉</small><b>我还没来得及猜</b><span>约 4 分钟　↗</span></a></li>
+<li><a href="../writing/ninety-nine-trials/index.html"><small>科研与时代</small><b>论文里没有写的那九十九次</b><span>约 4 分钟　↗</span></a></li>
+</ul><a class="back-writing" href="../writing/index.html#essays">全部随笔 →</a></div></footer>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
-<span><a href="../cv/index.html">简历</a> · <a href="../off-duty/index.html">研究之外</a> · <a href="../archive/index.html">编年</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+<div class="colophon">
+<p><b>研究手记</b> No.01 · 2026.12</p>
+<p><a href="../about/index.html">关于</a>　<a href="../archive/index.html">编年</a>　<a href="../rss.xml">RSS</a></p>
+</div>
 </footer>
 </body>
 </html>

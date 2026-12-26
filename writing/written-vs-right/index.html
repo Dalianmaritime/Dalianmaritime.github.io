@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写出来，和写对 · 建模与判断 · 研究手记</title>
+<meta name="description" content="我一度觉得，AI 迈不过运筹这道门槛。后来读它写的模型，有时得停下来想一想，这一手，我怎么没想到？">
+<link rel="stylesheet" href="../../css/site.css?v=20261226-1">
+<link rel="alternate" type="application/rss+xml" title="研究手记" href="../../rss.xml">
+<link rel="stylesheet" href="../../css/foreword.css?v=20261225-1">
+<link rel="stylesheet" href="../../css/written.css">
+<script defer src="../../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/written-vs-right/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/written-vs-right/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/written-vs-right/">
+<link rel="canonical" href="https://dalianmaritime.github.io/writing/written-vs-right/">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/LXGWWenKai-Medium-subset.woff2" crossorigin>
+<meta name="author" content="研究手记">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="写出来，和写对">
+<meta property="og:description" content="我一度觉得，AI 迈不过运筹这道门槛。后来读它写的模型，有时得停下来想一想，这一手，我怎么没想到？">
+<meta property="og:url" content="https://dalianmaritime.github.io/writing/written-vs-right/">
+<meta property="og:site_name" content="研究手记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="研究手记">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/writing/written-vs-right/","@type":"BlogPosting","headline":"写出来，和写对","description":"我一度觉得，AI 迈不过运筹这道门槛。后来读它写的模型，有时得停下来想一想，这一手，我怎么没想到？","datePublished":"2026-12-22","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/writing/written-vs-right/","isPartOf":{"@type":"WebSite","name":"研究手记","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
+</head>
+<body id="top" class="inner foreword">
+<a class="skip" href="#main">跳到正文</a>
+<header class="shell">
+<div class="topline">
+<a class="masthead" href="../../index.html" title="回到主页"><span class="journal">研究手记</span><span class="latin">RESEARCH NOTES</span></a>
+<nav class="site-nav" aria-label="站点导航">
+<a href="../../foreword/index.html">卷首</a>
+<a href="../../projects/index.html">项目</a>
+<a href="../../writing/index.html" aria-current="page">文章</a>
+<a href="../../about/index.html">关于</a>
+<a class="lang" href="../../en/writing/written-vs-right/index.html" lang="en" hreflang="en">EN</a>
+</nav>
+</div>
+</header>
+<div class="page-progress" aria-hidden="true"></div>
+<main id="main" class="wrap">
+<div class="issue">
+<article>
+<header class="opening">
+<p class="meta-line"><a class="seal" href="../index.html#models">建模与判断</a>随笔 · 2026.12.22</p>
+<h1 class="title">写出来，和写对</h1>
+<p class="deck">我一度觉得，AI 迈不过运筹这道门槛。后来读它写的模型，有时得停下来想一想，这一手，我怎么没想到？</p>
+<p class="author">研究手记 <span> / </span> 约 7 分钟</p>
+</header>
+<details class="small-toc"><summary>本篇目录</summary><nav><a href="#on-paper"><span>01</span>那张纸</a>
+<a href="#prompt"><span>02</span>我到底提示了它多少</a>
+<a href="#subscripts"><span>03</span>少了两个下标</a>
+<a href="#benchmark"><span>04</span>论文里的一句话</a>
+<a href="#timing"><span>05</span>赶上了这几年</a>
+</nav></details>
+<div class="essay">
+<section id="on-paper">
+<h2><span>一</span>那张纸</h2>
+<p>最早用 AI 做运筹的时候，有件事，我压根儿没想过要交给它。</p>
+<p>建模。</p>
+<p>我把题目读完，想好哪些事可以由我来决定，给它们起好名字，把目标函数和约束一条条列出来。等到纸上已经有了一个完整的数学模型，才轮到 AI 出场。</p>
+<p>接下来的事情就有些枯燥了。把写在纸上的求和号变成循环，把右下角那一串下标对到数据表里，再用 Python 把这些式子写成 Gurobi 能读懂的样子。这样的活儿能省掉一些，我当然省。</p>
+<p>那时我对运筹的门槛有一个很朴素的理解。拿到同一道题，一个学过运筹的人，知道该在纸上写些什么。一个没学过的人，可能连第一行都不知道怎么起笔。</p>
+<p><strong>我一直觉得，自己吃饭的本事，大致都在发给 AI 的那张纸上。</strong></p>
+<p>快本科毕业的时候，我已经可以省掉这张纸了。直接把事情用中文讲一遍，它能从定义变量开始，给出一整套数学模型，顺带把程序也写好。</p>
+<p>可那时它给我的模型，多半得改，还经常写得又臭又长。好几页翻过去，该有的约束还漏了一条。有时想把它改对，得先花半天弄明白它为什么要定义这么多变量，还不如自己另起一页。</p>
+<p>所以那时候，谁要是问我「AI 能做运筹了吗」，我大概会答得很干脆。</p>
+<p>写出来是一回事，写对又是另一回事。这道门槛，它过不去。</p>
+</section>
+<section id="prompt">
+<h2><span>二</span>我到底提示了它多少</h2>
+<p>刚开始看到 AI 把一个稍微复杂些的模型写对，我还有理由不服气。</p>
+<p>毕竟，问题是我讲给它听的。哪些量已知，哪些量待定，两个决策之间有什么关系，甚至哪一处可能会出现非线性，我都顺嘴交代了。学了几年运筹，自己觉得是在讲大白话，回头把那段话读一遍，模型已经建了一半。</p>
+<p>后来让我有些动摇的，是看初学者怎么提问。</p>
+<p>他能把事情的来龙去脉讲得很清楚，但你要问他，时间该不该离散化，先后顺序用什么变量表示，他可能压根儿没想过。以前我觉得，恰恰是从这里开始，才需要一个学过运筹的人。</p>
+<p>可随着基座模型一代代变强，在我接触到的不少问题上，话说到这里就够了。余下的，从数学模型到能跑的代码，AI 自己就能接着往下写，而且写得对。</p>
+<p>我当时还有一点底气。同一道题，哪怕我和它都能求到最优解，我总归能把模型建得漂亮一点吧。</p>
+</section>
+<section id="subscripts">
+<h2><span>三</span>少了两个下标</h2>
+<p>我说的漂亮，有时候只差两个下标。</p>
+<p>拿生产排程里的一笔换产费来说。假设一条生产线每期只生产一种产品，每换一次，费用相同。</p>
+<p>一个顺手的写法，是把「上期是否生产 <i>i</i>」和「本期是否生产 <i>j</i>」这两个 0–1 变量相乘，记录从 <i>i</i> 切换到 <i>j</i> 这件事。二十种产品，每期就有 20 × 19 个这样的乘积。</p>
+<p>写到这里，我大概会问 AI 一句。</p>
+<blockquote class="pull"><p>这个乘积怎么线性化？</p></blockquote>
+<p>它要是老老实实地回答，引入辅助变量，再补上几条约束，我俩就一起绕了个弯。</p>
+<p>回头看题目里那四个字，「费用相同」。我仔仔细细地区分了 380 种换法，算钱的时候，却只想知道到底换没换。</p>
+<p>于是每期只需一个辅助变量。对每种产品，都要求它不小于本期与上期生产标记之差。换了产品，总有一种从 0 变成 1。没换，所有差值都是 0。最小化成本时，换产费自然会把这个变量压到 1 或 0，连整数都不必声明。</p>
+<p>一下子，产品 <i>i</i> 和 <i>j</i> 两个下标都省了，只留下时期 <i>t</i>。那个等着我去线性化的乘积，也跟着没了。</p>
+<p>我很喜欢运筹里这种小巧思。换产费要是随产品组合而变，刚才的写法就未必管用了。学会一个乘积怎么线性化，翻书就能查到。做题时知道该回头看哪四个字，倒是我一直以为要靠经验慢慢攒的本事。</p>
+<p>而现在，读基模给出的解法，最让我意外的恰恰是这些地方。有的线性化做得比我巧，有的干脆利用问题本身的结构，约掉了我以为非留不可的一整组变量。有时它设计的算法跑得比我的快。还有些时候，整套方案我都不想用，偏偏舍不得里面的一条割（cut）。</p>
+<p><strong>要是还像最早那样，等我把模型写好了才交给它，兴许连我绕的弯路，它也会一行不落地替我写进代码里。</strong></p>
+<p>最初我读它写的模型，是去找错的。后来有几次，把自己的稿子也翻出来，比着看了半天，最后改的是我那一份。</p>
+<p>从「写出来」到「写对」，再到「写好」，这一切来得太快了。回头一看，连这篇随笔的题目都少写了两个字。</p>
+</section>
+<section id="benchmark">
+<h2><span>四</span>论文里的一句话</h2>
+<p>以前做研究，为了和已有的方法做个比较，我得先把别人的算法复现出来，拿它当作 benchmark。</p>
+<p>碰上一篇顶刊论文，从头读到尾，觉得大致懂了。真写起来，才发现作者在两行伪代码之间，给我留了不少事情。</p>
+<p>比如「在没有改进时停止」。试了一次没改进就停，还是把所有能试的地方都试过一遍再停？中间好不容易找到一个更好的解，接着从刚才的地方往下找，还是回到开头重新来过？</p>
+<p>差这么一点，最后拿来跟我的算法比较的，可能就是两个水平很不一样的对手。</p>
+<p>光为把一篇论文里的算法跑通，我就可能花上几个月。等轮到自己写文章，这几个月往往只占一句话。</p>
+<blockquote class="pull"><p>为了便于比较，我们重新实现了文献中的算法。</p></blockquote>
+<p>后来我听学弟学妹聊起他们是怎么做的。他们把一篇完整的论文交给 DSH 或 Codex，选一个能力强些的模型，让它照着论文去复现。有些算法，没几天就能跑起来。坐在电脑前的人，甚至可以是个刚接触这类问题的初学者。</p>
+<p>跑通以后，原文里的结果能不能对上，那几处没写明白的地方到底怎么处理，当然还值得细看。可就算只比到程序跑通这一步，我也说不出一句「这有什么」。</p>
+<p><strong>我花过那几个月。我知道那一句话有多长。</strong></p>
+<p>这也是我后来动笔写<a href="../../foreword/index.html">《许愿的模型，和还没塌的墙》</a>的一个由头。</p>
+</section>
+<section id="timing">
+<h2><span>五</span>赶上了这几年</h2>
+<p>本科最后那段时间，加上刚读研的这段日子，我对运筹的门槛就改了好几次口。现在回头看，还有点好笑。怎么每回我说起运筹的门槛，它都恰好立在我会、而 AI 暂时还不会的地方？</p>
+<p>我原先以为自己想弄明白的是，一个人得学会多少东西，才能做运筹？</p>
+<p>现在想想，可能还有一点私心。我花了这么长时间学会的东西，还有哪一样非得我来做？</p>
+<p>我挺庆幸自己赶上了这几年，亲眼看着它一路从替我写代码，走到有时能替我改模型。也庆幸自己早了那么一点上大学，来得及把一本书里的模型和算法从头写一遍，来得及花上几个月，去做后来在论文里只占了一句话的事。</p>
+<p>本科读了两个学位，又跟着老师比较完整地做了一轮科研训练，技术上的底子打得还算扎实（自以为）。靠着这点家底，这几年技术变得这么快，从算法、求解器一路聊到大模型，我暂时还跟得上，偶尔也能在聊天里 cosplay 一下技术宅（笑）。</p>
+<p>倒是读到一条很巧的割，我心里冒出来的那句话，一直没怎么变。</p>
+<p>「这也想得出来！」</p>
+<p>以前这句话，多半是对着一篇论文说的。</p>
+<p>这两年，有时是对着一个对话框。</p>
+</section>
+</div>
+</article>
+<aside class="guide">
+<div class="meter"><b>本篇目录</b><span class="percent">0%</span></div>
+<nav aria-label="章节导航">
+<div class="progress" aria-hidden="true"></div>
+<a href="#on-paper"><span>01</span>那张纸</a>
+<a href="#prompt"><span>02</span>我到底提示了它多少</a>
+<a href="#subscripts"><span>03</span>少了两个下标</a>
+<a href="#benchmark"><span>04</span>论文里的一句话</a>
+<a href="#timing"><span>05</span>赶上了这几年</a>
+</nav>
+<div class="guide-end"><a href="../index.html#essays">← 全部随笔</a><a href="#top">回到开头 ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>接着读</h2>
+<ul>
+<li><a href="../self-review/index.html"><small>建模与判断</small><b>我凭什么说它错了</b><span>约 6 分钟　↗</span></a></li>
+<li><a href="../reading-and-thinking/index.html"><small>学习与直觉</small><b>我读懂了，但我想不出来</b><span>约 4 分钟　↗</span></a></li>
+</ul><a class="back-writing" href="../index.html#essays">全部随笔 →</a></div></footer>
+</main>
+<footer class="site-foot wrap">
+<div class="colophon">
+<p><b>研究手记</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">关于</a>　<a href="../../archive/index.html">编年</a>　<a href="../../rss.xml">RSS</a></p>
+</div>
+</footer>
+</body>
+</html>

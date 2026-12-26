@@ -4,75 +4,271 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The wishing model, and a wall that has not fallen yet · Foreword · Research Notes</title>
-<meta name="description" content="Foreword: the threshold of operations research stands at abstraction and mathematical logic, and what AI has lowered is writing a model out, not writing one that is right.">
-<link rel="stylesheet" href="../../css/site.css">
-<link rel="alternate" hreflang="zh-CN" href="../../foreword/index.html">
-<link rel="alternate" hreflang="en" href="index.html">
+<meta name="description" content="In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.">
+<link rel="stylesheet" href="../../css/site.css?v=20261226-1">
 <link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../rss.xml">
+<link rel="stylesheet" href="../../css/foreword.css?v=20261225-1">
+<script defer src="../../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/foreword/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/foreword/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/foreword/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/foreword/">
+<link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The wishing model, and a wall that has not fallen yet">
+<meta property="og:description" content="In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/foreword/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://dalianmaritime.github.io/en/foreword/","@type":"BlogPosting","headline":"The wishing model, and a wall that has not fallen yet","description":"In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.","datePublished":"2026-12","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/en/foreword/","isPartOf":{"@type":"WebSite","name":"Research Notes","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
 </head>
-<body class="inner">
+<body id="top" class="inner foreword">
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell">
 <div class="topline">
-<span class="eyebrow">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</span>
+<a class="masthead" href="../index.html" title="Back to the home page"><span class="journal">Research Notes</span><span class="latin">研究手记</span></a>
 <nav class="site-nav" aria-label="Site navigation">
-<a href="index.html">Foreword</a>
+<a href="index.html" aria-current="page">Foreword</a>
 <a href="../projects/index.html">Projects</a>
-<a href="../writing/index.html">Notes</a>
-<a href="../papers/index.html">Papers</a>
+<a href="../writing/index.html">Writing</a>
+<a href="../about/index.html">About</a>
 <a class="lang" href="../../foreword/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 </div>
-<a class="masthead" href="../index.html" title="Back to the home page">CHENHAO ZHI</a>
 </header>
+<div class="page-progress" aria-hidden="true"></div>
 <main id="main" class="wrap">
-<nav class="crumb"><a href="../index.html">← Home</a></nav>
-
+<div class="issue">
 <article>
-<p class="meta-line"><span class="seal">Foreword</span>No.01 · 2026.12</p>
+<header class="opening">
+<p class="meta-line"><span class="seal">Foreword</span>No.01 &nbsp;·&nbsp; 2026.12</p>
 <h1 class="title">The wishing model, and a wall that has not fallen yet</h1>
-<p class="standfirst">AI has made it cheap to write a model, but not cheap to write a correct one. I do not know when that wall comes down; until it does, what I have to do has not changed.</p>
-<p class="note-byline">About 3 min</p>
-
-<div class="article">
-<h2>§1 The threshold, and the half that came down</h2>
-<p>Operations research has its threshold in two places.</p>
-<p>One is abstraction: pulling the constraints out of a concrete situation and writing them down as variables, an objective and invariants. Both ends of a field row can be used for take-off and landing; a row has to be served as a whole; the tug sails at 10:00 and the empty barge is only available at 11:00. Those are facts about the world. Turning them into a model takes a step that does not depend on computing power, only on thinking it through.</p>
-<p>The other is mathematical logic: whether the model is right, whether the solution is optimal, and how far off it is. That needs a proof, or at least evidence you can recompute.</p>
-<p>Both are hard, but in different ways. Abstraction is hard because you have to think correctly; logic is hard because you have to compute correctly.</p>
-<p>The first time I wrote an exact model and then pushed the gap down to an acceptable range with an algorithm, the pleasure was real. It did not come from “it ran”. It came from “I know it is right, and I know how far it is from optimal”.</p>
-<p>That threshold is coming down. AI can produce a plausible-looking model quickly: complete in form, constraints all present, reading like the real thing. So getting a result has become easy, easy enough to feel like wishing. Make the wish, and the result is there.</p>
-<p>But the pleasure got shorter. Wishing can deliver a result; it cannot deliver “I know it is right”.</p>
-<p>And it makes things up. It writes a constraint backwards, flips the objective, calls an infeasible problem feasible — and it will not tell you that it is wrong, because it does not know. So what came down is only “writing one out”, not “writing one that is right”. Writing one that is right now has an extra step: self-review. Once the model is out, you have to be able to judge whether it is right, whether it can be trusted, and where it cannot.</p>
-<p>That is the ability that matters most, and the one most easily skipped when things get faster.</p>
-
-<h2>§2 Embrace boldly, argue carefully</h2>
-<p>My position on AI is two sentences: embrace it boldly, argue with it carefully.</p>
-<p>Embrace it, because it really has lowered the threshold. Not using it is tying your own hands.</p>
-<p>Argue with it, because wishing is not solving. A wishing foundation model gives you something that looks like an answer; operations research wants an answer that can be checked. When it says “this schedule is optimal”, I have to be able to push back: which constraint was dropped, which route cannot work that way, and in what sense this solution is optimal.</p>
-<p>There is still a wall here. AI has not reliably crossed “write a model that is right” — it can write one, but someone has to stand behind it.</p>
-<p>I do not know when that wall comes down. It may be sooner than I think, or later.</p>
-<blockquote class="pull">
-<p>Until it does, what I have to do has not changed: confirm feasibility first, then talk about optimisation.</p>
-</blockquote>
+<p class="deck">In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.</p>
+<p class="author">Research Notes <span> / </span> 22 min read</p>
+</header>
+<details class="small-toc"><summary>Contents</summary><nav><a href="#purple-book"><span>00</span>A book with a purple cover</a>
+<a href="#benders"><span>01</span>So you can do that now</a>
+<a href="#wishes"><span>02</span>Programming by wishing</a>
+<a href="#variables"><span>03</span>Had I started university a little later</a>
+<a href="#reviewing"><span>04</span>On the reviewer’s side</a>
+<a href="#objective"><span>05</span>One careful paper or ten tickets?</a>
+<a href="#lighthouse"><span>06</span>The pilot and the lighthouse</a>
+<a href="#wall"><span>07</span>The wall is still standing</a>
+</nav></details>
+<div class="essay">
+<section id="purple-book">
+<h2><span>Prologue</span>A book with a purple cover</h2>
+<p>Back then, the answers were close at hand. A few pages further on in a book with a purple cover, you could even find the code.</p>
+<p>The book was 《运筹优化常用模型、算法及案例实战》, a hands-on guide to models and algorithms in operations research, written by Liu Xinglu, a fellow alumnus, and his coauthors.<sup><a id="ref-1" href="#note-1">[1]</a></sup> I still recommend it to undergraduates who have just finished their first course in operations research and would like to try their hand at something real. Lately I’ve been less sure what advice to give them about how to read it.</p>
+<p>I first came across Gurobi in my second year. I wasn’t using AI back then. Getting my academic license approved made me happy. Getting a virtual environment to work made me happy all over again. I find it rather wonderful that I still remember both occasions. Give an AI control of my computer today and, with a bit of luck, it could have the environment ready in minutes.</p>
+<p>In my third year I met my undergraduate supervisor and started learning about exact algorithms. That was also the year I read the purple book from cover to cover and implemented the models and algorithms myself.</p>
+<p>There’s a difference between reading a book and writing the program yourself. I can read “for every pair of distinct points” without breaking stride. Writing two nested loops, I have to decide whether, having just gone from A to B, I ought to do the calculation again from B to A.</p>
+<p>If all I want is the distance between two points, I can often save myself the trouble. If I want the time it takes to get from one to the other, the return trip may well be different. Of course I knew that. What I hadn’t noticed until I started writing was that I’d quietly made a choice while reading those six words.</p>
+<p>I think that’s one reason I like programming. Halfway to understanding something, I can quite naturally turn the page. The computer is still there, waiting for me to write the next line.</p>
+<p>So when my program finally came up with the same answer as the book, I was delighted.</p>
+<p>The world had gained no new answer. That number was on the page before I ever opened the book.</p>
+<p><strong>Only now I knew how to get there, too.</strong></p>
+<p>Later I saw the gap close to zero on a large instance with my own exact algorithm. On a few instances it even ran faster than calling the solver directly. Then I finished writing my first paper. I was happy each time. All those things were much harder than setting up a virtual environment. How many times happier did they make me? I honestly couldn’t say.</p>
+<p>In the past few months, with the help of language models, I’ve finished work considerably more complicated than any of that. Sometimes the results are very good. Sometimes they’re terrible. Oddly enough, the two feel much the same to me these days.</p>
+<p>It’s been a long time since I felt that particular kind of delight.</p>
+</section>
+<section id="benders">
+<h2><span>I</span>So you can do that now</h2>
+<p>In 2026, some students a few years behind me told me about doing research with AI. They were using Auto Research. One of the things they’d used it for was Benders decomposition.</p>
+<p>At first I could hardly believe it. What I found even harder to take was how casually they spoke of it. To my ears there was something almost dismissive in the way they talked, both about the algorithm and about the work it had taken me to do something like that on my own.</p>
+<p>There’s a drawback to hearing the name of an algorithm you’ve studied. All the bits you had trouble with come back to you at once.</p>
+<p>Suppose we split the work in two. A master problem proposes an outline of a plan. A subproblem checks whether the rest can be done and, if so, at what cost. If it can’t, the subproblem needs to take some useful news back to the master.</p>
+<p>“This particular plan won’t work” will get you somewhere. But at one plan per round, how many years have you got? What you’d like to extract from this failure is a reason general enough to rule out a whole family of plans. Go just a little too far and you might throw out the best one along with them.</p>
+<p>In this kind of decomposition the constraint you send back is called a cut. I loved the question of how much you could say. Enough for the first program to learn something useful, yet fair to every plan that might actually work.</p>
+<p>I had plenty of follow-up questions. Where did the cut come from? Would it hold on another set of data? The program says it’s found the optimum. What about all those plans it ruled out before they ever got a hearing? How do we know none could have done better?</p>
+<p>I still think those questions are worth asking. Back then I was also fairly certain this was where the AI would get stuck.</p>
+<p>Then I started working with stronger foundation models, both during my internships and in my own research. At first I had to break an algorithm down and explain each step. After a while, the models were suggesting ways of dividing up the work and things to try first that hadn’t occurred to me.</p>
+<p>I never took those students’ code home to read it line by line. I still don’t know how far they got on that occasion. I’ve come to believe that it really is possible to do the kind of work I once did by hand in the way they described.</p>
+<p>Which leaves me in a slightly awkward position.</p>
+<p>Ask me to explain Benders decomposition and I’d be delighted. I could go on for quite a while. Ask me why, with the tools available today, you should spend months learning it the way I did and I’d want a little time to think.</p>
+<p>I’ve had a slightly embarrassing thought since then. Suppose they’d used the same tool, done the same work and added, “It’s pretty impressive that you used to write all that yourself.” <strong>Would I have felt considerably better?</strong></p>
+</section>
+<section id="wishes">
+<h2><span>II</span>Programming by wishing</h2>
+<p>I first heard the expression “许愿式编程” online. Programming by wishing.</p>
+<p>It made me laugh. I was already making plenty of wishes in a chat window. The grander the wish, the more work I usually had to do afterwards.</p>
+<p>Say I wanted an exact algorithm. I’d have to supply the mathematical formulation, explain how to decompose it and specify which quantities to pass from the master problem to the subproblem. Then I’d run the program and paste the errors back into the chat. Sometimes we’d been talking so long that the model had forgotten why we were doing it this way and I’d have to tell the story all over again.</p>
+<p>By the time the program ran, I’d done most of the hard thinking myself in the course of working out how to word the wish.</p>
+<p>Ask me back then how to explain a problem to a language model and I could talk for hours. Some of that advice didn’t even last until the next release.</p>
+<p>With each new generation of foundation models I could send the same sentence and <strong>wait a little longer before it was my turn to speak.</strong></p>
+<p>At first it would get as far as the decomposition and wait for me. Later it could propose several alternatives and ask which I wanted to try. Then I realized I could simply say, “Try them all.” Let it pick a few small instances, compare its answers with a direct solve, work out why one approach was slow and another had been wrong from the start, and come back when it had something to tell me.</p>
+<p>“Try them all.” It rolls off the tongue. I used to spend days reading papers just to decide which idea to try first. Choose badly and there went the next few weeks.</p>
+<p>The extravagant expression I’d picked up online was beginning to sound like a fairly literal description.</p>
+<p>I used to have ideas too speculative to spend much time on. Now I can try them all. A good result goes in my notes. A bad one sends me back to make changes. As soon as I finish one thing I’m thinking about the next. I can’t quite say when I started feeling so little at the end of a piece of work.</p>
+<p>Sometimes I imagine someone saying to me in my third year, “Can’t decide which algorithm in the purple book to learn first? I’ll write them all for you tonight. You can look at the results in the morning.”</p>
+<p>I’d probably have said yes.</p>
+<blockquote class="pull"><p>Would I ever have finished the book?</p></blockquote>
+</section>
+<section id="variables">
+<h2><span>III</span>Had I started university a little later</h2>
+<p>Lately I’ve been thinking how lucky I was in the timing of my undergraduate years.</p>
+<p>I earned two undergraduate degrees, took a lot of classes and got an early start in research with my supervisor. Transport and logistics led me to operations research, algorithms and programming. Eventually I worked through a problem on my own and wrote my first paper. I’ve always felt I got a solid grounding in those years. I still do.</p>
+<p>I’d have trouble telling you exactly what I learned in each course. What stayed with me was a sense of where to begin when I knew absolutely nothing about a problem, and the patience to keep at it until I understood.</p>
+<p><strong>I’m still drawing on those years.</strong></p>
+<p>A model gives me three ways to tackle a problem. I read them and think the second can wait, but the third deserves a closer look. I can say why. Sometimes I can even guess where the model will run into trouble before it gets there. At moments like these I’m glad I worked through all those problems as an undergraduate.</p>
+<p>Something I rarely used to wonder about, though, is how much of my ease with AI today I owe to the fact that I didn’t have it beside me when I was learning.</p>
+<p>Last year I used Gemini to study for exams. When I couldn’t follow a page of mathematics I could ask it to fill in the missing steps. Still stuck? Try a different example and go over it again. I used to leaf through several textbooks to find one that bothered to write out those steps.</p>
+<p>In the past few months, at work and in my research, I’ve had access to considerably stronger foundation models. Now I take a proof I can’t follow to a model and it may notice a flaw, try to supply a missing assumption, then check whether the results that follow still hold. I came with one question. By the time I have an answer, there’s already a start on the work I’d set aside the next few days for.</p>
+<p>I can certainly get more and more done. But ask how much better I’ve got at research this year and my first instinct, to my surprise, is to say hardly at all.</p>
+<p>I read a paper about high school students learning mathematics. Bastani and colleagues worked with nearly a thousand students. One group practiced as usual. A second had a tool much like the ordinary ChatGPT interface. The third also had GPT-4, but teachers had supplied it with solutions, common mistakes and hints. It was asked to offer clues and leave the next step to the students.<sup><a id="ref-2" href="#note-2">[2]</a></sup></p>
+<p>During practice, scores were 48% higher with the ordinary chat interface than without AI. With the specially designed tutor they were 127% higher.</p>
+<p>Then the researchers took the tools away.</p>
+<p>On the exam, the ordinary chat group scored 17% lower on average than the students who’d never had AI. The other group’s enormous advantage had vanished too. Its scores didn’t differ significantly from those of the control group.</p>
+<p>It’s that last group I keep thinking about. Let me look into the classroom just once before the bell rings. I see students following a teacher’s carefully devised hints, step by step, solving problems that used to defeat them. I’d probably come away thinking what a good lesson that was.</p>
+<p>Now I’m less sure when I ought to walk into that classroom.</p>
+<p>Is AI helping us or hurting us?</p>
+<p>Of course I want somebody to explain the step I’ve been stuck on for three weeks. It’s quite possible to spend three weeks thinking alone and come away empty-handed. Besides, the experiment used GPT-4. Today’s models might genuinely be much better teachers.</p>
+<p>But sometimes I ask a question and get a beautiful counterexample involving just three points. I see it immediately. A few days later a similar problem comes up and I still have no idea where to start. I ask again. Again I see it immediately.</p>
+<p>I used to wonder, reading a counterexample like that, how on earth somebody had thought to try just three points. Now I can ask that too. The model will explain how to whittle ten points down to three and which conditions force it to keep the third.</p>
+<p>I even understand how someone might have thought of it.</p>
+<p>What happens next time, when it’s my turn to think of it?</p>
+<p>At least an exam gives me somebody to take the tool away. In research, the next time a problem like this comes up, the model is still there, often cleverer than it was the last time. <strong>I could keep doing better and better without ever learning how.</strong></p>
+<p>Had I started university a few years later, perhaps I’d have got through several more books with its help. Or perhaps I’d have finished the first one, pleased with myself for understanding every page, and gone happily on to the second.</p>
+</section>
+<section id="reviewing">
+<h2><span>IV</span>On the reviewer’s side</h2>
+<p>Over the past few months I’ve served as a reviewer for two leading journals in my field.</p>
+<p>I’ll admit that some manuscripts have made me quite angry. The phrasing of the introduction, the suspiciously neat symmetry of the contributions, the familiar blocks of color, arrows and boxes within boxes in the figures all have a strong whiff of AI about them. Then I get to the choice of question, the method, the experiments and the interpretation of the results, and I start wondering at what point the authors stopped to think the thing through themselves.</p>
+<p>I can’t establish how any particular manuscript was written on that evidence. I use language models daily myself, including for this foreword.</p>
+<p>Looking at three preprint platforms, Kusumegi and colleagues observed higher manuscript output among researchers who adopted language models for writing. The help with language was particularly valuable for people writing in a second language. They also found that linguistic complexity had become a less reliable clue to the quality of the work.<sup><a id="ref-3" href="#note-3">[3]</a></sup></p>
+<p>Elegant English and good research ought never to have been confused. As someone who writes papers in English too, I’m glad to see that barrier come down.</p>
+<p>What I resent is handing the entire paper to Auto Research and showing up just in time to submit it. Give it a general direction. Let it find a problem, piece together a method and run experiments until a few columns in a table look good enough to build a paper around. The authors glance it over, decide it looks the part, put their names on it and send it in.</p>
+<p>I find it absurd sometimes. If you can’t be bothered to read a paper with your own name on it from beginning to end, how can you expect several complete strangers to do it for you?</p>
+<p>Looking back at my first undergraduate paper, a good deal of what I learned came after I sat down to write.</p>
+<p>Suppose the program has finished and on eight out of ten instances it’s faster. I’m delighted. I start to write, “Our method is faster.” What about the other two instances? What if those happened to be the two hardest ones? What if I saved a second on each of the eight and lost an hour apiece on the other two?</p>
+<p>After a few revisions all I dare write is “Our method is faster on these eight instances.” Those extra words give me another job. Why those eight?</p>
+<p>I like this particular inconvenience of writing a paper. It’s easy to feel I’ve thought an idea through as long as it’s in my head. Try explaining it to a stranger who’s under no obligation to go along with me and I find out how much I really understand. Sometimes the only way to finish a sentence is to go back and change the program, or even reconsider the question I started with.</p>
+<p>Give away that part of the job too, and what comes back is a paper you may struggle to explain. I can’t see how much training a young researcher gets out of ten papers like that.</p>
+<p>Of course, how somebody spends their time is generally none of my business. <strong>Once they submit, they start spending other people’s time.</strong></p>
+<p>Much of the fully automated research I see looks to me like what we call 炼丹, a kind of experimental alchemy. Swap modules, tune parameters, try another dataset. Once a combination wins, work backwards to explain why it makes sense. Sometimes even the supposedly long-standing problem in the introduction sounds as though it occurred to the authors only after they’d seen the results. Put a few numbers in bold and announce a new state of the art in the abstract.</p>
+<p>Discovering from where an arrow landed that this might be an interesting place for a target is a perfectly good finding. Now that the target’s up, could I trouble the authors to take another shot?</p>
+<blockquote class="pull"><p>I want to see the first arrow shot after the target went up.</p></blockquote>
+<p>Take some fresh data. Tell me in advance where you expect your method to do well, where it won’t, and why. Even if you’re wrong, a good account of where you went wrong could save the next person months.</p>
+<p>I’ve always thought a paper was written for that next person. I got a little further with a problem. Here’s what I learned along the way. Once you’ve read it, you can pick up where I left off.</p>
+<p>Instead, that person may now have to read fifteen pages, dig out several references and check the experimental setup in detail just to discover there’s nothing in the paper worth taking away.</p>
+<p>I think most of this filler is an outright waste of other people’s time.</p>
+<p>What disheartens me most is that it may already be quicker to produce a convincing paper of this sort than for someone else to work out why it wasn’t worth reading.</p>
+</section>
+<section id="objective">
+<h2><span>V</span>One careful paper or ten tickets?</h2>
+<p>When people used to call submitting to top conferences and journals a lottery, the joke usually came after the paper was written. A year’s work, finally submitted. Now it was down to luck.</p>
+<p>In 2026 I saw people run their submission counts right up to the limits set by conferences. How many would get in? The way it sounded, you might as well consult an oracle. It dawned on me that you could start planning in January how many tickets to buy for the year.</p>
+<p>This year the NeurIPS main track alone received 30,709 valid submissions. The year before it was 21,575.<sup><a id="ref-4" href="#note-4">[4]</a></sup></p>
+<p>I don’t know how many of those extra 9,134 papers owe their existence to AI. I do know that every additional paper sent out for review needs several more people to read it.</p>
+<p>AAAI-26 capped the number of submissions an author could appear on at ten across the tracks covered by its rule.<sup><a id="ref-5" href="#note-5">[5]</a></sup> My first thought was, who has time for ten papers? Then it occurred to me how the same number might read on somebody else’s calendar. Two more to go.</p>
+<p>The papers pile up and the reviewers have deadlines of their own. An author sets Auto Research to work. A reviewer opens another window and asks AI to do the reading, find the faults and even recommend a decision, then copies that decision onto the form. This prospect makes me deeply pessimistic about the climate we’re creating.</p>
+<p>In their <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">retrospective</a>, the ICLR 2026 program chairs devoted a section to suspected cases of entire reviews being generated by language models. They ran two detectors and passed reviews flagged by both to area chairs as one clue in assessing review quality.</p>
+<p>What if my own paper landed on the desk of a reviewer like that?</p>
+<p>Suppose I’ve spent the year on one paper. Months into trying to prove my original claim, I find a counterexample. I narrow the claim and work out the conditions under which it still holds. By the end, the lines of proof that pin down that boundary are the part of the paper I’m proudest of.</p>
+<p>The review comes back. The result holds only under a particular assumption, it says. The authors should consider removing the assumption to make their method more general.</p>
+<p>How do I reply? That’s what I spent those months doing. What happens if you drop the assumption? The counterexample is on the next page.</p>
+<p>If the reviewer read it and found the boundary uninteresting, or pointed out that an earlier paper had settled the matter, fair enough. What would hurt most is to wait a year for a courteous, beautifully structured rejection and reach the end of it still unsure whether anyone had turned the page.</p>
+<p>I used to think a whole year to work quietly on a problem of my choosing was quite a luxury. Some days I feel that finding a reviewer willing to read to the end of a paper is becoming a luxury too.</p>
+<p>People have even run experiments to see what part luck plays in peer review.<sup><a id="ref-6" href="#note-6">[6]</a></sup> I can imagine the advice I might get in January. Why stake a year’s work on a stranger’s willingness to turn the page? Go flat out. Submit ten throwaway papers to ten sets of reviewers. Maybe you’ll get lucky once.</p>
+<p>I hate that advice. I’m dismayed by how hard it is to say with any confidence that the person who follows it will come off worse than I will.</p>
+<p>Someone who spent a year doing careful work and got turned down might think, next year I’ll have to do better. What if they give it a lot of thought and the lesson they take away is that <strong>next year they should submit nine more papers?</strong></p>
+</section>
+<section id="lighthouse">
+<h2><span>VI</span>The pilot and the lighthouse</h2>
+<p>I ought to say a word about my own habits here. I worry about reviewers handing papers over to AI. How much of my own research have I already handed over?</p>
+<p>In the early days I figured I was at least the experienced pilot at the helm of Codex.</p>
+<p>At first the position felt secure. In a long conversation the model would forget what we’d agreed at the start. It cited papers whose authors and journals I knew well. The papers themselves were nowhere to be found. A long derivation needed somebody beside it all the way, ready to call a halt. Let the person who knew the subject step away for a moment and things could go badly astray.</p>
+<p>Later there were days when I felt I’d been granted an hour with a very experienced professor. I’d come in to ask about step three. After a little discussion my professor had reservations about step one and suggested a small experiment before we decided whether to go any further.</p>
+<p>Here’s a scene I can picture more and more clearly.</p>
+<p>A big research effort used to take a big team. Some people read the literature, some devised methods, some wrote code, others hunted for counterexamples. After several days everyone sat down together and discovered two groups had interpreted the same condition differently. Out came the paper and everyone leaned in to see what it actually said.</p>
+<p>Now imagine just one person in that room with dozens or hundreds of agents doing the same work. When two interpretations clash, the agents come to that person. They pull up the paper, think for a moment and tell the agents which reading to go with.</p>
+<p>Whenever I picture that room, I settle into the chair without a second thought. I’ve read a few books and worked through a few problems. If the agents can’t agree, I can still help settle things.</p>
+<p>How very convenient for me that my imagination always stops there.</p>
+<p>Two agents bring me conflicting interpretations. The first thing I do is look up the original. Why couldn’t another agent look it up? If the original is ambiguous too, follow both readings and find an example where they give different answers. Could an agent think of that on its own?</p>
+<p>In the next version, the one assigning work, listening to reports, resolving disagreements and deciding when to abandon an approach may itself be a stronger agent. The research can carry on with that one agent directing hundreds of others.</p>
+<blockquote class="pull"><p>The first time the room emptied, I was the one person left. The next time, I could leave too.</p></blockquote>
+<p>I used to think a thick wall still stood around complex mathematical reasoning and operations research modeling. On some problems I know well I think it’s already fallen. I doubt the rest will last much longer. Now I wonder, once I give up the controls, what reason will there ever be to hand them back?</p>
+<p>In 1983 Lisanne Bainbridge wrote about this in “Ironies of Automation.” Machines handle routine operations and we call on a human to take over in the exceptional cases. Yet routine practice is precisely what keeps the human capable of taking over.<sup><a id="ref-7" href="#note-7">[7]</a></sup></p>
+<p>I thought of myself in my second and third years at university. One reason I can still tell where a derivation goes wrong is that I’ve made mistakes on that very line dozens of times. The first few times a model gets it right, I’m happy to check on paper. After a long run of correct answers, faced with another page of mathematics, I catch myself wondering whether I could open another window and get it checked there.</p>
+<p>It needs me to take over less and less often. I’m less and less inclined to do it. I don’t know which of us is moving faster.</p>
+<p>Sometimes I imagine stepping back a little further. I could give up the helm and stay on shore as a lighthouse. At least I could offer a direction. Tell it, for instance, which questions are worth studying.</p>
+<p>But how do I know when a question is worth studying? It takes a lot of reading and a few attempts of my own to understand what stopped the people who came before me. Only occasionally do I feel confident enough to say, try this way.</p>
+<p>But suppose the agent is out there every day, reading, trying things and running into trouble, and I only drop by now and then. When it loses its bearings, why would it still look back for that light on shore?</p>
+</section>
+<section id="wall">
+<h2><span>Coda</span>The wall is still standing</h2>
+<p>I keep coming back to the purple book.</p>
+<p>If someone who’d just finished a first course in operations research asked me today what to read to get started on a real problem, I’d still recommend Liu Xinglu’s book.</p>
+<p>They might ask whether it’s worth writing the programs all over again when the book has them and a language model can write them too. After all this thinking, the only thing I’d say with confidence is that when I did it, it made me very happy.</p>
+<p>I used to think I was spending months as an undergraduate on problems whose answers I knew so that one day I could tackle a problem nobody had solved yet. The thought of that day made the work worthwhile.</p>
+<p>Now I can ask a language model to try even that unsolved problem.</p>
+<p>I still want the answer. Tomorrow feels too far away. But there was something else I used to look forward to while I waited. By the time I’d worked it out, I’d be a little better at this than I was today.</p>
+<p>I used to look forward to those two things together. Now I have to think about them separately.</p>
+<hr>
+<p>I have a briefing on language models delivered at ten every morning. On days it doesn’t come, I still ask what happened to my report.</p>
+<p>After a few months I can tell you roughly what each generation of models has learned since the last one and how far they get now on problems they used to struggle with.</p>
+<p>Ask me the same two questions about myself and I have to think for quite a while.</p>
+<p>Next time I come across that counterexample with just three points, I’d like to stay on the page a little longer. Take out a piece of paper and see whether two points might do. If I get stuck I can always ask the model. I just want to give myself a little time to find out how far I can get.</p>
+<p>I don’t know how much longer that wall will stand.</p>
+<p>In this age of AI, I hope I’ll learn a little more and think a little more.</p>
+</section>
 </div>
-
-<footer class="note-foot">
-<div class="note-related">
-<h2>Related</h2>
-<ul>
-<li><a href="../writing/why-capacity/index.html">Note No.01 · Why can a schedule fail when total capacity is enough?</a></li>
-<li><a href="../projects/index.html">The four projects</a></li>
-</ul>
-</div>
-</footer>
+<section class="sources" id="notes">
+<h2>Notes and reading</h2>
+<ol><li id="note-1"><a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_09109001.html">刘兴禄等，《运筹优化常用模型、算法及案例实战》，清华大学出版社，2022。</a> <a href="#ref-1" aria-label="Back to text 1">↩</a></li>
+<li id="note-2"><a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al. “Generative AI without guardrails can harm learning: Evidence from high school mathematics.” <i>PNAS</i>, 2025.</a> <a href="#ref-2" aria-label="Back to text 2">↩</a></li>
+<li id="note-3"><a href="https://doi.org/10.1126/science.adw3000">Kusumegi et al. “Scientific production in the era of large language models.” <i>Science</i>, 2025.</a> <a href="#ref-3" aria-label="Back to text 3">↩</a></li>
+<li id="note-4"><a href="https://blog.aaai.org/program-chair-reflections-from-running-a-massive-aaai-26-conference/">AAAI-26 · Program Chair Reflections</a> · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">ICLR 2026 · Review Process</a> · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">NeurIPS 2026 · Main Track</a> AAAI-26 received nearly 26,000 papers. ICLR 2026 received 19,525 valid, format-compliant submissions. <a href="#ref-4" aria-label="Back to text 4">↩</a></li>
+<li id="note-5"><a href="https://aaai.org/conference/aaai/aaai-26/submission-instructions/">AAAI-26 · Submission Instructions.</a> The cap applied across the technical, AI Alignment and AI for Social Impact tracks combined. <a href="#ref-5" aria-label="Back to text 5">↩</a></li>
+<li id="note-6"><a href="https://arxiv.org/abs/2306.03262">Beygelzimer et al. “Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment.” 2023.</a> <a href="https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment/">Program chairs’ account</a> NeurIPS 2021 randomly selected about 10% of submissions for review by two independent committees. They disagreed on acceptance for roughly 23% of those papers. <a href="#ref-6" aria-label="Back to text 6">↩</a></li>
+<li id="note-7"><a href="https://doi.org/10.1016/0005-1098(83)90046-8">Lisanne Bainbridge. “Ironies of Automation.” <i>Automatica</i>, 1983.</a> <a href="#ref-7" aria-label="Back to text 7">↩</a></li>
+</ol>
+<p>The form of this essay and its reading guide owe a debt to <a href="https://tzujan.me/posts/dissolving-the-intelligence-filter/">《走出稀缺纪元》</a>.</p>
+</section>
 </article>
+<aside class="guide">
+<div class="meter"><b>Contents</b><span class="percent">0%</span></div>
+<nav aria-label="Chapters">
+<div class="progress" aria-hidden="true"></div>
+<a href="#purple-book"><span>00</span>A book with a purple cover</a>
+<a href="#benders"><span>01</span>So you can do that now</a>
+<a href="#wishes"><span>02</span>Programming by wishing</a>
+<a href="#variables"><span>03</span>Had I started university a little later</a>
+<a href="#reviewing"><span>04</span>On the reviewer’s side</a>
+<a href="#objective"><span>05</span>One careful paper or ten tickets?</a>
+<a href="#lighthouse"><span>06</span>The pilot and the lighthouse</a>
+<a href="#wall"><span>07</span>The wall is still standing</a>
+</nav>
+<div class="guide-end"><a href="#notes">Notes</a><a href="#top">Back to top ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>Further reading</h2>
+<ul>
+<li><a href="../writing/written-vs-right/index.html"><small>Models and judgement</small><b>Written out, and written right</b><span>7 min read　↗</span></a></li>
+<li><a href="../writing/before-i-could-guess/index.html"><small>Learning and intuition</small><b>Before I could guess</b><span>4 min read　↗</span></a></li>
+<li><a href="../writing/ninety-nine-trials/index.html"><small>Research and change</small><b>The other ninety-nine trials</b><span>4 min read　↗</span></a></li>
+</ul><a class="back-writing" href="../writing/index.html#essays">All essays →</a></div></footer>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
-<span><a href="../cv/index.html">Résumé</a> · <a href="../off-duty/index.html">Off duty</a> · <a href="../archive/index.html">Chronicle</a> · <a href="../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+<div class="colophon">
+<p><b>Research Notes</b> No.01 · 2026.12</p>
+<p><a href="../about/index.html">About</a>　<a href="../archive/index.html">Archive</a>　<a href="../../rss.xml">RSS</a></p>
+</div>
 </footer>
 </body>
 </html>

@@ -5,40 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why can a schedule fail when total capacity is enough? · Research Notes</title>
 <meta name="description" content="Having enough in total and fitting into a schedule are different things: two machines and one empty barge, with two proposed comparisons.">
-<link rel="stylesheet" href="../../../css/site.css">
-<link rel="alternate" hreflang="zh-CN" href="../../../writing/why-capacity/index.html">
-<link rel="alternate" hreflang="en" href="index.html">
+<link rel="stylesheet" href="../../../css/site.css?v=20261226-1">
 <link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../../rss.xml">
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/why-capacity/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/why-capacity/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/why-capacity/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/writing/why-capacity/">
+<link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why can a schedule fail when total capacity is enough?">
+<meta property="og:description" content="Having enough in total and fitting into a schedule are different things: two machines and one empty barge, with two proposed comparisons.">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/writing/why-capacity/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://dalianmaritime.github.io/en/writing/why-capacity/","@type":"BlogPosting","headline":"Why can a schedule fail when total capacity is enough?","description":"Having enough in total and fitting into a schedule are different things: two machines and one empty barge, with two proposed comparisons.","datePublished":"2026-12","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/en/writing/why-capacity/","isPartOf":{"@type":"WebSite","name":"Research Notes","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell">
 <div class="topline">
-<span class="eyebrow">Chenhao Zhi · Operations Research &amp; Scheduling / Tsinghua SIGS</span>
+<a class="masthead" href="../../index.html" title="Back to the home page"><span class="journal">Research Notes</span><span class="latin">研究手记</span></a>
 <nav class="site-nav" aria-label="Site navigation">
 <a href="../../foreword/index.html">Foreword</a>
 <a href="../../projects/index.html">Projects</a>
-<a href="../index.html">Notes</a>
-<a href="../../papers/index.html">Papers</a>
+<a href="../index.html" aria-current="page">Writing</a>
+<a href="../../about/index.html">About</a>
 <a class="lang" href="../../../writing/why-capacity/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
 </nav>
 </div>
-<a class="masthead" href="../../index.html" title="Back to the home page">CHENHAO ZHI</a>
 </header>
 <main id="main" class="wrap">
-<nav class="crumb"><a href="../index.html">← Notes</a></nav>
+<nav class="crumb"><a href="../index.html#notes">← Field notes</a></nav>
 
 <article>
 <p class="meta-line"><span class="seal">This issue</span>Note No.01 · 2026.12</p>
 <h1 class="title">Why can a schedule fail when total capacity is enough?</h1>
 <p class="standfirst">Having enough in total and fitting into a schedule are different things: two machines, one empty barge, and a controlled experiment at the end.</p>
-<p class="note-byline">Project: <a href="../../projects/tug-barge/index.html">02 Tugs and barges</a> · about 3 min</p>
+<p class="note-byline">Project: <a href="../../projects/index.html#item-06">06 Tug and barge scheduling</a> · about 3 min</p>
 
 <div class="article">
 <p>Two machines have four and two idle GPUs, respectively. A job that needs two GPUs on a single machine arrives first. A second job arrives while the first is still running and needs four GPUs on one machine.</p>
-<p>Put the first job on the four-GPU machine and both machines have two GPUs left. The second job waits. Put it on the two-GPU machine and the first machine still has four free GPUs; the second job can start. The total idle capacity after the first placement is four GPUs in both cases.</p>
-<p>A tug departure exposes a different constraint. An empty barge released at 11:00 cannot help a tug leaving at 10:00, even if the day’s total supply is sufficient. The GPU example is about which machine has room; the barge example is about when the resource becomes usable.</p>
-<p>To test the effect, replay the same chronological arrivals under two placement policies, with identical machine capacities and job durations and no access to future arrivals. Compare queueing delays for jobs that request four GPUs on one machine. For barges, hold the departure plan fixed and check which withdrawals become feasible as the release time changes. The two tests answer different questions.</p>
+<table>
+<caption>Two placements, four idle GPUs either way</caption>
+<thead><tr><th scope="col">Placement</th><th scope="col">Idle GPUs left</th><th scope="col">The four-GPU job</th></tr></thead>
+<tbody>
+<tr><td>First job on the four-GPU machine</td><td>2 + 2</td><td>waits</td></tr>
+<tr><td>First job on the two-GPU machine</td><td>4 + 0</td><td>can start</td></tr>
+</tbody>
+</table>
+<p>The total idle capacity after the first placement is four GPUs in both cases.</p>
+<p>A tug departure exposes a different constraint. An empty barge released at 11:00 cannot help a tug leaving at 10:00, even if the day’s total supply is sufficient. <strong>The GPU example is about which machine has room; the barge example is about when the resource becomes usable.</strong></p>
+<table>
+<caption>Two controlled tests, answering different questions</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Held fixed</th><th scope="col">Changed</th><th scope="col">Measured</th></tr></thead>
+<tbody>
+<tr><td>GPU placement</td><td>machine capacities, job durations, the same chronological arrivals (no access to the future)</td><td>the placement policy</td><td>queueing delays for jobs that request four GPUs on one machine</td></tr>
+<tr><td>Barge release</td><td>the departure plan</td><td>the release time of the empty barge</td><td>which withdrawals become feasible</td></tr>
+</tbody>
+</table>
 <blockquote class="pull">
 <p>A useful habit when reading a capacity table: ask what was added together. Sometimes the answer is precisely what the schedule does not let you combine.</p>
 </blockquote>
@@ -48,8 +86,8 @@
 <div class="note-related">
 <h2>Related projects</h2>
 <ul>
-<li><a href="../../projects/tug-barge/index.html">02 Tugs and barges</a></li>
-<li><a href="../../projects/h4/index.html">01 H4 Trucks and drones</a></li>
+<li><a href="../../projects/index.html#item-06">06 Tug and barge scheduling</a></li>
+<li><a href="../../projects/index.html#item-03">03 Truck–drone scheduling · Exact methods</a></li>
 </ul>
 <p>Further reading: <span class="todo">to be added</span></p>
 </div>
@@ -61,10 +99,11 @@
 </article>
 </main>
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
-<span><a href="../../cv/index.html">Résumé</a> · <a href="../../off-duty/index.html">Off duty</a> · <a href="../../archive/index.html">Chronicle</a> · <a href="../../../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+<div class="colophon">
+<p><b>Research Notes</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">About</a>　<a href="../../archive/index.html">Archive</a>　<a href="../../../rss.xml">RSS</a></p>
+</div>
 </footer>
+<script src="../../../assets/js/tables.js" defer></script>
 </body>
 </html>

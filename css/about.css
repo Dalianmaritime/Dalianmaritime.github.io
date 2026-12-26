@@ -1,0 +1,93 @@
+/* 自述与站主名片 */
+.portrait{position:relative;isolation:isolate}
+.portrait .topline{border-color:var(--hair)}
+.letter{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(21rem,1fr);
+  column-gap:clamp(3rem,6.3vw,6.4rem);align-items:start;
+  padding-top:clamp(3rem,5.4vw,5.2rem);font-size:1.17rem;line-height:1.92;color:var(--ink-soft)}
+.salutation{padding-bottom:1.8rem;border-bottom:1px solid var(--hair);margin-bottom:2.1rem}
+.rubric,.card-label,.calling-card h3{font:600 .85rem/1.6 var(--sans);color:var(--purple);letter-spacing:.09em}
+.salutation h1{font-size:clamp(2.8rem,4.7vw,4.4rem);font-weight:500;line-height:1.25;
+  letter-spacing:.05em;margin:.24em 0 .38em;color:var(--ink)}
+.salutation p:last-of-type{font-size:1.1em;color:var(--ink);line-height:1.85}
+.letter article{grid-column:1}
+.salutation cite{display:block;margin-top:.55rem;font:400 .86rem/1.75 var(--prose);color:var(--ink-faint)}
+.letter article strong{color:var(--ink);font-weight:700}
+#outside{margin-top:2.25em}
+.letter article :lang(en) span:lang(zh){font-family:var(--kai)}
+.signed small{font:.82rem/1.55 var(--sans);letter-spacing:.06em}
+.letter article p+p{margin-top:1em}
+.letter article p.turn{margin-top:2.25em}
+.letter a{text-decoration-color:#ae9dc5}
+.letter a:hover{text-decoration-color:currentColor}
+.signed{margin:2rem 0 3.4rem;text-align:right;color:var(--ink-faint);font-size:.95em}
+.portrait :target{scroll-margin-top:3em}
+.letter:lang(en){font:1.17rem/1.8 Georgia,serif}
+.salutation:lang(en) h1{line-height:1.55;margin-block:.09em .23em;font-family:var(--display);letter-spacing:-.04em}
+.salutation:lang(en) p:last-of-type{font-size:1.04em}
+.rubric:lang(en),.card-label:lang(en),.calling-card:lang(en) h3{font-size:.73rem;text-transform:uppercase}
+.signed:lang(en){font-style:italic}
+
+/* 从原版画中取船头作为头像，河道留在纸页下方。 */
+.calling-card{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;
+  border-top:3px solid var(--purple);padding:clamp(1.6rem,2.5vw,2.25rem);
+  background:#fffdf7;box-shadow:0 6px 22px #4029040e,0 1px 4px #4029040c}
+.identity{display:flex;align-items:center;gap:1rem}
+.identity img{width:4.25rem;height:4.25rem;object-fit:cover;object-position:40% 50%;
+  border-radius:50%;border:1px solid #bfb69d}
+.card-label{color:var(--ink-faint);font-size:.79rem;letter-spacing:.09em}
+.identity #signature{font:italic 600 clamp(2rem,2.9vw,2.7rem)/1.5 var(--display);
+  letter-spacing:-.045em;color:var(--ink);margin:-.12em 0 -.15em}
+.stamp{flex:none;margin-left:auto;transform:rotate(5deg);border:1.6px solid;border-radius:4px;
+  padding:.15em .46em;color:#923d2b;font:600 1rem/1.45 var(--kai);letter-spacing:.08em}
+.card-note{font-size:1.12rem;margin:1.85rem 0 1.55rem;line-height:1.8;color:var(--ink)}
+.card-note:lang(en){font-size:1.05rem;line-height:1.68}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px dashed var(--hair);
+  padding:1.25rem 0;text-align:center;font:500 .88rem/1.7 var(--sans)}
+.counts>*{color:var(--ink-soft);text-decoration:none}
+.counts>*+*{border-left:1px solid #d8d0bf}
+.counts b{display:block;font:650 2.05rem/1.55 var(--display);color:var(--ink);margin-top:-.18em}
+.counts a:is(:hover,:focus-visible),.counts a:is(:hover,:focus-visible) b{color:var(--purple)}
+.counts a:is(:hover,:focus-visible){text-decoration:underline}
+#papers{margin-top:1.5rem}
+#papers p{font-size:1.02rem;line-height:1.8;margin-top:.55rem}
+#papers:lang(en) p{font-size:1rem;line-height:1.64}
+@media(min-width:961px){
+  .portrait::before{content:"";position:absolute;z-index:-1;right:0;
+    top:clamp(35rem,45vw,41rem);width:min(46vw,calc(50vw - 7rem));height:clamp(15rem,22vw,24rem);
+    background:url(../assets/barge.webp) 65% center/cover;opacity:.72;mix-blend-mode:multiply;
+    mask-image:linear-gradient(to right,transparent,#000 30%),linear-gradient(transparent,#000 29%,#000 70%,transparent);
+    mask-composite:intersect}
+}
+@media(min-width:961px) and (max-width:1120px){
+  .identity{gap:.7rem}
+  .identity img{width:3.5rem;height:3.5rem}
+  .stamp{font-size:.9rem}
+}
+@media(max-width:960px){
+  .letter{max-width:46rem;grid-template-columns:100%;padding-top:2.6rem}
+  .salutation{padding:0;border:0;margin-bottom:1.8rem}
+  .calling-card{grid-column:1;grid-row:auto;margin-bottom:2.5rem}
+  .card-note{margin:1.25rem 0}
+  .card-note br,#papers br{display:none}
+}
+@media(max-width:540px){
+  .portrait .topline{display:block;padding-top:1rem;padding-bottom:.12rem}
+  .portrait .site-nav{justify-content:space-between;font-size:.84rem}
+  .letter,.letter:lang(en){font-size:1.06rem;padding-top:2rem}
+  .salutation p:last-of-type{font-size:1em}
+  .salutation br{display:none}
+  .salutation:lang(en) h1{font-size:clamp(2.05rem,9vw,2.8rem)}
+  .calling-card{padding:1.25rem;margin-bottom:2rem}
+  .identity{gap:.72rem}
+  .identity img{width:3.5rem;height:3.5rem}
+  .identity #signature{font-size:1.95rem}
+  .stamp{font-size:.86rem}
+  .counts{font-size:.8rem;padding:.95rem 0}
+  .counts b{font-size:1.85rem}
+  #papers{margin-top:1rem}
+  .card-note{font-size:1.04rem}
+}
+@media(max-width:360px){
+  .identity img{width:2.8rem;height:2.8rem}
+  .identity #signature{font-size:1.65rem}
+}

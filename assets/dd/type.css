@@ -1,0 +1,68 @@
+/* Dashboard Design V1.2 · Pure Typography & Micro-Motion Foundation (Zero Color/Theme Presets) */
+@font-face {
+  font-family: "DDNews";
+  src: url("./newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DDMono";
+  src: url("./plexmono.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --dd-sans: "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --dd-serif: "DDNews", "Songti SC", "Noto Serif CJK SC", "STSong", Georgia, serif;
+  --dd-mono: "DDMono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --dd-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html, body {
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[data-display] {
+  font-family: var(--dd-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+
+[data-numeric] {
+  font-family: var(--dd-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+[data-unit] {
+  white-space: nowrap;
+}
+
+[data-id] {
+  font-family: var(--dd-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Neutral Focus & Dim Micro-Motion */
+.dd-mark {
+  transition: opacity 180ms var(--dd-ease), transform 220ms var(--dd-ease), fill 180ms var(--dd-ease), stroke 180ms var(--dd-ease), stroke-opacity 180ms var(--dd-ease);
+}
+
+.dd-dim {
+  opacity: 0.14 !important;
+}
+
+.dd-focus {
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dd-mark {
+    transition: none !important;
+  }
+}

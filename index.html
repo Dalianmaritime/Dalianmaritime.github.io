@@ -3,151 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>支晨浩 · 研究手记</title>
-<meta name="description" content="支晨浩的运筹与调度研究手记：卷首语、农田卡车与无人机、拖轮与驳船、AIS 船位预测，以及溆浦路线规划应用原型。">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/cover.css">
-<link rel="alternate" hreflang="zh-CN" href="index.html">
-<link rel="alternate" hreflang="en" href="en/index.html">
+<title>研究手记</title>
+<meta name="description" content="从交通物流出发，写运筹、算法与大模型，也写做研究时的困惑。">
+<link rel="stylesheet" href="css/site.css?v=20261226-1">
+<link rel="stylesheet" href="css/about.css?v=20261226-xiaobo">
+<link rel="stylesheet" href="css/cover.css?v=26-scroll1">
 <link rel="alternate" type="application/rss+xml" title="研究手记" href="rss.xml">
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/">
+<link rel="canonical" href="https://dalianmaritime.github.io/">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/LXGWWenKai-Medium-subset.woff2" crossorigin>
+<meta name="author" content="研究手记">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="研究手记">
+<meta property="og:description" content="从交通物流出发，写运筹、算法与大模型，也写做研究时的困惑。">
+<meta property="og:url" content="https://dalianmaritime.github.io/">
+<meta property="og:site_name" content="研究手记">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="研究手记">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/","@type":"WebSite","name":"研究手记"}</script>
+<!-- site-meta:end -->
 </head>
 <body class="home">
 <a class="skip" href="#main">跳到正文</a>
 
-<div class="cover-band">
-<header class="shell">
-<div class="topline">
-<span class="eyebrow">关于调度的研究手记</span>
-<nav class="site-nav" aria-label="主导航">
-<a href="foreword/index.html">卷首</a>
-<a href="projects/index.html">项目</a>
-<a href="writing/index.html">手记</a>
-<a href="papers/index.html">论文</a>
-<a class="lang" href="en/index.html" lang="en" hreflang="en">EN</a>
-</nav>
+<div class="issue-pages">
+  <div id="cover">
+    <header class="journal-head">
+      <span class="season"><i>No.01</i> 二〇二六年冬</span>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="foreword/index.html">卷首</a>
+        <a href="projects/index.html">项目</a>
+        <a href="writing/index.html">文章</a>
+        <a href="about/index.html">关于</a>
+        <a class="lang" href="en/index.html" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <div class="welcome" id="foreword">
+      <div class="cover-type">
+        <h1><img src="assets/mooring.png" alt="研究手记 · 泊舟" fetchpriority="high"></h1>
+        <span class="english-mark" lang="en">Research Notes</span>
+        <p>写算法，做研究，偶尔停下来想一想，<wbr>自己究竟在忙些什么。</p>
+      </div>
+      <img class="scenery" src="assets/winter-route.png" alt="一条路线从校门穿过田野，沿江走到港口。" width="2172" height="724" fetchpriority="high">
+      <a class="enter" href="#desk"><span>本期目录 <b aria-hidden="true">↓</b></span></a>
+    </div>
+  </div>
+  <div class="open-book" id="desk" tabindex="-1">
+    <div class="spread">
+      <div class="display-case">
+        <a class="specimen" href="foreword/index.html">
+          <div class="print"><img src="assets/winter-route.png" alt=""></div>
+          <div class="copy">
+            <span class="item-kind">卷首长文　·　约 23 分钟</span>
+            <h2>许愿的模型，和还没塌的墙</h2>
+            <p>大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。<br>如今，连那些还没有答案的题，也可以交给大模型去试了。</p>
+            <span class="turn"><span>读卷首</span>　→</span>
+          </div>
+        </a>
+      </div>
+      <nav class="drawers" aria-label="手记目录">
+        <details class="drawer" name="contents" open>
+   <summary><i>01</i><b>落笔</b><small>卷首与随笔</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="foreword/index.html" data-kind="卷首长文　·　约 23 分钟" data-art="winter-route.png" data-description="大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。&lt;br&gt;如今，连那些还没有答案的题，也可以交给大模型去试了。" data-action="读卷首"><span>许愿的模型，和还没塌的墙</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/written-vs-right/index.html" data-kind="建模与判断　·　约 7 分钟" data-art="field.webp" data-description="最早我把式子写好，让 AI 写代码。后来有几次，改的是我那份模型。" data-action="读随笔"><span>写出来，和写对</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/reading-and-thinking/index.html" data-kind="学习与直觉　·　约 4 分钟" data-art="river-plates.png" data-description="证明一开始就送了我一样最贵的东西。它替我把那几个点圈好了。" data-action="读随笔"><span>我读懂了，但我想不出来</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/when-the-wall-falls/index.html" data-kind="科研与时代　·　约 7 分钟" data-art="barge.webp" data-description="我原来以为，墙塌的时候，自己总会听见一点动静。也许那天我只是少回了一条消息。" data-action="读随笔"><span>这堵墙可能怎么塌</span><span aria-hidden="true">↗</span></a><a class="shelf-link" href="writing/index.html">全部文章　→</a></div>
+  </details>
+<details class="drawer" name="contents">
+   <summary><i>02</i><b>造物</b><small>项目与实践</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="#system-01" data-kind="01　·　书桌前" data-art="workbench.png" data-description="周五关电脑前，我给周一的自己留张字条。实验跑到了哪儿，卡在了哪儿，下次先看哪一行。" data-action="看实践选页"><span>研究生自我管理系统</span><span aria-hidden="true">↓</span></a><a class="sample" href="#system-09" data-kind="09　·　在路上" data-art="workbench.png" data-description="隔着一座桥，走过去只消十分钟。可这边下午才开门，那边的末班车又走得早。要不要在镇上多住一晚？" data-action="看实践选页"><span>Smart Trip 智慧旅游系统</span><span aria-hidden="true">↓</span></a><a class="sample" href="#system-05" data-kind="05　·　码头边" data-art="workbench.png" data-description="屏幕上写着「已到港」。船还在等泊位，还是已经卸了一半的货？我把到港、靠泊和作业的时间排在了一起。" data-action="看实践选页"><span>港口监管系统</span><span aria-hidden="true">↓</span></a><a class="shelf-link" href="projects/index.html">项目一览　→</a></div>
+  </details>
+<details class="drawer" name="contents">
+   <summary><i>03</i><b>泊舟</b><small>关于我</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="about/index.html" data-kind="自述" data-art="river-plates.png" data-description="还在读研。平时写算法，做些小工具，偶尔也给自己揽点设计的活儿。家里有两只猫。" data-action="读我的自述"><span>你好，我是泊舟</span><span aria-hidden="true">↗</span></a><a class="sample" href="about/index.html#outside" data-kind="自述 · 闲暇" data-art="winter-route.png" data-description="把十个人的活排给九个人，论文可以写完了。我却想知道，第十个人后来去了哪儿？" data-action="接着读"><span>第十个人后来去了哪儿？</span><span aria-hidden="true">↗</span></a><a class="sample" href="about/index.html#papers" data-kind="科研" data-art="barge.webp" data-description="国际期刊 3 篇，国际学术会议 2 篇。另有 3 篇在审。" data-action="查看概况"><span>论文概况</span><span aria-hidden="true">↗</span></a><a class="shelf-link" href="about/index.html">完整自述　→</a></div>
+  </details>
+      </nav>
+    </div>
+    <div class="spread-end"><a class="close-book" href="#cover"><span aria-hidden="true">↑</span> 回到封面</a><a href="#articles">接着浏览本期选读　↓</a></div>
+  </div>
 </div>
-
-<div class="masthead-row">
-<h1 class="masthead">CHENHAO ZHI</h1>
-<p class="issue"><b>No.01</b>2026.12<br>深圳 · 清华 SIGS</p>
-</div>
-
-<div class="byline">
-<p>支晨浩 · 运筹与调度</p>
-<p>清华大学深圳国际研究生院</p>
-</div>
-<p class="intro">我研究资源有限时，如何让车辆、设备和任务在对的时间与地点配合。</p>
-
-<div class="cover-spread">
-<section class="cover-story">
-<a class="story-art" href="projects/h4/index.html" aria-label="卡车和无人机在哪里会合？"><img src="assets/field.webp" alt="" fetchpriority="high"></a>
-<p class="story-meta"><span class="seal">封面故事</span>H4 / 农田协同作业</p>
-<h2 class="story-title"><a href="projects/h4/index.html">卡车和无人机在哪里会合？</a></h2>
-<p class="cover-note">封面插图为示意，非实景照片或实验图。</p>
+<script defer src="assets/js/desk.js?v=4"></script>
+<main id="main" class="edition">
+<section id="articles" class="reading-room" aria-labelledby="reading-title">
+  <div class="backdrop">
+  <div class="wrap">
+    <header class="section-title">
+      <h2 id="reading-title">未解</h2>
+      <p>有些问题，求解器也没有答案。</p>
+      <a href="writing/index.html">全部 9 篇文章 <span>→</span></a>
+    </header>
+    <a class="leaf opener" href="foreword/index.html" aria-labelledby="long-title">
+      <div class="leaf-heading">
+        <div class="imprint"><span>卷首长文</span><time datetime="2026-12-22">2026.12.22</time> · 约 23 分钟</div>
+        <h3 id="long-title">许愿的模型，和还没塌的墙</h3>
+        <div class="go-read">展开全文 <span>→</span></div>
+      </div>
+      <div class="leaf-copy">
+        <strong>这半年，大模型长了不少本事。我呢？</strong>
+        <p>大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。<br>如今，连那些还没有答案的题，也可以交给大模型去试了。</p>
+        <p>以前等一个答案的时候，我还顺带着盼望，等我终于把它做出来，我就比今天又厉害了一点。这两件原来可以一同盼望的事，如今得分开想了。</p>
+      </div>
+    </a>
+    <a class="leaf choice" href="writing/written-vs-right/index.html" aria-labelledby="choice-title">
+      <div class="leaf-heading">
+        <div class="imprint"><span>特别选文</span><time datetime="2026-12-22">2026.12.22</time> · 约 7 分钟</div>
+        <h3 id="choice-title">写出来，和写对</h3>
+        <div class="go-read">读这篇随笔 <span>→</span></div>
+      </div>
+      <div class="leaf-copy">
+        <strong>我一直以为，AI 迈不过运筹这道门槛。</strong>
+        <p>最早，我把式子写在纸上，让它帮我写代码。后来有几次，改的是我那张纸。</p>
+        <p>一条生产线，二十种产品。我仔仔细细列出 380 种换法，正想问它怎么把式子里的乘积线性化。再读一遍题，才发现有四个字，我白读了。</p>
+      </div>
+    </a>
+  </div>
+  </div>
+  <div class="wrap">
+    <div class="columns" id="essays">
+      <a class="column solve" href="writing/self-review/index.html" aria-labelledby="solve-title">
+        <div class="column-mark"><b>求解</b>建模与判断</div>
+        <h3 id="solve-title">我凭什么说它错了</h3>
+        <p>三份程序都说，十二分钟已经是最优解。可我手里偏偏有一张五分钟就能做完的排程。它们是怎么商量好，一起读错了题的？</p>
+        <div class="go-read">约 6 分钟 <span>→</span></div>
+      </a>
+      <a class="column learn" href="writing/reading-and-thinking/index.html" aria-labelledby="learn-title">
+        <div class="column-mark"><b>习得</b>学习与直觉</div>
+        <h3 id="learn-title">我读懂了，但我想不出来</h3>
+        <p>读论文的时候，恨不得把作者拽来坐在旁边。别再往下证了，先告诉我，你为什么会想到这个？</p>
+        <div class="go-read">约 4 分钟 <span>→</span></div>
+      </a>
+      <a class="column watch" href="writing/when-the-wall-falls/index.html" aria-labelledby="watch-title">
+        <div class="column-mark"><b>远望</b>科研与时代</div>
+        <h3 id="watch-title">这堵墙可能怎么塌</h3>
+        <p>我原以为，哪怕船都交给 AI 去开，岸上总还得留一座灯塔。可出海的是它，触礁的是它，回来以后，连海图也是它重新画的。</p>
+        <div class="go-read">约 7 分钟 <span>→</span></div>
+      </a>
+    </div>
+  </div>
 </section>
-
-<div class="cover-side">
-<ol class="cover-lines">
-<li><a href="#foreword"><span class="seal">卷首</span><b>许愿的模型，和还没塌的墙</b><span class="cl-d">运筹与 AI 的两点想法</span></a></li>
-<li><a href="#projects"><span class="seal">项目</span><b>四个调度问题</b><span class="cl-d">农田协同 · 拖轮驳船 · 船位预测 · 路线规划</span></a></li>
-<li><a href="#papers"><span class="seal">论文</span><b>1 篇 · Scientific Reports (2026)</b><span class="cl-d">电动公交动态碳排放核算</span></a></li>
-</ol>
-<div class="cover-foot">
-<a class="enter" href="#main">进入 ↓</a>
-</div>
-</div>
-</div>
-</header>
-</div>
-
-<main id="main" class="wrap">
-
-<section class="section" id="foreword">
-<div class="foreword-box">
-<a class="slip" href="foreword/index.html">
-<span class="eyebrow">本期观点</span>
-<strong>许愿给得了结果，给不了「我知道它是对的」。</strong>
-</a>
-<h3 class="fb-title"><span class="seal">卷首</span><a href="foreword/index.html">许愿的模型，和还没塌的墙</a></h3>
-<p class="fb-text">AI 让写出模型变便宜了，但写对没有跟着变便宜。墙还没塌，我该做的事没有变。</p>
-<p class="fb-foot"><span class="fb-meta">2026.12 · 阅读约 3 分钟</span><a class="fb-more" href="foreword/index.html">展卷读全文 →</a></p>
-</div>
+<section id="projects" class="wrap workshop" aria-labelledby="work-title">
+  <header class="section-title">
+    <h2 id="work-title">实践</h2>
+    <p>在书桌前，在路上，在码头。</p>
+    <a href="projects/index.html">项目一览 <span>→</span></a>
+  </header>
+  <div class="plates">
+    <article id="system-01">
+      <img src="assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">01　·　书桌前</div>
+      <h3>研究生自我管理系统</h3>
+      <p>周五关电脑前，我给周一的自己留张字条。实验跑到了哪儿，卡在了哪儿，下次先看哪一行。</p>
+    </article>
+    <article id="system-09">
+      <img src="assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">09　·　在路上</div>
+      <h3>Smart Trip 智慧旅游系统</h3>
+      <p>隔着一座桥，走过去只消十分钟。可这边下午才开门，那边的末班车又走得早。要不要在镇上多住一晚？</p>
+    </article>
+    <article id="system-05">
+      <img src="assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">05　·　码头边</div>
+      <h3>港口监管系统</h3>
+      <p>屏幕上写着「已到港」。船还在等泊位，还是已经卸了一半的货？我把到港、靠泊和作业的时间排在了一起。</p>
+    </article>
+  </div>
 </section>
-
-<section class="section" id="projects">
-<header class="section-head">
-<h2>项目</h2>
-<span class="anno">什么约束让这件事排不进去</span>
-<a class="sec-more" href="projects/index.html">全部 4 个项目 →</a>
-</header>
-<ol class="toc">
-<li>
-<span class="num">01</span>
-<div class="body">
-<a class="t" href="projects/h4/index.html">H4 · 农田卡车与无人机</a>
-<p class="d">田块两端可起降、整行服务，卡车与无人机配合；电量与药量是两条各自的约束。</p>
-<span class="meta">脉络：农田协同 · 起止时间与状态<span class="todo">待补充</span></span>
-</div>
-</li>
-<li>
-<span class="num">02</span>
-<div class="body">
-<a class="t" href="projects/tug-barge/index.html">拖轮与驳船</a>
-<p class="d">10 点发航、11 点空驳才能调度：时序先于费用。</p>
-<span class="meta">脉络：航运调度 · 起止时间与状态<span class="todo">待补充</span></span>
-</div>
-</li>
-<li>
-<span class="num">03</span>
-<div class="body">
-<a class="t" href="projects/ais/index.html">AIS 船位预测</a>
-<p class="d">用 AIS 与气象海况做船舶轨迹预测，输出交给下游调度。</p>
-<span class="meta">脉络：轨迹预测 · 起止时间与状态<span class="todo">待补充</span></span>
-</div>
-</li>
-<li>
-<span class="num">04</span>
-<div class="body">
-<a class="t" href="projects/xupu/index.html">溆浦路线规划</a>
-<p class="d">两天抵达，预算、开放时间与必去点；应用原型，不是官方上线系统。</p>
-<span class="meta">脉络：应用原型 · 起止时间与状态<span class="todo">待补充</span></span>
-</div>
-</li>
-</ol>
-</section>
-
-<section class="section" id="papers">
-<header class="section-head">
-<h2>论文</h2>
-<span class="anno">按标准格式单独列</span>
-<a class="sec-more" href="papers/index.html">全部 1 篇论文 →</a>
-</header>
-<div class="paper-item">
-<p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
-<p>第三作者；实验由团队完成。</p>
-<p class="links">DOI：<a href="https://www.nature.com/articles/s41598-026-49360-y">期刊原文</a><br>
-GitHub：<a href="https://github.com/Dalianmaritime">github.com/Dalianmaritime</a></p>
-</div>
-</section>
-
-<section class="section" id="about">
-<header class="section-head">
-<h2>关于</h2>
-<span class="anno">运筹与调度 · 清华 SIGS</span>
-</header>
-<div class="about-text">
-<p>支晨浩，清华大学深圳国际研究生院物流工程与管理硕士在读（2025 年起），本科就读于大连海事大学交通运输专业。</p>
-<p>研究方向是运筹与调度：农田里的卡车与无人机协同、拖轮与驳船调度，以及基于 AIS 与气象海况的船舶轨迹预测。</p>
-<p class="links"><a href="cv/index.html">网页简历</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
-</div>
+<section id="about" class="afternote" aria-labelledby="author-title">
+  <div class="wrap">
+    <div class="author-intro">
+      <header class="section-title"><h2 id="author-title">泊舟</h2></header>
+      <p class="verse">兴尽晚回舟，误入藕花深处。</p>
+      <p>你好，我是泊舟，还在读研。平时写算法，做些小工具，偶尔也给自己揽点设计的活儿。家里有两只猫。</p>
+      <p>我给船排班，最希望它们准点，最好一里冤枉路也别走。可要是当真替李清照挑了条近路，让她顺顺当当回了家，后面那一滩鸥鹭怎么办？</p>
+      <a class="go-read" href="about/index.html">读我的自述 <span>→</span></a>
+    </div>
+    <aside class="calling-card" aria-labelledby="signature">
+    <header class="identity">
+      <img src="assets/barge.webp" width="68" height="68" alt="">
+      <div><p class="card-label">站主名片</p>
+        <h3 id="signature" lang="en">mooring</h3>
+      </div>
+      <span class="stamp" lang="zh-CN">泊舟</span>
+    </header>
+    <p class="card-note">学运筹，写算法。<br>趁求解器还在跑，记几件论文里没写的事。</p>
+    <div class="counts">
+      <a href="writing/index.html#essays"><b>7</b>随笔</a>
+      <a href="projects/index.html"><b>10</b>项目</a>
+      <div><b>5</b>已发表论文</div>
+    </div>
+    <section id="papers">
+      <h3>论文概况</h3>
+      <p>国际期刊 3 篇，国际学术会议 2 篇。<br>另有 3 篇在审。</p>
+    </section>
+  </aside>
+  </div>
 </section>
 </main>
-
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>研究手记 · 支晨浩 · 最后更新 2026.12</span>
-<span><a href="cv/index.html">简历</a> · <a href="off-duty/index.html">研究之外</a> · <a href="archive/index.html">编年</a> · <a href="rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+  <div class="colophon">
+    <p><b>卷末</b>研究手记　No.01 · 2026.12</p>
+    <nav aria-label="卷末导航"><a href="archive/index.html">编年</a><a href="rss.xml">订阅 RSS</a><a href="#cover">回到封面 ↑</a></nav>
+  </div>
 </footer>
 </body>
 </html>

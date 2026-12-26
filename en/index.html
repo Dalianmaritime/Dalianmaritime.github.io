@@ -3,151 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chenhao Zhi · Research Notes</title>
-<meta name="description" content="Research notes by Chenhao Zhi on operations research and scheduling: a foreword, trucks and drones in the field, tugs and barges, AIS trajectory prediction, and a Xupu route-planning prototype.">
-<link rel="stylesheet" href="../css/site.css">
-<link rel="stylesheet" href="../css/cover.css">
-<link rel="alternate" hreflang="zh-CN" href="../index.html">
-<link rel="alternate" hreflang="en" href="index.html">
+<title>Research Notes</title>
+<meta name="description" content="Notes on operations research, algorithms and language models, starting with transport and logistics.">
+<link rel="stylesheet" href="../css/site.css?v=20261226-1">
+<link rel="stylesheet" href="../css/about.css?v=20261226-xiaobo">
+<link rel="stylesheet" href="../css/cover.css?v=26-scroll1">
 <link rel="alternate" type="application/rss+xml" title="Research Notes" href="../rss.xml">
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research Notes">
+<meta property="og:description" content="Notes on operations research, algorithms and language models, starting with transport and logistics.">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://dalianmaritime.github.io/en/","@type":"WebSite","name":"Research Notes"}</script>
+<!-- site-meta:end -->
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="cover-band">
-<header class="shell">
-<div class="topline">
-<span class="eyebrow">Fieldnotes on scheduling</span>
-<nav class="site-nav" aria-label="Main navigation">
-<a href="foreword/index.html">Foreword</a>
-<a href="projects/index.html">Projects</a>
-<a href="writing/index.html">Notes</a>
-<a href="papers/index.html">Papers</a>
-<a class="lang" href="../index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
-</nav>
+<div class="issue-pages">
+  <div id="cover">
+    <header class="journal-head">
+      <span class="season"><i>No.01</i> Winter 2026</span>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="foreword/index.html">Foreword</a>
+        <a href="projects/index.html">Projects</a>
+        <a href="writing/index.html">Writing</a>
+        <a href="about/index.html">About</a>
+        <a class="lang" href="../index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+      </nav>
+    </header>
+    <div class="welcome" id="foreword">
+      <div class="cover-type">
+        <h1><img src="../assets/mooring.png" alt="研究手记 · 泊舟" fetchpriority="high"></h1>
+        <span class="english-mark" lang="en">Research Notes</span>
+        <p>I write algorithms and do research. <wbr>Sometimes I wonder what keeps me so busy.</p>
+      </div>
+      <img class="scenery" src="../assets/winter-route.png" alt="A route from campus through the fields to the harbour." width="2172" height="724" fetchpriority="high">
+      <a class="enter" href="#desk"><span>In this issue <b aria-hidden="true">↓</b></span></a>
+    </div>
+  </div>
+  <div class="open-book" id="desk" tabindex="-1">
+    <div class="spread">
+      <div class="display-case">
+        <a class="specimen" href="foreword/index.html">
+          <div class="print"><img src="../assets/winter-route.png" alt=""></div>
+          <div class="copy">
+            <span class="item-kind">Foreword　·　22 min read</span>
+            <h2>The wishing model, and a wall that has not fallen yet</h2>
+            <p>In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.</p>
+            <span class="turn"><span>Read the foreword</span>　→</span>
+          </div>
+        </a>
+      </div>
+      <nav class="drawers" aria-label="Journal contents">
+        <details class="drawer" name="contents" open>
+   <summary><i>01</i><b>On paper</b><small>Writing</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="foreword/index.html" data-kind="Foreword　·　22 min read" data-art="winter-route.png" data-description="In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet." data-action="Read the foreword"><span>The wishing model, and a wall that has not fallen yet</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/written-vs-right/index.html" data-kind="Models and judgement　·　7 min read" data-art="field.webp" data-description="I used to give AI the equations and ask for code. Then I found myself revising my own formulation." data-action="Read essay"><span>Written out, and written right</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/reading-and-thinking/index.html" data-kind="Learning and intuition　·　4 min read" data-art="river-plates.png" data-description="The proof gave me its most valuable gift in the opening line. Someone had already drawn the circle." data-action="Read essay"><span>I followed it. Could I have thought of it?</span><span aria-hidden="true">↗</span></a><a class="sample" href="writing/when-the-wall-falls/index.html" data-kind="Research and change　·　7 min read" data-art="barge.webp" data-description="I thought I’d hear something when the wall fell. Perhaps I’ll simply have one fewer message to answer." data-action="Read essay"><span>How the wall might come down</span><span aria-hidden="true">↗</span></a><a class="shelf-link" href="writing/index.html">All writing　→</a></div>
+  </details>
+<details class="drawer" name="contents">
+   <summary><i>02</i><b>Workbench</b><small>Projects</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="#system-01" data-kind="01　·　At my desk" data-art="workbench.png" data-description="Before I close my laptop on Friday, I leave Monday’s self a note. Where did the experiment stall, and which line should I look at first?" data-action="See the selection"><span>Graduate research planner</span><span aria-hidden="true">↓</span></a><a class="sample" href="#system-09" data-kind="09　·　On the road" data-art="workbench.png" data-description="It’s a ten-minute walk across the bridge. One place only opens in the afternoon and the last bus leaves early. Should we stay another night?" data-action="See the selection"><span>Smart Trip travel planner</span><span aria-hidden="true">↓</span></a><a class="sample" href="#system-05" data-kind="05　·　By the quay" data-art="workbench.png" data-description="The screen says “arrived”. Is the ship waiting for a berth or already half unloaded? I put arrival, berthing and cargo operations on one timeline." data-action="See the selection"><span>Port supervision system</span><span aria-hidden="true">↓</span></a><a class="shelf-link" href="projects/index.html">Project index　→</a></div>
+  </details>
+<details class="drawer" name="contents">
+   <summary><i>03</i><b>Mooring</b><small>About me</small><span aria-hidden="true"></span></summary>
+   <div class="choices"><a class="sample" href="about/index.html" data-kind="About me" data-art="river-plates.png" data-description="I’m a graduate student. I write algorithms, build little tools and sometimes take on design work. I have two cats." data-action="Read my story"><span>Hello, I’m mooring</span><span aria-hidden="true">↗</span></a><a class="sample" href="about/index.html#outside" data-kind="About me · Time off" data-art="winter-route.png" data-description="Once nine people can do the work of ten, I can finish my paper. But what became of the tenth person?" data-action="Read on"><span>What became of the tenth person?</span><span aria-hidden="true">↗</span></a><a class="sample" href="about/index.html#papers" data-kind="Research" data-art="barge.webp" data-description="3 international journal papers, 2 international conference papers and 3 under review." data-action="See overview"><span>Publications</span><span aria-hidden="true">↗</span></a><a class="shelf-link" href="about/index.html">Full profile　→</a></div>
+  </details>
+      </nav>
+    </div>
+    <div class="spread-end"><a class="close-book" href="#cover"><span aria-hidden="true">↑</span> Back to cover</a><a href="#articles">Browse this issue　↓</a></div>
+  </div>
 </div>
-
-<div class="masthead-row">
-<h1 class="masthead">CHENHAO ZHI</h1>
-<p class="issue"><b>No.01</b>2026.12<br>Shenzhen · Tsinghua SIGS</p>
-</div>
-
-<div class="byline">
-<p>Operations research &amp; scheduling</p>
-<p>Tsinghua Shenzhen International Graduate School</p>
-</div>
-<p class="intro">I study how to coordinate vehicles, equipment, and tasks when time and resources are limited.</p>
-
-<div class="cover-spread">
-<section class="cover-story">
-<a class="story-art" href="projects/h4/index.html" aria-label="Where should the truck and drone meet?"><img src="../assets/field.webp" alt="" fetchpriority="high"></a>
-<p class="story-meta"><span class="seal">Cover story</span>H4 / Field operations</p>
-<h2 class="story-title"><a href="projects/h4/index.html">Where should the truck and drone meet?</a></h2>
-<p class="cover-note">The cover illustration is schematic, not a photograph or an experimental figure.</p>
+<script defer src="../assets/js/desk.js?v=4"></script>
+<main id="main" class="edition">
+<section id="articles" class="reading-room" aria-labelledby="reading-title">
+  <div class="backdrop">
+  <div class="wrap">
+    <header class="section-title">
+      <h2 id="reading-title">Open questions</h2>
+      <p>Some questions are beyond the solver.</p>
+      <a href="writing/index.html">All 9 pieces <span>→</span></a>
+    </header>
+    <a class="leaf opener" href="foreword/index.html" aria-labelledby="long-title">
+      <div class="leaf-heading">
+        <div class="imprint"><span>Foreword</span><time datetime="2026-12-22">2026.12.22</time> · 22 min read</div>
+        <h3 id="long-title">The wishing model, and a wall that has not fallen yet</h3>
+        <div class="go-read">Read in full <span>→</span></div>
+      </div>
+      <div class="leaf-copy">
+        <strong>Language models have learnt a lot in six months. Have I?</strong>
+        <p>In my third year at university, I spent a long time solving problems whose answers I already knew. Now I can ask a language model to try the ones nobody has solved yet.</p>
+        <p>I used to count on two things when I was waiting for an answer. I’d have a solution, and I’d be a little better at what I did. These days I have to think about them separately.</p>
+      </div>
+    </a>
+    <a class="leaf choice" href="writing/written-vs-right/index.html" aria-labelledby="choice-title">
+      <div class="leaf-heading">
+        <div class="imprint"><span>Selected essay</span><time datetime="2026-12-22">2026.12.22</time> · 7 min read</div>
+        <h3 id="choice-title">Written out, and written right</h3>
+        <div class="go-read">Read the essay <span>→</span></div>
+      </div>
+      <div class="leaf-copy">
+        <strong>I was sure AI would stumble at the first real hurdle in operations research.</strong>
+        <p>I used to write the equations on paper and ask for code. Then I found myself revising what was on the paper.</p>
+        <p>Twenty products on a line. I’d carefully listed all 380 possible changeovers and was about to ask how to linearise a product of two variables. That’s when I noticed a few words I’d read straight past.</p>
+      </div>
+    </a>
+  </div>
+  </div>
+  <div class="wrap">
+    <div class="columns" id="essays">
+      <a class="column solve" href="writing/self-review/index.html" aria-labelledby="solve-title">
+        <div class="column-mark"><b>Solving</b>Judgement</div>
+        <h3 id="solve-title">What makes me think it’s wrong?</h3>
+        <p>Three programs agree that twelve minutes is optimal. In my hand is a schedule that takes five. How did all three manage to misread the very same sentence?</p>
+        <div class="go-read">6 min read <span>→</span></div>
+      </a>
+      <a class="column learn" href="writing/reading-and-thinking/index.html" aria-labelledby="learn-title">
+        <div class="column-mark"><b>Learning</b>Intuition</div>
+        <h3 id="learn-title">I followed it. Could I have thought of it?</h3>
+        <p>I used to wish I could sit the author down beside me. Please, just pause the proof for a moment. What made you think to try that?</p>
+        <div class="go-read">4 min read <span>→</span></div>
+      </a>
+      <a class="column watch" href="writing/when-the-wall-falls/index.html" aria-labelledby="watch-title">
+        <div class="column-mark"><b>Outlook</b>Research</div>
+        <h3 id="watch-title">How the wall might come down</h3>
+        <p>Even if AI sailed every ship, I thought we’d still need a lighthouse. But it sails the seas, finds the rocks and comes home with a new chart of its own.</p>
+        <div class="go-read">7 min read <span>→</span></div>
+      </a>
+    </div>
+  </div>
 </section>
-
-<div class="cover-side">
-<ol class="cover-lines">
-<li><a href="#foreword"><span class="seal">Foreword</span><b>The wishing model, and a wall that has not fallen yet</b><span class="cl-d">Two thoughts on operations research and AI</span></a></li>
-<li><a href="#projects"><span class="seal">Projects</span><b>Four scheduling questions</b><span class="cl-d">Field coordination · Tugs and barges · Trajectory prediction · Route planning</span></a></li>
-<li><a href="#papers"><span class="seal">Papers</span><b>1 paper · Scientific Reports (2026)</b><span class="cl-d">Dynamic carbon accounting for electric buses</span></a></li>
-</ol>
-<div class="cover-foot">
-<a class="enter" href="#main">Enter ↓</a>
-</div>
-</div>
-</div>
-</header>
-</div>
-
-<main id="main" class="wrap">
-
-<section class="section" id="foreword">
-<div class="foreword-box">
-<a class="slip" href="foreword/index.html">
-<span class="eyebrow">This issue</span>
-<strong>Wishing can deliver a result; it cannot deliver “I know it is right”.</strong>
-</a>
-<h3 class="fb-title"><span class="seal">Foreword</span><a href="foreword/index.html">The wishing model, and a wall that has not fallen yet</a></h3>
-<p class="fb-text">AI has made writing a model cheap, but writing a correct one has not got cheaper with it. The wall has not fallen, and what I have to do has not changed.</p>
-<p class="fb-foot"><span class="fb-meta">2026.12 · About 3 min</span><a class="fb-more" href="foreword/index.html">Read the foreword →</a></p>
-</div>
+<section id="projects" class="wrap workshop" aria-labelledby="work-title">
+  <header class="section-title">
+    <h2 id="work-title">In practice</h2>
+    <p>At my desk, on the road, by the quay.</p>
+    <a href="projects/index.html">Project index <span>→</span></a>
+  </header>
+  <div class="plates">
+    <article id="system-01">
+      <img src="../assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">01　·　At my desk</div>
+      <h3>Graduate research planner</h3>
+      <p>Before I close my laptop on Friday, I leave Monday’s self a note. Where did the experiment stall, and which line should I look at first?</p>
+    </article>
+    <article id="system-09">
+      <img src="../assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">09　·　On the road</div>
+      <h3>Smart Trip travel planner</h3>
+      <p>It’s a ten-minute walk across the bridge. One place only opens in the afternoon and the last bus leaves early. Should we stay another night?</p>
+    </article>
+    <article id="system-05">
+      <img src="../assets/workbench.png" alt="" loading="lazy">
+      <div class="caption">05　·　By the quay</div>
+      <h3>Port supervision system</h3>
+      <p>The screen says “arrived”. Is the ship waiting for a berth or already half unloaded? I put arrival, berthing and cargo operations on one timeline.</p>
+    </article>
+  </div>
 </section>
-
-<section class="section" id="projects">
-<header class="section-head">
-<h2>Projects</h2>
-<span class="anno">Which constraint keeps it from fitting in</span>
-<a class="sec-more" href="projects/index.html">All 4 projects →</a>
-</header>
-<ol class="toc">
-<li>
-<span class="num">01</span>
-<div class="body">
-<a class="t" href="projects/h4/index.html">H4 · Trucks and drones in the field</a>
-<p class="d">Both ends of a field row can be used for take-off and landing, a row is served as a whole, and truck and drone work together; battery and payload are two separate constraints.</p>
-<span class="meta">Line: field coordination · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-<li>
-<span class="num">02</span>
-<div class="body">
-<a class="t" href="projects/tug-barge/index.html">Tugs and barges</a>
-<p class="d">The tug sails at 10:00 and the empty barge is only available at 11:00: timing comes before cost.</p>
-<span class="meta">Line: maritime scheduling · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-<li>
-<span class="num">03</span>
-<div class="body">
-<a class="t" href="projects/ais/index.html">AIS trajectory prediction</a>
-<p class="d">Ship trajectories predicted from AIS and weather and sea-state data, handed to downstream scheduling.</p>
-<span class="meta">Line: trajectory prediction · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-<li>
-<span class="num">04</span>
-<div class="body">
-<a class="t" href="projects/xupu/index.html">Xupu route planning</a>
-<p class="d">Two-day arrival, budget, opening hours and must-visit stops; an application prototype, not an officially launched system.</p>
-<span class="meta">Line: application prototype · dates and status <span class="todo">to be added</span></span>
-</div>
-</li>
-</ol>
-</section>
-
-<section class="section" id="papers">
-<header class="section-head">
-<h2>Papers</h2>
-<span class="anno">Listed separately in standard format</span>
-<a class="sec-more" href="papers/index.html">All 1 paper →</a>
-</header>
-<div class="paper-item">
-<p class="cite">Probabilistic deep learning framework for dynamic carbon emission accounting of electric buses under grid uncertainty. <em>Scientific Reports</em> (2026).</p>
-<p>Third author; the experiments were carried out by the team.</p>
-<p class="links">DOI: <a href="https://www.nature.com/articles/s41598-026-49360-y">Publisher’s article</a><br>
-GitHub: <a href="https://github.com/Dalianmaritime">github.com/Dalianmaritime</a></p>
-</div>
-</section>
-
-<section class="section" id="about">
-<header class="section-head">
-<h2>About</h2>
-<span class="anno">Operations research &amp; scheduling · Tsinghua SIGS</span>
-</header>
-<div class="about-text">
-<p>Chenhao Zhi is a master's student in Logistics Engineering and Management at Tsinghua Shenzhen International Graduate School, starting in 2025. He studied Transportation at Dalian Maritime University.</p>
-<p>His work is in operations research and scheduling: truck and drone coordination in the field, tug and barge scheduling, and ship trajectory prediction from AIS and weather and sea-state data.</p>
-<p class="links"><a href="cv/index.html">Web CV</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></p>
-</div>
+<section id="about" class="afternote" aria-labelledby="author-title">
+  <div class="wrap">
+    <div class="author-intro">
+      <header class="section-title"><h2 id="author-title">Mooring</h2></header>
+      <p class="verse">We rowed home late, our merriment spent, and lost our way deep among the lotus flowers.</p>
+      <p>Hello, I’m mooring. I’m still in grad school. I write algorithms, build little tools, occasionally volunteer for design work and have two cats.</p>
+      <p>I like my boats to run on time and take the shortest route. But had I found the poet Li Qingzhao a shortcut home, who would have startled the gulls and egrets at the end of her poem?</p>
+      <a class="go-read" href="about/index.html">About me <span>→</span></a>
+    </div>
+    <aside class="calling-card" aria-labelledby="signature">
+    <header class="identity">
+      <img src="../assets/barge.webp" width="68" height="68" alt="">
+      <div><p class="card-label">Site author</p>
+        <h3 id="signature" lang="en">mooring</h3>
+      </div>
+      <span class="stamp" lang="zh-CN">泊舟</span>
+    </header>
+    <p class="card-note">I study operations research and write algorithms. While the solver runs, I jot down what gets left out of the paper.</p>
+    <div class="counts">
+      <a href="writing/index.html#essays"><b>7</b>Essays</a>
+      <a href="projects/index.html"><b>10</b>Projects</a>
+      <div><b>5</b>Papers</div>
+    </div>
+    <section id="papers">
+      <h3>Publications</h3>
+      <p>3 international journal papers and 2 international conference papers. Another 3 are under review.</p>
+    </section>
+  </aside>
+  </div>
 </section>
 </main>
-
 <footer class="site-foot wrap">
-<p class="colophon">
-<span>Research Notes · Chenhao Zhi · last updated 2026.12</span>
-<span><a href="cv/index.html">Résumé</a> · <a href="off-duty/index.html">Off duty</a> · <a href="archive/index.html">Chronicle</a> · <a href="../rss.xml">RSS</a> · <a href="https://github.com/Dalianmaritime">GitHub</a></span>
-</p>
+  <div class="colophon">
+    <p><b>End of issue</b>Research Notes　No.01 · Dec 2026</p>
+    <nav aria-label="Footer navigation"><a href="archive/index.html">Archive</a><a href="../rss.xml">Subscribe via RSS</a><a href="#cover">Back to the cover ↑</a></nav>
+  </div>
 </footer>
 </body>
 </html>

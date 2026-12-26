@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written out, and written right · Models and judgement · Research Notes</title>
+<meta name="description" content="I used to be sure AI would stumble at the first real hurdle in operations research. I didn’t expect to find myself studying its formulation and wondering why I hadn’t thought of that.">
+<link rel="stylesheet" href="../../../css/site.css?v=20261226-1">
+<link rel="alternate" type="application/rss+xml" title="Research Notes" href="../../../rss.xml">
+<link rel="stylesheet" href="../../../css/foreword.css?v=20261225-1">
+<link rel="stylesheet" href="../../../css/written.css">
+<script defer src="../../../assets/js/reading.js?v=20261224-4"></script>
+<!-- site-meta:start -->
+<link rel="alternate" hreflang="zh-CN" href="https://dalianmaritime.github.io/writing/written-vs-right/">
+<link rel="alternate" hreflang="en" href="https://dalianmaritime.github.io/en/writing/written-vs-right/">
+<link rel="alternate" hreflang="x-default" href="https://dalianmaritime.github.io/writing/written-vs-right/">
+<link rel="canonical" href="https://dalianmaritime.github.io/en/writing/written-vs-right/">
+<link rel="icon" href="../../../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="../../../assets/fonts/BodoniModa-latin.woff2" crossorigin>
+<meta name="author" content="Research Notes">
+<meta name="theme-color" content="#f9f6ec">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Written out, and written right">
+<meta property="og:description" content="I used to be sure AI would stumble at the first real hurdle in operations research. I didn’t expect to find myself studying its formulation and wondering why I hadn’t thought of that.">
+<meta property="og:url" content="https://dalianmaritime.github.io/en/writing/written-vs-right/">
+<meta property="og:site_name" content="Research Notes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="og:image" content="https://dalianmaritime.github.io/assets/winter-route.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2172">
+<meta property="og:image:height" content="724">
+<meta property="og:image:alt" content="Research Notes">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"en","url":"https://dalianmaritime.github.io/en/writing/written-vs-right/","@type":"BlogPosting","headline":"Written out, and written right","description":"I used to be sure AI would stumble at the first real hurdle in operations research. I didn’t expect to find myself studying its formulation and wondering why I hadn’t thought of that.","datePublished":"2026-12-22","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/en/writing/written-vs-right/","isPartOf":{"@type":"WebSite","name":"Research Notes","url":"https://dalianmaritime.github.io/"}}</script>
+<!-- site-meta:end -->
+</head>
+<body id="top" class="inner foreword">
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell">
+<div class="topline">
+<a class="masthead" href="../../index.html" title="Back to the home page"><span class="journal">Research Notes</span><span class="latin">研究手记</span></a>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="../../foreword/index.html">Foreword</a>
+<a href="../../projects/index.html">Projects</a>
+<a href="../../writing/index.html" aria-current="page">Writing</a>
+<a href="../../about/index.html">About</a>
+<a class="lang" href="../../../writing/written-vs-right/index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+</nav>
+</div>
+</header>
+<div class="page-progress" aria-hidden="true"></div>
+<main id="main" class="wrap">
+<div class="issue">
+<article>
+<header class="opening">
+<p class="meta-line"><a class="seal" href="../index.html#models">Models and judgement</a>Essay · 2026.12.22</p>
+<h1 class="title">Written out, and written right</h1>
+<p class="deck">I used to be sure AI would stumble at the first real hurdle in operations research. I didn’t expect to find myself studying its formulation and wondering why I hadn’t thought of that.</p>
+<p class="author">Research Notes <span> / </span> 7 min read</p>
+</header>
+<details class="small-toc"><summary>Contents</summary><nav><a href="#on-paper"><span>01</span>The sheet of paper</a>
+<a href="#prompt"><span>02</span>How much had I given away?</a>
+<a href="#subscripts"><span>03</span>Two fewer subscripts</a>
+<a href="#benchmark"><span>04</span>One sentence in a paper</a>
+<a href="#timing"><span>05</span>A matter of timing</a>
+</nav></details>
+<div class="essay">
+<section id="on-paper">
+<h2><span>I</span>The sheet of paper</h2>
+<p>When I first used AI for operations research, there was one part of the job it never occurred to me to hand over.</p>
+<p>Formulating the model.</p>
+<p>I’d read the problem, work out which decisions were mine to make, give them names and write down the objective and the constraints one by one. By the time I brought AI into the picture, I already had a complete mathematical model on paper.</p>
+<p>What came next was tedious. Turn a sum into a loop, match the string of subscripts to the right entries in a data table, then put the whole thing into Python in a form Gurobi could read. I was happy to save myself some of that work.</p>
+<p>Back then I had a simple idea of what it took to get started in operations research. Give two people the same problem. The one who’d studied OR would know what to put on the page. The other might have no idea how to start the first line.</p>
+<p><strong>I figured that sheet of paper held just about everything I could earn a living doing.</strong></p>
+<p>By the end of my undergraduate years I could dispense with the sheet. Describe the situation in ordinary Chinese and a language model could start by defining the variables, work through a whole formulation and give me the code as well.</p>
+<p>I often had to fix the formulations it gave me. Many were a bloated mess. Several pages in, I’d find a crucial constraint missing. Sometimes I’d spend so long trying to understand what all those variables were doing there that I’d have been better off starting with a blank page.</p>
+<p>So I was still fairly sure of myself. Writing a model down was one thing. Getting it right was another. That was where I thought AI would get stuck.</p>
+</section>
+<section id="prompt">
+<h2><span>II</span>How much had I given away?</h2>
+<p>The first few times I saw AI get a fairly involved formulation right, I could still give myself some of the credit.</p>
+<p>After all, I’d explained the problem. I’d mentioned in passing which quantities were known, which decisions were linked, even where a nonlinear term might creep in. After a few years of studying OR, I thought I was speaking plain Chinese. Reading my prompt back, I could see I’d already built half the model.</p>
+<p>Then I started paying attention to how beginners asked their questions.</p>
+<p>Someone can give a perfectly clear account of what happens on the shop floor without ever having wondered whether to discretize time or how to represent the order of two jobs. That was precisely where I thought you needed someone trained in OR.</p>
+<p>As foundation models improved, I found that for quite a few problems I knew, the description alone was enough. AI could take it from there, all the way to a correct formulation and working code.</p>
+<p>I still had one small consolation. Give us the same problem, let us both find the optimum, and surely my formulation would be a little more elegant?</p>
+</section>
+<section id="subscripts">
+<h2><span>III</span>Two fewer subscripts</h2>
+<p>Sometimes elegance comes down to two subscripts.</p>
+<p>Take a production line that makes one product per period. Every change of product incurs the same fixed setup cost. My first instinct is to ask which product we made last period and which one we’re switching to now.</p>
+<p>Suppose we made <i>i</i> last period and make <i>j</i> this period. Multiply the two binary indicators and you know whether the transition from <i>i</i> to <i>j</i> took place. Introduce an auxiliary variable and linearize the product. With twenty products, there are 380 possible changes to account for at each boundary between periods.</p>
+<p>By now I’d probably be typing a question into the chat.</p>
+<blockquote class="pull"><p>How do I linearize this product?</p></blockquote>
+<p>If it obligingly introduces an auxiliary variable and adds the usual inequalities, we’ve taken the long way round together.</p>
+<p>Read the problem again, though. A fixed charge per change. Going from A to B costs exactly as much as going from B to C. I’ve gone to all that trouble to distinguish 380 cases only to charge them all the same price.</p>
+<p>To price the change, one variable per period will do. For each product, take its current indicator minus its previous one. Require our new variable to be at least as large as each of those differences. If we switch, the incoming product goes from 0 to 1. If we don’t, every difference is zero. Minimizing the cost takes care of the rest. We don’t even have to declare the variable integer.</p>
+<p>Where the auxiliary variables once carried a product <i>i</i>, a product <i>j</i> and a period <i>t</i>, only <i>t</i> remains. The product I was about to linearize has disappeared too.</p>
+<p>Had the cost depended on the particular pair of products, those subscripts would have earned their keep. I love these little tricks in OR. How to linearize a product is something you can look up in a book. Knowing which few words in the problem statement are worth a second look was a skill I always thought took years to acquire.</p>
+<p>That’s precisely where today’s models surprise me most. Sometimes the linearization is cleverer than mine. Sometimes the model exploits the structure of the problem to eliminate a whole family of variables I thought I needed. Sometimes its algorithm runs faster than mine. Occasionally there’s an entire approach I’d happily throw away except for one cut I can’t bear to part with.</p>
+<p><strong>If I still waited until I’d finished my formulation before handing it to AI, it might faithfully translate every detour I’d taken into code.</strong></p>
+<p>I used to read its formulations looking for mistakes. More recently there have been times when I’ve pulled out my own draft, studied the two side by side and ended up revising mine.</p>
+<p>Write it down. Get it right. Do it well. It happened so fast I left the last one out of the title.</p>
+</section>
+<section id="benchmark">
+<h2><span>IV</span>One sentence in a paper</h2>
+<p>I used to spend months getting an algorithm from a top journal up and running so I’d have a benchmark for my own work.</p>
+<p>I’d read a paper from beginning to end and come away thinking I more or less understood it. Then I’d sit down to write the code and find out how much work the authors had left for me between two lines of pseudocode.</p>
+<p>“Stop when there is no improvement,” for instance. After one unsuccessful attempt? After trying every possible move? If I do find a better solution halfway through, do I pick up where I left off or start again at the beginning?</p>
+<p>It sounds like a small distinction. It can give my algorithm two very different opponents.</p>
+<p>By the time I sat down to write my own paper, those months often took up a single sentence.</p>
+<blockquote class="pull"><p>For comparison, we reimplemented the algorithm described in the original paper.</p></blockquote>
+<p>Later I heard how some younger students were going about it. They’d give a full paper to a more capable model in DSH or Codex and ask it to reproduce the work. Some algorithms were running in a matter of days. The person at the keyboard could be entirely new to that class of problem.</p>
+<p>You still have to check whether the results match the paper and what happened at the steps the authors left open. But even if we stop the clock the moment the program runs, I can’t shrug that off.</p>
+<p><strong>I’ve put in those months. I know how long that sentence is.</strong></p>
+<p>That was one of the things that got me started on <a href="../../foreword/index.html">The wishing model, and a wall that has not fallen yet</a>.</p>
+</section>
+<section id="timing">
+<h2><span>V</span>A matter of timing</h2>
+<p>In my last months as an undergraduate and my first months in graduate school, I kept changing my mind about where the real hurdle in OR lay. Funny how it always landed right on the last thing I knew how to do and the model didn’t yet.</p>
+<p>I thought I was answering a question about how much you had to learn to do operations research. I suspect I was also trying to answer a question of my own. Of all the things I’d spent so long learning, which ones still required me?</p>
+<p>I’m glad I got to watch it go from writing code for me to occasionally improving my formulations. I’m also glad I started university just early enough to work through a book of models and algorithms myself, to spend months doing what would later merit one sentence in a paper.</p>
+<p>Between two undergraduate degrees and a thorough introduction to research, I came away with a solid technical grounding. Or so I like to think. Even with things changing this fast, I can still follow a conversation from algorithms to solvers to the latest language models. Occasionally I can even pass for a bit of a tech nerd.</p>
+<p>One thing hasn’t changed. Whenever I come across a particularly clever cut, I still think, “Now how did they come up with that?”</p>
+<p>I used to be looking at a paper when I thought that.</p>
+<p>These days, sometimes I’m looking at a chat window.</p>
+</section>
+</div>
+</article>
+<aside class="guide">
+<div class="meter"><b>Contents</b><span class="percent">0%</span></div>
+<nav aria-label="Chapters">
+<div class="progress" aria-hidden="true"></div>
+<a href="#on-paper"><span>01</span>The sheet of paper</a>
+<a href="#prompt"><span>02</span>How much had I given away?</a>
+<a href="#subscripts"><span>03</span>Two fewer subscripts</a>
+<a href="#benchmark"><span>04</span>One sentence in a paper</a>
+<a href="#timing"><span>05</span>A matter of timing</a>
+</nav>
+<div class="guide-end"><a href="../index.html#essays">← All essays</a><a href="#top">Back to top ↑</a></div>
+</aside>
+</div>
+<footer class="note-foot" id="series"><div class="note-related">
+<h2>Further reading</h2>
+<ul>
+<li><a href="../self-review/index.html"><small>Models and judgement</small><b>What makes me think it’s wrong?</b><span>6 min read　↗</span></a></li>
+<li><a href="../reading-and-thinking/index.html"><small>Learning and intuition</small><b>I followed it. Could I have thought of it?</b><span>4 min read　↗</span></a></li>
+</ul><a class="back-writing" href="../index.html#essays">All essays →</a></div></footer>
+</main>
+<footer class="site-foot wrap">
+<div class="colophon">
+<p><b>Research Notes</b> No.01 · 2026.12</p>
+<p><a href="../../about/index.html">About</a>　<a href="../../archive/index.html">Archive</a>　<a href="../../../rss.xml">RSS</a></p>
+</div>
+</footer>
+</body>
+</html>
