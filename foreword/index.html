@@ -36,6 +36,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","inLanguage":"zh","url":"https://dalianmaritime.github.io/foreword/","@type":"BlogPosting","headline":"许愿的模型，和还没塌的墙","description":"大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。","datePublished":"2026-12","image":"https://dalianmaritime.github.io/assets/winter-route.png","mainEntityOfPage":"https://dalianmaritime.github.io/foreword/","isPartOf":{"@type":"WebSite","name":"研究手记","url":"https://dalianmaritime.github.io/"}}</script>
 <!-- site-meta:end -->
+<link rel="stylesheet" href="../css/pizhu.css?v=1">
 </head>
 <body id="top" class="inner foreword">
 <a class="skip" href="#main">跳到正文</a>
@@ -74,45 +75,46 @@
 <section id="purple-book">
 <h2><span>序</span>一本紫色封皮的书</h2>
 <p>那时候，答案离我很近。一本紫色封皮的书，往后翻几页，连程序也有。</p>
-<p>这本书叫《运筹优化常用模型、算法及案例实战》，是刘兴禄学长和几位合作者写的。<sup><a id="ref-1" href="#note-1">[1]</a></sup> 要是有同学刚学完本科的《运筹学》，想动手做点东西，问我接下来读什么，我到今天还会推荐这本书。至于怎么读，我现在也说不好了。</p>
+<p>这本书叫<span class="pz-bold pz-black">《运筹优化常用模型、算法及案例实战》</span>，是刘兴禄学长和几位合作者写的。<sup><a id="ref-1" href="#note-1">[1]</a></sup> 要是有同学刚学完本科的《运筹学》，想动手做点东西，问我接下来读什么，我到今天还会推荐这本书。至于怎么读，我现在也说不好了。</p>
 <p>我在大二接触了 Gurobi。那会儿还没有用 AI 帮忙，申请学术许可证成功，高兴了一回。后来把虚拟环境配好，又高兴了一回。这两件事情我居然都还记得。今天要是把配置环境的事交给一个能直接操作电脑的 AI，顺利的话，几分钟也就做完了。</p>
-<p>大三遇到了我的本科指导老师，开始学精确算法。也是在这一年，我把那本紫皮书从头到尾读完，把里面的模型和算法自己动手实现了一遍。</p>
+<p class="pz-box pz-black">大三遇到了我的本科指导老师，开始学精确算法。<span class="pz-light pz-red">也是在这一年，我把那本紫皮书从头到尾读完，把里面的模型和算法自己动手实现了一遍。</span></p>
 <p>读书和自己写程序有一点很不一样。书里说「对任意两个不同的点」，我读到这里，几乎用不着停顿。轮到我写两层循环，得先决定，刚刚算过从甲到乙，下面从乙到甲，还要不要再算一遍？</p>
 <p>要是只问两个点之间的距离，往往可以省掉一次。要是问从一个点到另一个点要花多少时间，去和回就未必一样。我当然知道这个道理。可在动手以前，我甚至没有意识到，自己读那句话时，心里已经偷偷替它作了一个决定。</p>
 <p>这大概是我很喜欢写程序的一点。读到似懂非懂的地方，我可以很自然地翻到下一页。计算机却还停在那里，等我把下一行写出来。</p>
 <p>所以，等到自己的程序总算和书上算出同一个结果，我很开心。</p>
 <p>这个世界上没有因此多出一个答案。那个数在我翻开书以前就已经印在那里了。</p>
 <p><strong>只是现在，我也知道怎样得到它了。</strong></p>
-<p>后来，第一次在大规模算例上看到自己的精确算法把 gap 压到零，我很开心。在有些算例上，我写的算法甚至跑赢了直接调用的通用求解器。再后来，写完了第一篇文章，也很开心。这几件事，哪一件都比配好一个虚拟环境难得多。可你要问我，后来到底多高兴了几倍，我还真答不上来。</p>
-<p>最近几个月，我借助大模型做完了一些比当初复杂得多的工作。有时候结果相当好，有时候很差。奇怪的是，这两种情形如今给我的感受，竟然也没有相差多少。</p>
-<p>我已经很久没有体会过当时那种高兴了。</p>
+<p>后来，第一次在大规模算例上看到自己的精确算法把 gap 压到零，我很开心。在有些算例上，我写的算法甚至跑赢了直接调用的通用求解器。再后来，写完了第一篇文章，也很开心。</p>
+<p>最近几个月，我借助大模型做完了一些比当初复杂得多的工作。有时候结果相当好，有时候很差。奇怪的是，无论是好与坏，如今给我的感受，竟然也没有相差多少。当人只是作为一个对话的工具的时候，他的价值到底还在哪？</p>
+<p>我已经很久没有体会过本科期间手搓的那种快乐了。</p>
 </section>
 <section id="benders">
 <h2><span>一</span>原来已经可以这样做了</h2>
-<p>2026 年，我听几位学弟学妹说起他们用 AI 做研究的事。他们用的是 Auto Research，其中一项工作是做 Benders 分解。</p>
-<p>第一反应是，怎么可能？更让我难以接受的，是他们说起这件事时的轻描淡写。有几位的语气里甚至带着点不屑。听他们那么一说，算法本身，连同我当年为了学会它花的那些工夫，好像都不值一提了。</p>
+<p>2026 年，我听几位学弟学妹说起他们用 AI 做研究的事。他们用的是 Auto Research，其中一项工作是做 Benders 分解，另外一项是做深度强化学习。</p>
+<p>第一反应是，怎么可能？更让我难以接受的，是他们说起这件事时的轻描淡写。有几位的语气里甚至带着点不屑。听他们那么一说，<span class="pz-line pz-lav">算法本身，连同我当年为了学会它花的那些工夫，好像都不值一提了。</span></p>
 <p>听到一个自己学过的算法的名字，有个坏处。我接下来想到的，往往是当年学它的时候觉得麻烦的那些地方。</p>
 <p>比如，一件事可以分两步做。先由主问题拿出一份初步方案，再交给子问题，看看剩下的事能不能办到，办到又得花多大代价。假如办不到，子问题得给主问题带回去一点有用的消息。</p>
 <p>只告诉它「这一份不行」，也能往下做。可天下的排法那么多，一回只排除一种，得试到哪一年？最好能从这次失败里找出一个足够普遍的理由，一次划掉一大批。另一方面，话说得稍微过头一点，有可能连最好的那份方案也一并划掉了。</p>
-<p>在这类分解里，我们把添回去的约束叫作「割」。我觉得有意思的恰恰是，说到什么分寸，既能让前面的程序长一点记性，又不至于冤枉一份本来行得通的方案。</p>
+<p>在这类分解里，我们把添回去的约束叫作<span class="pz-line pz-lav">「割」</span>。我觉得有意思的恰恰是，说到什么分寸，既能让前面的程序长一点记性，又不至于冤枉一份本来行得通的方案。</p>
 <p>所以我脑子里很快就有了许多可以追问的事情。割是怎么来的？换一组数据还成立吗？程序说它已经找到了最优解，那些被它提前排除掉、从来没有机会再试一次的方案，凭什么不可能更好？</p>
 <p>这些问题，到今天我也认为值得问。只是那时我多少还有点笃定，等问到这里，AI 恐怕就做不下去了。</p>
 <p>后来在实习和自己的研究里，我陆续用上了更强的基座模型。原来一个算法得由我拆成好几步，逐步交代给它。慢慢地，连该怎么拆、哪一步值得先试，它也能说出些我没想到的办法来。</p>
 <p>我没有把那几位同学的程序拿回来逐行检查。他们那一次究竟做到了什么程度，我至今不知道。我渐渐能够相信的是，自己当初亲手做过的那一类工作，今天确实有可能用他们说的方式做出来。</p>
 <p>这就有些尴尬了。</p>
-<p>要是他们来问我 Benders 分解怎么做，我很愿意讲。可要是他们接着问「有了这样的工具，为什么还得像你当年那样花几个月去学」，我倒得想一会儿。</p>
+<p>要是他们来问我 Benders 分解怎么做，我很愿意讲。可要是他们接着问<span class="pz-line pz-lav">「有了这样的工具，为什么还得像你当年那样花几个月去学」</span>，我倒得想一会儿。</p>
 <p>后来我还想过一件有点难为情的事。假如他们用的还是那个工具，做的还是那件事，临了多说一句「学长，你们当年能自己写出来，真挺厉害的」，<strong>我会不会就好受许多？</strong></p>
 </section>
 <section id="wishes">
 <h2><span>二</span>许愿式编程</h2>
 <p>「许愿式编程」这个词，我最早是在网上听来的。</p>
-<p>起初听着好笑。我那时也常对着对话框许愿，愿望说得越大，接下来归我干的活往往越多。</p>
+<p>起初听着好笑。我那时也试过对着对话框许愿<strong>愿望说得越大，接下来归我干的活往往越多！！</strong></p>
 <p>比如，希望它替我写一个精确算法。说完这句话，我得先把数学模型给它，把打算怎么分解讲清楚，告诉它哪几个量要从主问题传到子问题，再把程序跑起来，把报错的地方贴回去。有时聊得太久，它已经忘了我们起初为什么要这样做，我只好把前面的事情重新讲一遍。</p>
-<p>等到程序终于能跑，回过头来看，最费脑筋的几件事，我在想办法把愿望说清楚的时候，已经自己做完了。</p>
+<p>等到程序终于能跑，回过头来看，最费脑筋的几件事，我在想办法把愿望说清楚的时候，已经自己做完了。</p><blockquote class="pull pz-lav"><p>那时候认为有着闲工夫把所有约束和问题场景都和他讲明白的闲工夫，还不如自己拿出纸和笔来写写画画</p></blockquote>
 <p>那时候要是有人问我，怎么才能把问题给大模型讲明白，我能讲上半天。现在回头看，有些经验连下一个版本都没熬到。</p>
-<p>随着基座模型一代代变强，同一句话发出去，<strong>轮到我开口的时间越来越晚。</strong></p>
-<p>最早，它写到怎么分解就得停下来等我。后来，它能自己列出几种分法，问我想试哪一种。再后来，我发现完全可以回一句，都试一下吧。让它自己选几个小算例，和直接求解的结果对一对，查清楚哪种分法为什么慢，哪一种从一开始就不成立，等有了点眉目再来找我。</p>
-<p>「都试一下吧。」这句话说起来很轻巧。换作从前，光是为了决定先试哪一个，我就得认真读上好些天论文。选错了，接下来几个星期可能都要搭进去。</p>
+<p>随着基座模型一代代变强，同一句话发出去，<span class="pz-line pz-red">轮到我开口的时间越来越晚。</span></p>
+<figure class="pz-table"><table><caption>「帮我写一个精确算法。」</caption><thead><tr><th scope="col">那时候</th><th scope="col">说完这句话，我还得做什么</th></tr></thead><tbody><tr><td>最初</td><td>把模型写好，想好怎么求解，剩下的代码请它帮忙。</td></tr><tr><td>本科毕业前后</td><td>从它写的一长串式子里，找出漏掉的条件，删掉多余的变量。</td></tr><tr><td>后来</td><td>拿张纸，画清楚主问题和子问题之间得传些什么。</td></tr><tr><td>现在，有时</td><td>等它拿出几种分法，回一句「都试一下吧」。</td></tr><tr><td>再往后呢？</td><td>？</td></tr></tbody></table></figure>
+<p>让它自己选几个小算例，和直接求解的结果对一对，查清楚哪种分法为什么慢，哪一种从一开始就不成立，等有了点眉目再来找我。</p>
+<p>「<span class="pz-line pz-red">都试一下吧。</span>」这句话说起来很轻巧。换作从前，光是为了决定先试哪一个，我就得认真读上好些天论文。选错了，接下来几个星期可能都要搭进去。</p>
 <p>「许愿式编程」这个网上听来的玩笑，眼看着就要当真了。</p>
 <p>以前有些没把握的想法，根本抽不出工夫去试。现在倒是都试过了。结果好，记下来。结果不好，接着改。做完一件事，脑子里马上就冒出下一件事。我有点说不清，从什么时候起，做完一件事，我竟然也没什么感觉了。</p>
 <p>有时候我想，假如大三那会儿，也有人跟我说，紫皮书上这几种算法，拿不准先学哪一种，没关系，我今晚都替你写了，明早起来看结果就行。</p>
@@ -126,14 +128,14 @@
 <p>这几年学的东西，哪一门课教了什么，倒未必都还记得。真要说这段经历给了我什么，我想，是后来遇到一个完全陌生的问题，心里大致知道可以从哪里学起，也有耐心等到自己弄明白。</p>
 <p>有意思的是，<strong>我到今天还在花这几年攒下来的本钱。</strong></p>
 <p>大模型给出三种解法，我读完以后，觉得第二种可以先放一放，第三种倒值得仔细看看。我能说出理由，有时还能在它往下写以前，就猜到它会在哪一步遇到麻烦。每逢这时候，我都很庆幸自己在本科做过那些题。</p>
-<p>可有一个问题，我以前很少想。今天的我用起 AI 来这么得心应手，有多少是因为当初学这些东西的时候，手边恰好还没有它？</p>
+<p>可有一个问题，我以前很少想。</p><blockquote class="pull pz-gold"><p>今天的我用起 AI 来这么得心应手，有多少是因为当初学这些东西的时候，手边恰好还没有它？</p></blockquote>
 <p>去年备考，我用 Gemini 帮忙复习。一页推导读不下去，让它把中间省略的几步补上。还看不懂，就换个例子再讲一遍。以前往往得翻好几本书，才找得到一本肯把这几步写全的。</p>
 <p>这几个月在实习和科研里接触到的基座模型，比那时候又强了许多。我拿一段看不懂的证明去问，它能看出这段证明可能有错，试着补上缺的条件，再去检查改完以后，后面几个结论还成不成立。原来我预备问它一句话，等它答完，连我打算接下来花几天做的事，也有了眉目。</p>
 <p>我能做的事情确实越来越多了。可要说这一年自己的水平到底长进了多少，我的第一反应竟然是，好像没怎么长进。</p>
 <p>我读到过一篇关于高中生学数学的论文。Bastani 等人找了近一千名学生，一组照常练习，一组能用类似普通 ChatGPT 的对话工具，还有一组用的也是 GPT-4，老师事先把解法、常见错误和提示交给了它，请它尽量给线索，留给学生自己往下做。<sup><a id="ref-2" href="#note-2">[2]</a></sup></p>
-<p>练习时，和没用 AI 的同学相比，普通对话组的成绩高了 48%，有教学提示的那组高了 127%。</p>
+<p>只看课堂上的练习，两组用 AI 的学生都做得更好。</p>
 <p>后来，研究者把工具收走了。</p>
-<p>再独立考试，普通对话组的平均成绩比一直没用 AI 的同学低了 17%。有教学提示的那组，先前那么大的优势也消失了，成绩和对照组没有显著差别。</p>
+<figure class="pz-table numeric"><table><caption>同一批学生，两次成绩</caption><thead><tr><th scope="col">练习时用的工具</th><th scope="col">课堂练习</th><th scope="col">独立考试</th></tr></thead><tbody><tr><td>不用 AI</td><td>对照组</td><td>对照组</td></tr><tr><td>普通对话</td><td><span class="focus-value">+48%</span></td><td><span class="loss">−17%</span></td></tr><tr><td>有教学提示的对话</td><td><span class="focus-value">+127%</span></td><td>无显著差异</td></tr></tbody></table><figcaption>两列分别与同一阶段的对照组比较。考试时，所有人都独立作答。资料见 Bastani 等（2025）[2]。</figcaption></figure>
 <p>我想了很久的倒是后一组。要是赶在下课前进教室看一眼，看见学生跟着提示，一步步把原来不会的题做出来，我大概也会觉得，这堂课上得真好。</p>
 <p>现在我有点拿不准，该在什么时候走进这间教室。</p>
 <p>AI 究竟是在帮人，还是在害人？</p>
@@ -156,6 +158,7 @@
 <p>有时我觉得挺荒唐。一个人要是连自己署名的文章都不愿从头到尾读一遍，怎么好意思指望几位素不相识的审稿人替他认真读完？</p>
 <p>回过头看，本科做第一篇论文时，我有相当一部分功夫，是在动笔以后才学到的。</p>
 <p>比如，程序跑完了，十组算例里有八组快了。我很高兴，提笔想写「我们的方法更快」。写到这里，另外两组怎么办？要是恰好最难的两组都慢了呢？要是八组各快一秒，余下两组各慢一个钟头呢？</p>
+<figure class="pz-table numeric"><table><caption>十组算例，八组更快</caption><thead><tr><th scope="col">算例</th><th scope="col">原方法（秒）</th><th scope="col">新方法（秒）</th><th scope="col">节省（秒）</th></tr></thead><tbody><tr><td>01 — 08 合计</td><td>190</td><td><span class="focus-value">182</span></td><td>+8</td></tr><tr><td>09</td><td>600</td><td>4,200</td><td><span class="loss">−3,600</span></td></tr><tr><td>10</td><td>900</td><td>4,500</td><td><span class="loss">−3,600</span></td></tr><tr><td>全部十组</td><td>1,690</td><td>8,882</td><td><span class="loss">−7,192</span></td></tr></tbody></table><figcaption>假想算例。前八组各快一秒，后两组各慢一小时。十组跑完，新方法花的时间约是原来的 5.26 倍。</figcaption></figure>
 <p>改来改去，我只敢写「在这八组算例上，我们的方法更快」。多写了几个字，倒给自己添了一件事。为什么偏偏是这八组？</p>
 <p>我喜欢写论文的这部分麻烦。一个念头搁在自己脑子里，很容易觉得已经想通了。等到要把它写给一个没见过我、也没有义务顺着我的意思往下读的人看，我才看见自己到底懂了多少。有时一句话迟迟写不下去，最后得回去改程序，甚至得重新想一遍当初提的问题。</p>
 <p>把这段工夫也一并交出去，最后拿回一篇自己都未必讲得明白的文章。对一个还在学着做研究的人来说，我看不出这样写十篇，能给他多少训练。</p>
@@ -173,7 +176,8 @@
 <h2><span>五</span>一年磨一篇，还是投十篇？</h2>
 <p>我以前听人把投顶会、投顶刊叫作「抽奖」，玩笑大多开在一篇文章写完以后。辛辛苦苦做了一年，终于投出去，接下来看运气了。</p>
 <p>2026 年，我见过有人在一年里把会议给的投稿名额都用满了。至于能中几篇，听起来纯靠玄学。再听到「抽奖」两个字，我才发觉，原来在年初就可以盘算，这一年要买多少张票。</p>
-<p>今年的 NeurIPS，光是主赛道就收到了 30,709 篇有效投稿。上一届是 21,575 篇。<sup><a id="ref-4" href="#note-4">[4]</a></sup></p>
+<p>今年的 NeurIPS，光是主赛道就收到了<span class="pz-line pz-red"> 30,709 </span>篇有效投稿。上一届是<span class="pz-line pz-red"> 21,575 </span>篇。<sup><a id="ref-4" href="#note-4">[4]</a></sup></p>
+<figure class="pz-table numeric"><table><caption>又多了多少稿子？</caption><thead><tr><th scope="col">会议</th><th scope="col">2025 年</th><th scope="col">2026 年</th><th scope="col">多出的稿件</th></tr></thead><tbody><tr><td>NeurIPS</td><td>21,575</td><td>30,709</td><td><span class="focus-value">9,134</span></td></tr><tr><td>ICLR</td><td>11,603</td><td>19,525</td><td><span class="focus-value">7,922</span></td></tr></tbody></table><figcaption>单位为篇。NeurIPS 取主赛道有效投稿，ICLR 取大会公布的投稿数。按同一会议比较两届，资料见 [4]。</figcaption></figure>
 <p>多出来的 9,134 篇里，有多少和 AI 有关，我不知道。我只知道，每多一篇稿子送出去，就得再找几个人来读。</p>
 <p>AAAI-26 给作者设了上限，一个人最多能在十篇投稿上署名。<sup><a id="ref-5" href="#note-5">[5]</a></sup> 我头一回读到这条规定，想的是，一个人怎么忙得过来十篇？后来想到，同一个数字，落在另一张日程表上，也可以是一句提醒，还差两篇就投满了。</p>
 <p>稿子多了，审稿人也有自己的论文要赶。作者开着 Auto Research 写，审稿人再开一个窗口，让 AI 替自己读，替自己挑毛病，最后连收还是拒也照着它的意思填。这是我对眼下这种风气最悲观的地方。</p>
@@ -233,7 +237,7 @@
 <ol><li id="note-1"><a href="https://www.tup.tsinghua.edu.cn/booksCenter/book_09109001.html">刘兴禄等，《运筹优化常用模型、算法及案例实战》，清华大学出版社，2022。</a> <a href="#ref-1" aria-label="返回正文 1">↩</a></li>
 <li id="note-2"><a href="https://doi.org/10.1073/pnas.2422633122">Bastani et al. “Generative AI without guardrails can harm learning: Evidence from high school mathematics.” <i>PNAS</i>, 2025.</a> <a href="#ref-2" aria-label="返回正文 2">↩</a></li>
 <li id="note-3"><a href="https://doi.org/10.1126/science.adw3000">Kusumegi et al. “Scientific production in the era of large language models.” <i>Science</i>, 2025.</a> <a href="#ref-3" aria-label="返回正文 3">↩</a></li>
-<li id="note-4"><a href="https://blog.aaai.org/program-chair-reflections-from-running-a-massive-aaai-26-conference/">AAAI-26 · Program Chair Reflections</a> · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">ICLR 2026 · Review Process</a> · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">NeurIPS 2026 · Main Track</a> AAAI-26 收到近 26,000 篇论文，ICLR 2026 收到 19,525 篇符合格式要求的有效投稿。 <a href="#ref-4" aria-label="返回正文 4">↩</a></li>
+<li id="note-4"><a href="https://blog.aaai.org/program-chair-reflections-from-running-a-massive-aaai-26-conference/">AAAI-26 · Program Chair Reflections</a> · <a href="https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/">ICLR 2026 · Review Process</a> · <a href="https://media.iclr.cc/Conferences/ICLR2026/ICLR2026_Fact_Sheet.pdf">ICLR 2026 · Fact Sheet</a> · <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">NeurIPS 2026 · Main Track</a> AAAI-26 收到近 26,000 篇论文，ICLR 2026 收到 19,525 篇符合格式要求的有效投稿。 <a href="#ref-4" aria-label="返回正文 4">↩</a></li>
 <li id="note-5"><a href="https://aaai.org/conference/aaai/aaai-26/submission-instructions/">AAAI-26 · Submission Instructions.</a> 十篇为该届技术赛道、AI 对齐和 AI 促进社会公益赛道合计的署名上限。 <a href="#ref-5" aria-label="返回正文 5">↩</a></li>
 <li id="note-6"><a href="https://arxiv.org/abs/2306.03262">Beygelzimer et al. “Has the Machine Learning Review Process Become More Arbitrary as the Field Has Grown? The NeurIPS 2021 Consistency Experiment.” 2023.</a> <a href="https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment/">会议主席的说明</a> NeurIPS 2021 随机抽出约一成投稿，交给两组人独立评审。在这些论文中，约 23% 得到了相反的录用建议。 <a href="#ref-6" aria-label="返回正文 6">↩</a></li>
 <li id="note-7"><a href="https://doi.org/10.1016/0005-1098(83)90046-8">Lisanne Bainbridge. “Ironies of Automation.” <i>Automatica</i>, 1983.</a> <a href="#ref-7" aria-label="返回正文 7">↩</a></li>
