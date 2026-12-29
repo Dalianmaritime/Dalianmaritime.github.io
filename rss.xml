@@ -7,59 +7,12 @@
 <language>zh-CN</language>
 <atom:link href="https://dalianmaritime.github.io/rss.xml" rel="self" type="application/rss+xml"/>
 <item>
-<title>许愿的模型，和还没塌的墙</title>
-<link>https://dalianmaritime.github.io/foreword/</link>
-<guid isPermaLink="true">https://dalianmaritime.github.io/foreword/</guid>
-<pubDate>Tue, 22 Dec 2026 16:00:00 +0800</pubDate>
-<description>大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。</description>
-</item>
-<item>
-<title>写出来，和写对</title>
-<link>https://dalianmaritime.github.io/writing/written-vs-right/</link>
-<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/written-vs-right/</guid>
-<pubDate>Tue, 22 Dec 2026 16:00:00 +0800</pubDate>
-<category>建模与判断</category>
-<description>最早我把式子写好，让 AI 写代码。后来有几次，改的是我那份模型。</description>
-</item>
-<item>
-<title>我还没来得及猜</title>
-<link>https://dalianmaritime.github.io/writing/before-i-could-guess/</link>
-<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/before-i-could-guess/</guid>
-<pubDate>Thu, 24 Dec 2026 09:30:00 +0800</pubDate>
-<category>学习与直觉</category>
-<description>现在等我打开报告，方法、结果、解释，已经挨得整整齐齐。</description>
-</item>
-<item>
-<title>那些没有写进论文里的日子</title>
-<link>https://dalianmaritime.github.io/writing/days-off-the-page/</link>
-<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/days-off-the-page/</guid>
-<pubDate>Thu, 24 Dec 2026 09:30:00 +0800</pubDate>
-<category>学习与直觉</category>
-<description>紫皮书里的算法还值得自己写一遍吗？我想给学弟两个听起来有点拧巴的建议。</description>
-</item>
-<item>
-<title>我读懂了，但我想不出来</title>
-<link>https://dalianmaritime.github.io/writing/reading-and-thinking/</link>
-<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/reading-and-thinking/</guid>
-<pubDate>Thu, 24 Dec 2026 09:30:00 +0800</pubDate>
-<category>学习与直觉</category>
-<description>证明一开始就送了我一样最贵的东西。它替我把那几个点圈好了。</description>
-</item>
-<item>
 <title>论文里没有写的那九十九次</title>
 <link>https://dalianmaritime.github.io/writing/ninety-nine-trials/</link>
 <guid isPermaLink="false">https://dalianmaritime.github.io/foreword/ninety-nine-trials/</guid>
 <pubDate>Thu, 24 Dec 2026 09:30:00 +0800</pubDate>
 <category>科研与时代</category>
 <description>我让它都试一下，别人也让它都试一下。怎么到了别人那里，我就嫌他在炼丹了？</description>
-</item>
-<item>
-<title>我凭什么说它错了</title>
-<link>https://dalianmaritime.github.io/writing/self-review/</link>
-<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/self-review/</guid>
-<pubDate>Thu, 24 Dec 2026 09:30:00 +0800</pubDate>
-<category>建模与判断</category>
-<description>三份程序都说十二分钟已经最优。我手里却有一张五分钟就能做完的排程。</description>
 </item>
 <item>
 <title>这堵墙可能怎么塌</title>
@@ -70,11 +23,58 @@
 <description>我原来以为，墙塌的时候，自己总会听见一点动静。也许那天我只是少回了一条消息。</description>
 </item>
 <item>
+<title>写出来，和写对</title>
+<link>https://dalianmaritime.github.io/writing/written-vs-right/</link>
+<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/written-vs-right/</guid>
+<pubDate>Tue, 22 Dec 2026 16:00:00 +0800</pubDate>
+<category>建模与判断</category>
+<description>最早我把式子写好，让 AI 写代码。后来有几次，改的是我那份模型。</description>
+</item>
+<item>
+<title>许愿的模型，和还没塌的墙</title>
+<link>https://dalianmaritime.github.io/foreword/</link>
+<guid isPermaLink="true">https://dalianmaritime.github.io/foreword/</guid>
+<pubDate>Tue, 22 Dec 2026 16:00:00 +0800</pubDate>
+<description>大三那年，我花了相当长的一段时间，去求一些已经知道答案的题。如今，连那些还没有答案的题，也可以交给大模型去试了。</description>
+</item>
+<item>
 <title>为什么总容量够，任务还是排不进去？</title>
 <link>https://dalianmaritime.github.io/writing/why-capacity/</link>
 <guid isPermaLink="true">https://dalianmaritime.github.io/writing/why-capacity/</guid>
 <pubDate>Mon, 21 Dec 2026 12:08:15 +0800</pubDate>
 <description>总量够和排得进去是两件事：两台机器、一个空驳，最后提出两个对照实验。</description>
+</item>
+<item>
+<title>我凭什么说它错了</title>
+<link>https://dalianmaritime.github.io/writing/self-review/</link>
+<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/self-review/</guid>
+<pubDate>Wed, 16 Dec 2026 09:30:00 +0800</pubDate>
+<category>建模与判断</category>
+<description>三份程序都说十二分钟已经最优。我手里却有一张五分钟就能做完的排程。</description>
+</item>
+<item>
+<title>我读懂了，但我想不出来</title>
+<link>https://dalianmaritime.github.io/writing/reading-and-thinking/</link>
+<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/reading-and-thinking/</guid>
+<pubDate>Sat, 12 Dec 2026 09:30:00 +0800</pubDate>
+<category>学习与直觉</category>
+<description>证明一开始就送了我一样最贵的东西。它替我把那几个点圈好了。</description>
+</item>
+<item>
+<title>那些没有写进论文里的日子</title>
+<link>https://dalianmaritime.github.io/writing/days-off-the-page/</link>
+<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/days-off-the-page/</guid>
+<pubDate>Wed, 11 Nov 2026 09:30:00 +0800</pubDate>
+<category>学习与直觉</category>
+<description>紫皮书里的算法还值得自己写一遍吗？我想给学弟两个听起来有点拧巴的建议。</description>
+</item>
+<item>
+<title>我还没来得及猜</title>
+<link>https://dalianmaritime.github.io/writing/before-i-could-guess/</link>
+<guid isPermaLink="false">https://dalianmaritime.github.io/foreword/before-i-could-guess/</guid>
+<pubDate>Sat, 07 Nov 2026 09:30:00 +0800</pubDate>
+<category>学习与直觉</category>
+<description>现在等我打开报告，方法、结果、解释，已经挨得整整齐齐。</description>
 </item>
 </channel>
 </rss>
