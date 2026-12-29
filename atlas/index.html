@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从一篇手记出发，沿着同一个问题，读到另一篇。">
+<title>思想海图 · 研究手记</title>
+<link rel="stylesheet" href="../css/site.css"><link rel="stylesheet" href="chart.css"></head>
+<body class="inner"><main>
+<header><a class="masthead" href="../"><span class="journal">研究手记</span><span class="latin">RESEARCH NOTES</span></a>
+<nav aria-label="阅读导航"><a href="../writing/">文章</a><a href="../archive/">编年</a><a href="./" aria-current="page">海图</a><a href="../about/">关于</a></nav></header>
+<div class="intro"><h1>思想海图</h1><p>有些问题，我以为自己早就想明白了。<br>后来换了一道题，走了很远，又在另一个地方遇见了它。</p>
+<div class="tools"><button id="lines" aria-pressed="false">全部航线</button><button id="trail" aria-pressed="false">我的航迹</button><button id="random">漫游 ↝</button></div></div>
+<div class="layout"><div>
+<div id="map" role="group" aria-label="点选篇名查看关联"><canvas aria-hidden="true"></canvas></div>
+<div id="hint">点选篇名，沿着一个问题读下去。</div>
+<div class="unknown"><b>未探明海域</b><div></div></div></div>
+<aside aria-live="polite"><div class="meta"></div><h2></h2><p id="excerpt"></p><a id="read">展卷阅读　→</a><h3 id="next"></h3><div id="related"></div></aside></div>
+<footer><span>泊舟　·　研究手记</span><span>灵感来自 mesiphy 同学的 <a href="https://tzujan.me/graph/">思想星图 ↗</a></span></footer>
+</main><script src="atlas.js"></script></body></html>
